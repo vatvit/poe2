@@ -1,0 +1,238 @@
+A|Companion Life and Area|x1|Huntress2|Companions have 10% increased Area of Effect ;; Companions have 15% increased maximum Life|45228
+A|Minion Damage|x1|Mercenary1|Minions deal 20% increased Damage|762
+A|Minion Life|x1|Witch1|Minions have 12% increased maximum Life|39470
+A|Presence Area|x1|Mercenary1|20% increased Presence Area of Effect|32560
+A|Reduced Spirit|x1|Huntress3|25% reduced Spirit|42017
+A|Shared Companion Damage|x2|Huntress2|Companions deal 10% increased Damage ;; 10% increased Damage while your Companion is in your Presence|37769,21519
+A|Spirit|x1|Mercenary1|8% increased Spirit|29162
+A|Spirit|x1|Huntress2|+10 to Spirit|5733
+A|Spirit Walker|x1|Huntress2||63493
+K|Ancestral Bond|x1||Your Totem Limit is doubled / No Charge requirement for placing Totems / Totems reserve 75 Spirit each|45202
+K|Conduit|x1||If you would gain a Charge, Allies in your Presence gain that Charge instead|33979
+K|Lord of the Wilds|x1||You can equip a non-Unique Sceptre while wielding a Talisman / 50% less Spirit / Non-Minion Skills have 50% less Reservation Efficiency|61942
+K|Necromantic Talisman|x1||All bonuses from Equipped Amulet apply to your Minions instead of you|39935
+K|Trusted Kinship|x1||You can have two Companions of different types / 30% more Reservation Efficiency of Companion Skills / 20% less Reservation Efficiency of non-Companion Skills|41861
+M|Aura Mastery|x5|||46421,57775,16114,52038,12786
+M|Companion Mastery|x10|||34443,62779,32096,54198,33514,19542,24889,24948,56701,37971
+M|Minion Defence Mastery|x5|||62670,48290,41225,56926,9083
+M|Minion Mastery|x4|||15842,24929,9212,4663
+M|Minion Offence Mastery|x12|||54849,47242,14505,34552,32278,20119,43647,1220,39416,35492,30459,61992
+M|Reservation Mastery|x1|||55491
+N|A Solid Plan|x1|Mercenary1|Persistent Buffs have 50% less Reservation|15044
+N|All For One|x1||20% reduced Presence Area of Effect ;; 12% increased Area of Effect|43854
+N|Among the Hordes|x1||3% increased Movement Speed ;; 15% increased Attack Damage ;; Minions have 10% increased Movement Speed|20558
+N|Ancestral Empowerment|x1|Warrior1|Every second Slam Skill you use yourself is Ancestrally Boosted|3762
+N|Answered Call|x1|Warrior2|+1 to maximum number of Summoned Totems ;; Trigger Ancestral Spirits when you Summon a Totem ;; Grants Skill: <underline>{Ancestral Spirits}|39411
+N|Apex of the Moment|x1|Sorceress2|Enemies in your Presence are Slowed by 20%|49049
+N|Archon of Undeath|x1||15% chance to gain Archon of Undeath when you use a Command skill|26926
+N|At your Command|x1||Minions deal 10% increased Damage with Command Skills for each different type of Persistent Minion in your Presence|35560
+N|Bashing Beast|x1||Enemies you Heavy Stun while Shapeshifted are Intimidated for 6 seconds|8916
+N|Beastial Skin|x1||100% increased Evasion Rating from Equipped Body Armour|59720
+N|Beidat's Will|x1|Witch1|Reserves 25% of Life ;; +1 to Maximum Spirit per 25 Maximum Life|46644
+N|Bolstering Presence|x1||Aura Skills have 12% increased Magnitudes|64299
+N|Bond of the Ape|x1||12% increased Area of Effect ;; Companions have 30% increased Area of Effect|712
+N|Bond of the Cat|x1||Companions have 20% increased Movement Speed ;; 5% reduced Movement Speed Penalty from using Skills while moving|1448
+N|Bond of the Mamba|x1||Gain 4% of Physical Damage as extra Chaos Damage ;; Companions gain 12% Damage as extra Chaos Damage|47853
+N|Bond of the Owl|x1||Gain 6% of Damage as Extra Cold Damage ;; Companions gain 12% Damage as extra Cold Damage|52568
+N|Bond of the Viper|x1||16% increased Skill Effect Duration ;; Companions have a 40% chance to Poison on Hit|34478
+N|Bond of the Wolf|x1||6% increased Attack Speed ;; Companions have 50% chance to gain Onslaught on Kill|5191
+N|Bonded Precision|x1||Allies in your Presence have 25% increased Critical Hit Chance ;; 25% increased Critical Hit Chance|17725
+N|Boon of the Beast|x1||When you Shapeshift to Human form, gain 10% increased Spell Damage per second you were Shapeshifted, up to a maximum of 80%, for 8 seconds|52618
+N|Bringer of Flame|x1|Witch1|All Damage from you and Allies in your Presence / contributes to Flammability and Ignite Magnitudes|18158
+N|Bringer of Order|x1||20% increased Damage ;; Minions deal 20% increased Damage|48565
+N|Captivating Companionship|x1||5% of Damage from Hits is taken from your Damageable Companion's Life before you ;; 20% increased Armour, Evasion and Energy Shield while your Companion is in your Presence|32799
+N|Channelled Heritage|x1||30% increased Area of Effect of Ancestrally Boosted Attacks|5410
+N|Commanding Rage|x1||Every five Rage also grants you 2% increased Minion Attack Speed ;; Every Rage also grants you 1% increased Minion Damage|42660
+N|Comradery|x1||30% increased Damage ;; Minions deal 30% increased Damage|49153
+N|Consistent Intake|x1||15% increased Parried Debuff Magnitude ;; Cannot be Critically Hit while Parrying|15030
+N|Crystalline Flesh|x1||Minions have +20% to all Elemental Resistances ;; Minions have +5% to all Maximum Elemental Resistances|61026
+N|Dead can Dance|x1||Minions have 25% increased maximum Life ;; Minions have 25% increased Evasion Rating|30523
+N|Deadly Swarm|x1||Minions deal 15% increased Damage ;; Minions have 20% increased Critical Hit Chance|5777
+N|Decisive Retreat|x1||50% increased Critical Damage Bonus against Enemies that have exited your Presence Recently|17664
+N|Distracting Presence|x1||10% increased Cooldown Recovery Rate ;; Enemies in your Presence have 10% reduced Cooldown Recovery Rate|44765
+N|Dominion|x1||50% reduced effect of Archon Buffs on you ;; Archon Buffs have no recovery period after you lose one|26214
+N|Easy Going|x1||25% increased Reservation Efficiency of Companion Skills|10315
+N|Efficient Inscriptions|x1||Meta Skills have 20% increased Reservation Efficiency|42245
+N|Emboldening Lead|x1||Minions deal 30% increased Damage if you've Hit Recently|34553
+N|Embrace the Darkness|x1|Monk3|You have no Spirit / Base Maximum Darkness is 100 / Damage taken is Reserved from Darkness before being taken from Life or Energy Shield ;; Darkness Reservation lasts for 5 seconds ;; +10 to Maximum Darkness per Level|41076
+N|Empowering Remains|x1||40% increased Spell Damage if one of your Minions has died Recently|8397
+N|Entropic Incarnation|x1||Minions have +13% to Chaos Resistance ;; Minions gain 10% of Physical Damage as Chaos Damage|30720
+N|Enveloping Presence|x1||30% increased Presence Area of Effect ;; Aura Skills have 6% increased Magnitudes|65243
+N|Expendable Army|x1||20% increased Minion Duration ;; Temporary Minion Skills have +2 to Limit of Minions summoned|47420
+N|Fate Finding|x1||20% increased Reservation Efficiency of Herald Skills|3921
+N|Fleshcrafting|x1||Minions gain 15% of their maximum Life as Extra maximum Energy Shield ;; 4% of Maximum Life Converted to Energy Shield|21164
+N|Forbidden Path|x1||5% reduced maximum Life ;; -10% to all Elemental Resistances ;; Minions Recoup 30% of Damage taken as Life ;; Minions Gain 20% of Elemental Damage as Extra Chaos Damage|53910
+N|Fortified Location|x1||10% increased Armour and Evasion Rating per Summoned Totem in your Presence ;; 10% increased Attack Damage per Summoned Totem in your Presence|53607
+N|Friend to Many|x1||Minions deal 10% increased Damage with Command Skills for each different type of Persistent Minion in your Presence|64139
+N|Gigantic Following|x1||Your Minions are Gigantic ;; 25% reduced Reservation Efficiency of Minion Skills|46365
+N|Give Up Your Essence|x1||Allies in your Presence Regenerate 2% of your Maximum Life per second ;; 30% increased Life Cost of Skills|13468
+N|Glorious Anticipation|x1||Skills gain 1 Glory every 2 seconds for each Rare or Unique monster in your Presence|63031
+N|Gravedigger|x1||Minions Revive 15% faster ;; Recover 2% of maximum Life when one of your Minions is Revived|41905
+N|Grip of Evil|x1||Minions have 40% increased Critical Damage Bonus|31175
+N|Growing Swarm|x1||Minions have 20% increased Area of Effect ;; Minions have 20% increased Cooldown Recovery Rate|14945
+N|Guided Hand|x1||The next Attack you use within 4 seconds after Heavy Stunning a Rare or Unique Enemy is Ancestrally Boosted ;; Ancestrally Boosted Attacks deal 30% increased Damage|4331
+N|Heartstopping Presence|x1||Enemies in your Presence have 75% reduced Life Regeneration rate|9896
+N|Holy Protector|x1||Minions have 25% increased maximum Life ;; 10% increased Block chance|23078
+N|Howling Beast|x1||Warcries inflict 3 Critical Weakness on Enemies|30395
+N|Hunter|x1||50% increased Damage against Demons ;; 50% increased Duration of Ailments on Beasts ;; 50% increased Critical Hit Chance against Humanoids ;; 50% increased Immobilisation buildup against Constructs|48617
+N|Hunting Companion|x1||20% increased Culling Strike Threshold ;; Culling Strike against Beasts while your Companion is in your Presence|32655
+N|Idolatry|x1|Huntress2|Companions deal 10% increased damage per Idol in your Equipment ;; 2% increased Reservation Efficiency of Skills per Idol in your Equipment ;; -4% to all Elemental Resistances per non-Idol Augment in your Equipment|56489
+N|In for the Kill|x1|Huntress1|20% increased Movement Speed while an enemy with an Open Weakness is in your Presence ;; 40% increased Skill Speed while an enemy with an Open Weakness is in your Presence|35187
+N|Inspiring Ally|x1||Increases and Reductions to Companion Damage also apply to you|16150
+N|Kaom's Blessing|x1||The next Fire Spell you cast yourself after using a Warcry is Ancestrally Boosted|3663
+N|Knight of Izaro|x1||+12% of Armour also applies to Elemental Damage ;; Gain Deflection Rating equal to 10% of Evasion Rating ;; Banner Skills have 15% increased Aura Magnitudes ;; 25% reduced Armour Break taken|9863
+N|Knight of Tarcus|x1||+20% of Armour also applies to Elemental Damage ;; 30% increased Presence Area of Effect ;; 15% increased Glory generation|1861
+N|Known by All|x1||Temporary Minion Skills have +2 to Limit of Minions summoned|57079
+N|Lead by Example|x1||30% increased Presence Area of Effect ;; Allies in your Presence have 30% increased Glory generation|40687
+N|Lead me through Grace...|x1|Monk2|+1 to Spirit for every 8 Item Energy Shield on Equipped Body Armour ;; +1 to Spirit for every 20 Evasion Rating on Equipped Body Armour ;; Cannot gain Spirit from Equipment|8143
+N|Left Hand of Darkness|x1||Minions have 20% additional Physical Damage Reduction ;; Minions have +23% to Chaos Resistance ;; Attacks Gain 5% of Damage as extra Chaos Damage|19644
+N|Licking Wounds|x1||Minions have 15% increased maximum Life ;; 5% increased Life and Mana Regeneration Rate for each Minion in your Presence, up to a maximum of 40%|55375
+N|Lifelong Friend|x1||Minions Revive 35% faster if all your Minions are Companions|31129
+N|Living Death|x1||Minions have +22% to all Elemental Resistances ;; Minions have +3% to all Maximum Elemental Resistances|62887
+N|Lone Warrior|x1||Aura Skills have 14% increased Magnitudes ;; Your Aura Buffs do not affect Allies|12964
+N|Long Distance Relationship|x1||30% increased Presence Area of Effect ;; Minions have 15% increased Area of Effect|31826
+N|Lord of Horrors|x1||12% increased Reservation Efficiency of Minion Skills|33240
+N|Lord of the Squall|x1||Grant Elemental Archon to your Minions for 5 seconds when they Revive|27779
+N|Lust for Sacrifice|x1||50% increased Minion Damage while you have at least two different active Offerings|27009
+N|Mass Hysteria|x1||Allies in your Presence have 6% increased Attack Speed ;; 6% increased Attack Speed|27108
+N|Mass Rejuvenation|x1||Allies in your Presence Regenerate 1% of your Maximum Life per second ;; Regenerate 0.5% of maximum Life per second|34340
+N|Mentorship|x1||Minions have 15% reduced Attack Speed ;; Minions have 15% reduced Cast Speed ;; Minions deal 100% increased Damage with Command Skills|39857
+N|Necromantic Conduit|x1|Witch3|While you are not on Low Mana, you and Allies in your Presence have Unholy Might ;; Lose 5% of maximum Mana per Second|26085
+N|Necrotic Touch|x1||Minions have 40% increased Critical Hit Chance|11376
+N|Necrotised Flesh|x1||Minions have 40% increased maximum Life ;; Minions have 10% reduced Life Recovery rate|59541
+N|Nourishing Ally|x1||Companions have 20% increased maximum Life ;; 20% increased Life Recovery Rate while your Companion is in your Presence|37266
+N|Nurturing Guardian|x1||Life Recovery from your Flasks also applies to your Companions|60992
+N|One For All|x1||40% increased Presence Area of Effect ;; 8% reduced Area of Effect|35918
+N|Pack Encouragement|x1||5% increased Attack Damage for each Minion in your Presence, up to a maximum of 80%|21784
+N|Perfectly Placed Knife|x1||25% increased Critical Hit Chance against Bleeding Enemies ;; 20% chance to Aggravate Bleeding on targets you Critically Hit with Attacks|49661
+N|Presence Present|x1||Allies in your Presence have +100 to Accuracy Rating ;; 35% increased Attack Damage while you have an Ally in your Presence|37872
+N|Preservation|x1||25% increased Skill Effect Duration|32951
+N|Profane Commander|x1||30% increased Presence Area of Effect ;; 4% increased Spirit|54814
+N|Puppet Master chance|x1||15% increased Mana Cost Efficiency of Command Skills ;; +1 maximum stacks of Puppet Master|62210
+N|Puppet Master chance|x1||35% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill|14258
+N|Rallying Form|x1||Companions in your Presence have Onslaught while you are Shapeshifted|55450
+N|Rallying Icon|x1||When a Banner expires, recover 15% of the Glory required for that Banner|43791
+N|Regenerative Flesh|x1||6% of Damage taken Recouped as Life ;; Minions Recoup 15% of Damage taken as Life|20388
+N|Reinforced Rallying|x1||+1 to maximum number of placed Banners|56388
+N|Relentless Fallen|x1||3% increased Movement Speed ;; Minions have 20% increased Movement Speed ;; Minions have 8% increased Attack and Cast Speed|55180
+N|Replenishing Horde|x1||25% Chance to revive a random Permanent Minion whenever you use a Command Skill ;; 25% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill|21251
+N|Restless Dead|x1||Minions Revive 25% faster|38972
+N|Right Hand of Darkness|x1||Minions have 20% increased Area of Effect ;; Minions have 10% chance to inflict Withered on Hit ;; Spells Gain 5% of Damage as extra Chaos Damage|8957
+N|Rupture the Soul|x1|Witch3|Cursed Enemies killed by you, or by Allies in your Presence, have a 33% chance to explode, dealing a quarter of their maximum Life as Chaos damage|23352
+N|Sacred Flow|x1|Druid2|+40 to Spirit for each of your empty Charm slots|16204
+N|Sacred Unity|x1|Huntress2|Bear Spirit gains Embrace of the Wild ;; Vivid Stags leap towards enemies ;; Central Projectile of Owl Feather-Empowered Skills leaves a trail of Soaring Ground|28254
+N|Self Sacrificing|x1||20% reduced Spirit Reservation Efficiency of Skills ;; 40% increased Reservation Efficiency of Minion Skills|37778
+N|Sic 'Em|x1||Companions deal 60% increased damage against Immobilised enemies|47088
+N|Silent Guardian|x1||Minions have +20% to all Elemental Resistances ;; 20% increased Elemental Ailment Threshold|17229
+N|Spirit Bond|x1||30% increased Totem Life ;; 30% increased Totem Duration|51105
+N|Spirit of the Bear|x1||50% increased Damage against Immobilised Enemies while Shapeshifted ;; 25% increased Stun buildup while Shapeshifted|9328
+N|Spirit of the Wolf|x1||20% increased Critical Hit Chance while Shapeshifted ;; 8% increased Skill Speed while Shapeshifted|3348
+N|Spirit of the Wyvern|x1||20% increased Accuracy Rating while Shapeshifted ;; 25% increased Elemental Damage while Shapeshifted|26104
+N|Splintering Force|x1||Minions Break Armour equal to 3% of Physical damage dealt|49088
+N|Strategic Embankments|x1|Mercenary1|Totems you place grant Embankment Auras|4086
+N|Sturdy Ally|x1||Companions gain your Strength ;; +15 to Strength|8791
+N|Surging Beast|x1||Gain Arcane Surge when you Shapeshift to Human form after / being Shapeshifted for at least 8 seconds|29881
+N|The Catha's Balance|x1|Huntress2|Companions gain added Attack damage equal to 60% of your main hand Weapon's damage|765
+N|The Howling Primate|x1||15% increased Presence Area of Effect ;; Aura Skills have 10% increased Magnitudes ;; +10 to Intelligence|48734
+N|The Natural Order|x1|Huntress2|Tame Beast can capture Unique Beasts / Can have up to one Unique Tamed Beast summoned ;; Unique Tamed Beasts have 30% increased movement speed ;; Unique Tamed Beasts are Possessed by random Azmeri Spirits, changing every 20 seconds|39887
+N|The Soul Meridian|x1||Gain Deflection Rating equal to 8% of Evasion Rating ;; 8% faster start of Energy Shield Recharge ;; 10% increased Mana Cost Efficiency ;; 10% increased Reservation Efficiency of Minion Skills|52971
+N|The Soul Springs Eternal|x1|Monk2|Meta Skills gain 35% more Energy ;; Meta Skills have 50% increased Reservation Efficiency|63236
+N|Thirsting Ally|x1||Leeching Life from your Hits causes your Companion to also Leech the same amount of Life|17600
+N|Tribute to Utula|x1|Warrior3|Body Armour grants 30% increased Spirit|22908
+N|Trusted Partner|x1||Companions have 20% increased maximum Life ;; 5% of Damage from Hits is taken from your Damageable Companion's Life before you|7553
+N|Turning of the Seasons|x1|Druid2|Enemies in your Presence have Exposure ;; Gain 10% of Damage as Extra Damage of a random Element|62523
+N|Ultimate Command|x1|Sorceress2|Grants Skill: <underline>{Time Freeze}|58747
+N|Unspoken Bond|x1||Companions have +30% to Chaos Resistance ;; Companions have +30% to all Elemental Resistances|33585
+N|Unstable Bond|x1||Gain 3 Volatility when an Allied Persistent Reviving Minion is Killed|18485
+N|Vile Mending|x1||Minions have 20% increased maximum Life ;; Minions Regenerate 3% of maximum Life per second ;; Minions have +13% to Chaos Resistance|36507
+N|Warlord Berserker|x1||40% reduced Presence Area of Effect ;; Allies in your Presence Regenerate 5 Rage per second if you have gained Rage Recently|53187
+N|Warlord Leader|x1||Allies in your Presence deal 40% increased Damage ;; 40% increased Presence Area of Effect|14761
+N|Watch How I Do It|x1|Mercenary1|Allies in your Presence gain added Attack Damage equal / to 25% of your main hand Weapon's damage|16249
+N|Watchtowers|x1||Recoup 5% of damage taken by your Totems as Life ;; Each Totem applies 2% increased Damage taken to Enemies in their Presence|5580
+N|Wither Away|x1||Unwithered enemies are Withered for 8 seconds when they enter your Presence ;; 20% increased Withered Magnitude|44373
+s|Ailment Duration|x1||10% increased Duration of Ailments on Beasts|15839
+s|Ailment Threshold and Companion Resistance|x3||8% increased Elemental Ailment Threshold ;; Companions have +12% to all Elemental Resistances|23961,10041,63246
+s|Ally Attack Damage|x1||Allies in your Presence deal 16% increased Damage|45586
+s|Ally Attack and Cast Speed|x2||3% reduced Skill Speed ;; Allies in your Presence have 6% increased Attack Speed ;; Allies in your Presence have 6% increased Cast Speed|13108,49543
+s|Ally Damage|x2||Allies in your Presence deal 20% increased Damage ;; 10% reduced Damage|63243,48160
+s|Ancestral Boosted Area and Damage|x3||4% increased Area of Effect of Ancestrally Boosted Attacks ;; Ancestrally Boosted Attacks deal 8% increased Damage|30780,53261,18207
+s|Ancestral Boosted Attack Damage and Stun|x3||10% increased Stun Buildup ;; Ancestrally Boosted Attacks deal 16% increased Damage|54999,64900,17112
+s|Area Damage and Companion Area of Effect|x2||6% increased Area Damage ;; Companions have 10% increased Area of Effect|12893,65167
+s|Area and Presence|x1||9% increased Presence Area of Effect ;; 3% increased Area of Effect|23364
+s|Area and Presence|x2||15% reduced Presence Area of Effect ;; 6% increased Area of Effect|33781,65493
+s|Area and Presence|x2||20% increased Presence Area of Effect ;; 3% reduced Area of Effect|48614,9018
+s|Attack Damage and Companion Damage as Chaos|x4||6% increased Attack Damage ;; Companions gain 4% Damage as extra Chaos Damage|43064,62096,63192,28414
+s|Attack Damage and Companion Damage as Cold|x2||6% increased Attack Damage ;; Companions gain 4% Damage as extra Cold Damage|3665,32185
+s|Attack Damage and Presence Area|x2||10% increased Presence Area of Effect ;; 6% increased Attack Damage|24801,31545
+s|Attack Damage with Ally|x2||Allies in your Presence deal 8% increased Damage ;; 8% increased Attack Damage while you have an Ally in your Presence|10305,45215
+s|Attack Damage with Ally|x1||16% increased Attack Damage while you have an Ally in your Presence|35011
+s|Attack Damage with nearby Ally|x2||16% increased Attack Damage while you have an Ally in your Presence|25213,21871
+s|Attack Speed|x3||4% increased Attack Speed while a Rare or Unique Enemy is in your Presence|41171,37767,6596
+s|Attack Speed and Companion Attack Speed|x1||2% increased Attack Speed ;; Companions have 6% increased Attack Speed|28142
+s|Attack Speed and Minion Attack Speed|x2||3% increased Attack Speed ;; Minions have 3% increased Attack Speed|40105,30258
+s|Attack Speed with Companion in Presence|x2||4% increased Attack Speed while your Companion is in your Presence|30197,52415
+s|Attack and Minion Damage|x2||8% increased Attack Damage ;; Minions deal 8% increased Damage|3723,16413
+s|Aura Effect|x7||Aura Skills have 5% increased Magnitudes|61836,45354,64948,48264,17655,50558,12462
+s|Aura Magnitude|x2||Aura Skills have 5% increased Magnitudes|34892,12066
+s|Banner Aura Effect|x2||Banner Skills have 12% increased Aura Magnitudes|65439,6623
+s|Command Skill Cooldown|x2||Minions have 25% increased Cooldown Recovery Rate for Command Skills|761,22133
+s|Command Skill Cooldown|x2||Minions have 20% increased Cooldown Recovery Rate for Command Skills|35645,6077
+s|Command Skill Damage|x2||Minions deal 20% increased Damage with Command Skills|32847,25927
+s|Command Skill Damage|x1||Minions deal 15% increased Damage with Command Skills|41511
+s|Companion Attack Speed|x1||Companions have 10% increased Attack Speed|44684
+s|Companion Damage|x2||Companions deal 15% increased Damage|44309,44485
+s|Companion Damage|x4||Companions deal 12% increased Damage|39495,39986,46386,57933
+s|Companion Damage and Companion Life|x2||Companions deal 12% increased Damage ;; Companions have 12% increased maximum Life|8789,29930
+s|Companion Reservation|x2||8% increased Reservation Efficiency of Companion Skills|47443,44699
+s|Companion Resistance and Life|x1||Companions have +12% to all Elemental Resistances ;; Companions have 12% increased maximum Life|50118
+s|Critical Chance|x2||12% increased Critical Hit Chance against Enemies that have entered your Presence Recently|11509,7465
+s|Damage and Companion Damage|x7||Companions deal 12% increased Damage ;; 10% increased Damage while your Companion is in your Presence|55635,53893,52440,32943,16938,30910,34702
+s|Damage and Minion Damage|x3||15% increased Damage ;; Minions deal 15% increased Damage|61471,61977,15580
+s|Damage with Companion in Presence|x4||12% increased Damage while your Companion is in your Presence|40333,43102,24178,42998
+s|Defences and Companion Life|x9||Companions have 12% increased maximum Life ;; 10% increased Armour, Evasion and Energy Shield while your Companion is in your Presence|57089,51807,22368,63182,59647,16568,27048,47375,63618
+s|Evasion and Companion Movement Speed|x2||10% increased Evasion Rating ;; Companions have 8% increased Movement Speed|6530,24269
+s|Herald Reservation|x4||6% increased Reservation Efficiency of Herald Skills|35284,31898,38763,22188
+s|Herald Reservation|x3||8% increased Reservation Efficiency of Herald Skills|60480,8157,178
+s|Life Leech and Companion Damage|x1||8% increased amount of Life Leeched ;; Companions deal 12% increased Damage|18519
+s|Life Regeneration Rate and Presence|x2||5% increased Life Regeneration rate ;; 10% increased Presence Area of Effect|24325,40006
+s|Minion Area|x3||Minions have 8% increased Area of Effect|45343,57021,50483
+s|Minion Attack and Cast Speed|x3||Minions have 3% increased Attack and Cast Speed|8357,10742,41991
+s|Minion Attack and Cast Speed|x2||Minions have 5% increased Attack and Cast Speed|1928,56284
+s|Minion Cold Resistance|x1||Minions have +20% to Cold Resistance|47284
+s|Minion Cold Resistance|x2||Minions have +20% to Cold Resistance ;; Minions have +3% to Maximum Cold Resistances|3332,61768
+s|Minion Critical Chance|x3||Minions have 20% increased Critical Hit Chance|18160,15809,26945
+s|Minion Critical Damage|x2||Minions have 15% increased Critical Damage Bonus|34199,43557
+s|Minion Damage|x6||Minions deal 12% increased Damage|36025,33612,40200,61842,37594,8983
+s|Minion Damage|x4||Minions deal 15% increased Damage|43385,22221,29985,61113
+s|Minion Damage|x15||Minions deal 10% increased Damage|9065,1447,22393,28458,95,8737,58651,44951,22783,54036,17501,50720,47155,3443,63545
+s|Minion Damage|x1||Minions deal 16% increased Damage|64653
+s|Minion Damage and Command Skill Cooldown|x1||Minions deal 6% increased Damage ;; Minions have 8% increased Cooldown Recovery Rate for Command Skills|43979
+s|Minion Damage and Command Speed|x3||Minions deal 6% increased Damage ;; Minions have 8% increased Cooldown Recovery Rate for Command Skills|4345,14598,50837
+s|Minion Damage and Duration|x1||Minions deal 8% increased Damage ;; 8% increased Minion Duration|11048
+s|Minion Damage and Duration|x1||Minions deal 6% increased Damage ;; 6% increased Minion Duration|752
+s|Minion Damage and Life|x4||Minions have 6% increased maximum Life ;; Minions deal 6% increased Damage|54453,19006,39461,229
+s|Minion Duration|x2||25% increased Minion Duration|829,19966
+s|Minion Duration|x1||12% increased Minion Duration|53444
+s|Minion Duration|x1||16% increased Minion Duration|52676
+s|Minion Fire Resistance|x2||Minions have +3% to Maximum Fire Resistances ;; Minions have +20% to Fire Resistance|25303,33225
+s|Minion Fire Resistance|x1||Minions have +20% to Fire Resistance|15194
+s|Minion Life|x10||Minions have 10% increased maximum Life|30554,3363,38433,17378,40894,1218,2606,21606,14548,10320
+s|Minion Life|x5||Minions have 12% increased maximum Life|40511,58368,3866,32258,14712
+s|Minion Life and Chaos Resistance|x4||Minions have 8% increased maximum Life ;; Minions have +7% to Chaos Resistance|41497,10055,56956,54632
+s|Minion Life and Minion Revive Speed|x1||Minions have 10% increased maximum Life ;; Minions Revive 8% faster|15358
+s|Minion Life and Physical Damage Reduction|x1||Minions have 8% increased maximum Life ;; Minions have 8% additional Physical Damage Reduction|18245
+s|Minion Lightning Resistance|x2||Minions have +20% to Lightning Resistance ;; Minions have +3% to Maximum Lightning Resistances|14575,63926
+s|Minion Lightning Resistance|x1||Minions have +20% to Lightning Resistance|3414
+s|Minion Physical Damage Reduction|x1||Minions have 12% additional Physical Damage Reduction ;; Minions have 25% increased Evasion Rating|4407
+s|Minion Physical Damage Reduction|x1||Minions have 12% additional Physical Damage Reduction|43366
+s|Minion Resistances|x3||Minions have +8% to all Elemental Resistances|22331,48611,4271
+s|Minion Revive Speed|x2||Minions Revive 5% faster|44255,28573
+s|Minion Stun Buildup|x2||Minions cause 15% increased Stun Buildup|17394,45530
+s|Presence Area|x10||20% increased Presence Area of Effect|8171,45162,21861,60551,59498,4921,26194,53166,5740,17792
+s|Presence Area|x2||15% increased Presence Area of Effect|52807,53675
+s|Presence Area|x1||25% increased Presence Area of Effect|33348
+s|Presence Area|x1||25% reduced Presence Area of Effect|11463
+s|Presence Area and Companion Area|x1||10% increased Presence Area of Effect ;; Companions have 10% increased Area of Effect|55664
+s|Puppet Master chance|x5||15% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill|14686,53795,53324,13123,62723
+s|Sentinels|x5||10% increased Damage ;; Minions deal 10% increased Damage|34493,65328,54964,49593,4725
+s|Spell and Minion Damage|x3||10% increased Spell Damage ;; Minions deal 10% increased Damage|36286,14033,41130

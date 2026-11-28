@@ -1,0 +1,25 @@
+{
+  "title": "Test answer: what helps the pet",
+  "question": "Which fixture passives help a minion build?",
+  "ref": "abcdef1234567890",
+  "analysed": "2026-11-28",
+  "summary": ["Pack Leader is the key node.", "Minion Life also applies."],
+  "coverage": "companions",
+  "kinds": [
+    { "id": "companion", "label": "Companions", "short": "C", "default": true },
+    { "id": "reviving", "label": "Other reviving minions", "short": "R", "default": true },
+    { "id": "temporary", "label": "Temporary minions", "short": "T", "default": false }
+  ],
+  "groups": [
+    { "key": "buff", "label": "Buffs", "colour": "#ffa31a", "note": "Stats on the minion.", "for": ["companion"],
+      "nodes": { "10": "15% more damage for the pet",
+                 "12": { "why": "", "for": ["companion", "reviving", "temporary"] },
+                 "11": { "why": "works only if all your minions are Companions", "onlyWith": ["companion"] } } },
+    { "key": "near", "label": "Buffs while near you", "colour": "#2ee6c5", "for": ["companion", "reviving", "temporary"],
+      "nodes": { "30": { "needs": "in your Presence" }, "20": "", "99999": "id that does not exist" } },
+    { "key": "trap", "label": "Traps", "colour": "#ff3b3b", "for": ["temporary"],
+      "nodes": { "31": "you lose it with Temporary minions" } },
+    { "key": "unrelated", "label": "Look-alikes", "colour": "#6f7682", "for": [], "hidden": true,
+      "nodes": { "42": "fire, not minions" } }
+  ]
+}

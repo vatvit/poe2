@@ -1,0 +1,1447 @@
+{
+ "title": "Passives for a minion build",
+ "question": "Which passives affect my minions: Companions, other reviving minions, temporary minions?",
+ "ref": "bd87e6512c",
+ "analysed": "2026-11-29",
+ "exportVersion": "0.5.5",
+ "summary": [
+  "Tick what your build has under \"My build has\"; the tree and the list follow. ⚠ marks a passive your build breaks.",
+  "Companion core: Trusted Kinship (two Companions) + Wild Protector (an extra Bear outside the limit) + The Catha's Balance (weapon damage to Companions).",
+  "Inspiring Ally makes Companion-damage increases apply to you too: key for a hybrid build.",
+  "Generic \"Minion\" passives reach all three kinds; revive passives only Companions and reviving minions; Known by All, Expendable Army and Minion Duration only Temporary minions.",
+  "Avoid: Lone Warrior, Embrace the Darkness, Lord of the Wilds, Presence-shrinking nodes. Lifelong Friend breaks if you have non-Companion minions.",
+  "Rules: docs/game/stat-targets.md and docs/game/companions.md"
+ ],
+ "coverage": "companions",
+ "kinds": [
+  {
+   "id": "companion",
+   "label": "Companions",
+   "short": "C",
+   "default": true
+  },
+  {
+   "id": "reviving",
+   "label": "Other reviving minions",
+   "short": "R",
+   "default": true
+  },
+  {
+   "id": "temporary",
+   "label": "Temporary minions",
+   "short": "T",
+   "default": true
+  }
+ ],
+ "groups": [
+  {
+   "key": "buff",
+   "label": "Buffs your minions",
+   "colour": "#ffa31a",
+   "note": "Stats applied to the minions themselves. Badges show which kinds get it.",
+   "for": [
+    "companion",
+    "reviving",
+    "temporary"
+   ],
+   "nodes": {
+    "45228": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "37769": {
+     "why": "Companion damage, plus your damage while it is near you",
+     "for": [
+      "companion"
+     ]
+    },
+    "21519": {
+     "why": "Companion damage, plus your damage while it is near you",
+     "for": [
+      "companion"
+     ]
+    },
+    "34443": {
+     "why": "mastery: effects not in the official export, check in game",
+     "for": [
+      "companion"
+     ]
+    },
+    "62779": {
+     "why": "mastery: effects not in the official export, check in game",
+     "for": [
+      "companion"
+     ]
+    },
+    "32096": {
+     "why": "mastery: effects not in the official export, check in game",
+     "for": [
+      "companion"
+     ]
+    },
+    "54198": {
+     "why": "mastery: effects not in the official export, check in game",
+     "for": [
+      "companion"
+     ]
+    },
+    "33514": {
+     "why": "mastery: effects not in the official export, check in game",
+     "for": [
+      "companion"
+     ]
+    },
+    "19542": {
+     "why": "mastery: effects not in the official export, check in game",
+     "for": [
+      "companion"
+     ]
+    },
+    "24889": {
+     "why": "mastery: effects not in the official export, check in game",
+     "for": [
+      "companion"
+     ]
+    },
+    "24948": {
+     "why": "mastery: effects not in the official export, check in game",
+     "for": [
+      "companion"
+     ]
+    },
+    "56701": {
+     "why": "mastery: effects not in the official export, check in game",
+     "for": [
+      "companion"
+     ]
+    },
+    "37971": {
+     "why": "mastery: effects not in the official export, check in game",
+     "for": [
+      "companion"
+     ]
+    },
+    "712": {
+     "why": "+30% Companion AoE",
+     "for": [
+      "companion"
+     ]
+    },
+    "1448": {
+     "why": "+20% Companion movement speed",
+     "for": [
+      "companion"
+     ]
+    },
+    "47853": {
+     "why": "Companion gains 12% as extra Chaos",
+     "for": [
+      "companion"
+     ]
+    },
+    "52568": {
+     "why": "Companion gains 12% as extra Cold",
+     "for": [
+      "companion"
+     ]
+    },
+    "34478": {
+     "why": "40% Companion poison chance",
+     "for": [
+      "companion"
+     ]
+    },
+    "5191": {
+     "why": "Companion Onslaught on kill",
+     "for": [
+      "companion"
+     ]
+    },
+    "56489": {
+     "why": "+10% Companion damage per Idol (and reservation)",
+     "for": [
+      "companion"
+     ]
+    },
+    "37266": {
+     "why": "+20% Companion life",
+     "for": [
+      "companion"
+     ]
+    },
+    "60992": {
+     "why": "your flask life recovery also heals the Companion",
+     "for": [
+      "companion"
+     ]
+    },
+    "55450": {
+     "why": "Companions in your Presence get Onslaught while you are Shapeshifted",
+     "for": [
+      "companion"
+     ],
+     "needs": "in your Presence, while Shapeshifted"
+    },
+    "47088": {
+     "why": "+60% Companion damage vs Immobilised (pair with immobilise)",
+     "for": [
+      "companion"
+     ]
+    },
+    "8791": {
+     "why": "Companion gains your Strength",
+     "for": [
+      "companion"
+     ]
+    },
+    "765": {
+     "why": "KEY: Companion gets 60% of your main-hand weapon damage as added attack damage",
+     "for": [
+      "companion"
+     ]
+    },
+    "17600": {
+     "why": "Companion leeches when you leech",
+     "for": [
+      "companion"
+     ]
+    },
+    "7553": {
+     "why": "+20% Companion life (it also takes 5% of your hits)",
+     "for": [
+      "companion"
+     ]
+    },
+    "33585": {
+     "why": "+30% Companion chaos and elemental resistances",
+     "for": [
+      "companion"
+     ]
+    },
+    "23961": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "10041": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "63246": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "12893": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "65167": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "43064": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "62096": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "63192": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "28414": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "3665": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "32185": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "28142": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "44684": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "44309": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "44485": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "39495": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "39986": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "46386": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "57933": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "8789": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "29930": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "50118": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "55635": {
+     "why": "Companion damage, plus your damage while it is near you",
+     "for": [
+      "companion"
+     ]
+    },
+    "53893": {
+     "why": "Companion damage, plus your damage while it is near you",
+     "for": [
+      "companion"
+     ]
+    },
+    "52440": {
+     "why": "Companion damage, plus your damage while it is near you",
+     "for": [
+      "companion"
+     ]
+    },
+    "32943": {
+     "why": "Companion damage, plus your damage while it is near you",
+     "for": [
+      "companion"
+     ]
+    },
+    "16938": {
+     "why": "Companion damage, plus your damage while it is near you",
+     "for": [
+      "companion"
+     ]
+    },
+    "30910": {
+     "why": "Companion damage, plus your damage while it is near you",
+     "for": [
+      "companion"
+     ]
+    },
+    "34702": {
+     "why": "Companion damage, plus your damage while it is near you",
+     "for": [
+      "companion"
+     ]
+    },
+    "57089": {
+     "why": "Companion life, plus your defences while it is near you",
+     "for": [
+      "companion"
+     ]
+    },
+    "51807": {
+     "why": "Companion life, plus your defences while it is near you",
+     "for": [
+      "companion"
+     ]
+    },
+    "22368": {
+     "why": "Companion life, plus your defences while it is near you",
+     "for": [
+      "companion"
+     ]
+    },
+    "63182": {
+     "why": "Companion life, plus your defences while it is near you",
+     "for": [
+      "companion"
+     ]
+    },
+    "59647": {
+     "why": "Companion life, plus your defences while it is near you",
+     "for": [
+      "companion"
+     ]
+    },
+    "16568": {
+     "why": "Companion life, plus your defences while it is near you",
+     "for": [
+      "companion"
+     ]
+    },
+    "27048": {
+     "why": "Companion life, plus your defences while it is near you",
+     "for": [
+      "companion"
+     ]
+    },
+    "47375": {
+     "why": "Companion life, plus your defences while it is near you",
+     "for": [
+      "companion"
+     ]
+    },
+    "63618": {
+     "why": "Companion life, plus your defences while it is near you",
+     "for": [
+      "companion"
+     ]
+    },
+    "6530": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "24269": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "18519": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "55664": {
+     "why": "",
+     "for": [
+      "companion"
+     ]
+    },
+    "28254": {
+     "why": "Spirit Walker: Bear Spirit (Wild Protector) gains Embrace of the Wild",
+     "for": [
+      "companion"
+     ]
+    },
+    "762": "",
+    "39470": "",
+    "39935": "keystone: amulet bonuses go to your minions instead of you",
+    "62670": "mastery: effects not in the official export, check in game",
+    "48290": "mastery: effects not in the official export, check in game",
+    "41225": "mastery: effects not in the official export, check in game",
+    "56926": "mastery: effects not in the official export, check in game",
+    "9083": "mastery: effects not in the official export, check in game",
+    "15842": "mastery: effects not in the official export, check in game",
+    "24929": "mastery: effects not in the official export, check in game",
+    "9212": "mastery: effects not in the official export, check in game",
+    "4663": "mastery: effects not in the official export, check in game",
+    "54849": "mastery: effects not in the official export, check in game",
+    "47242": "mastery: effects not in the official export, check in game",
+    "14505": "mastery: effects not in the official export, check in game",
+    "34552": "mastery: effects not in the official export, check in game",
+    "32278": "mastery: effects not in the official export, check in game",
+    "20119": "mastery: effects not in the official export, check in game",
+    "43647": "mastery: effects not in the official export, check in game",
+    "1220": "mastery: effects not in the official export, check in game",
+    "39416": "mastery: effects not in the official export, check in game",
+    "35492": "mastery: effects not in the official export, check in game",
+    "30459": "mastery: effects not in the official export, check in game",
+    "61992": "mastery: effects not in the official export, check in game",
+    "20558": "",
+    "35560": {
+     "why": "scales with different persistent minion types: 2 Companions via Trusted Kinship count",
+     "for": [
+      "companion",
+      "reviving"
+     ],
+     "needs": "a Command skill"
+    },
+    "48565": "+20% minion damage (and yours)",
+    "42660": "minion damage/speed from your Rage",
+    "49153": "+30% minion damage (and yours)",
+    "61026": "",
+    "30523": "",
+    "5777": "",
+    "34553": "+30% minion damage if you hit recently",
+    "30720": "",
+    "21164": "",
+    "53910": "minions recoup and gain chaos, but YOU lose life and resistances",
+    "64139": {
+     "why": "scales with different persistent minion types: 2 Companions via Trusted Kinship count",
+     "for": [
+      "companion",
+      "reviving"
+     ],
+     "needs": "a Command skill"
+    },
+    "41905": {
+     "why": "faster revive: only minions that revive",
+     "for": [
+      "companion",
+      "reviving"
+     ]
+    },
+    "31175": "",
+    "14945": "",
+    "23078": "",
+    "19644": "",
+    "55375": "+15% minion life; you regen per minion",
+    "31129": {
+     "why": "35% faster revive, but only if ALL your minions are Companions",
+     "for": [
+      "companion"
+     ],
+     "onlyWith": [
+      "companion"
+     ]
+    },
+    "62887": "",
+    "27779": {
+     "why": "Elemental Archon on revive",
+     "for": [
+      "companion",
+      "reviving"
+     ]
+    },
+    "27009": {
+     "why": "",
+     "needs": "two active Offerings"
+    },
+    "39857": {
+     "why": "+100% Command damage but −15% minion attack/cast speed",
+     "needs": "a Command skill"
+    },
+    "11376": "",
+    "59541": "+40% minion life",
+    "20388": "",
+    "55180": "",
+    "21251": {
+     "why": "Command skill use can revive a permanent minion",
+     "for": [
+      "companion",
+      "reviving"
+     ],
+     "needs": "a Command skill"
+    },
+    "38972": {
+     "why": "faster revive: only minions that revive",
+     "for": [
+      "companion",
+      "reviving"
+     ]
+    },
+    "8957": "",
+    "17229": "",
+    "49088": "",
+    "36507": "",
+    "40105": "",
+    "30258": "",
+    "3723": "",
+    "16413": "",
+    "761": {
+     "why": "",
+     "needs": "a Command skill"
+    },
+    "22133": {
+     "why": "",
+     "needs": "a Command skill"
+    },
+    "35645": {
+     "why": "",
+     "needs": "a Command skill"
+    },
+    "6077": {
+     "why": "",
+     "needs": "a Command skill"
+    },
+    "32847": {
+     "why": "",
+     "needs": "a Command skill"
+    },
+    "25927": {
+     "why": "",
+     "needs": "a Command skill"
+    },
+    "41511": {
+     "why": "",
+     "needs": "a Command skill"
+    },
+    "61471": "",
+    "61977": "",
+    "15580": "",
+    "45343": "",
+    "57021": "",
+    "50483": "",
+    "8357": "",
+    "10742": "",
+    "41991": "",
+    "1928": "",
+    "56284": "",
+    "47284": "",
+    "3332": "",
+    "61768": "",
+    "18160": "",
+    "15809": "",
+    "26945": "",
+    "34199": "",
+    "43557": "",
+    "36025": "",
+    "33612": "",
+    "40200": "",
+    "61842": "",
+    "37594": "",
+    "8983": "",
+    "43385": "",
+    "22221": "",
+    "29985": "",
+    "61113": "",
+    "9065": "",
+    "1447": "",
+    "22393": "",
+    "28458": "",
+    "95": "",
+    "8737": "",
+    "58651": "",
+    "44951": "",
+    "22783": "",
+    "54036": "",
+    "17501": "",
+    "50720": "",
+    "47155": "",
+    "3443": "",
+    "63545": "",
+    "64653": "",
+    "43979": {
+     "why": "",
+     "needs": "a Command skill"
+    },
+    "4345": {
+     "why": "",
+     "needs": "a Command skill"
+    },
+    "14598": {
+     "why": "",
+     "needs": "a Command skill"
+    },
+    "50837": {
+     "why": "",
+     "needs": "a Command skill"
+    },
+    "11048": "damage for all; duration only matters for Temporary minions",
+    "752": "damage for all; duration only matters for Temporary minions",
+    "54453": "",
+    "19006": "",
+    "39461": "",
+    "229": "",
+    "25303": "",
+    "33225": "",
+    "15194": "",
+    "30554": "",
+    "3363": "",
+    "38433": "",
+    "17378": "",
+    "40894": "",
+    "1218": "",
+    "2606": "",
+    "21606": "",
+    "14548": "",
+    "10320": "",
+    "40511": "",
+    "58368": "",
+    "3866": "",
+    "32258": "",
+    "14712": "",
+    "41497": "",
+    "10055": "",
+    "56956": "",
+    "54632": "",
+    "15358": {
+     "why": "faster revive: only minions that revive",
+     "for": [
+      "companion",
+      "reviving"
+     ]
+    },
+    "18245": "",
+    "14575": "",
+    "63926": "",
+    "3414": "",
+    "4407": "",
+    "43366": "",
+    "22331": "",
+    "48611": "",
+    "4271": "",
+    "44255": {
+     "why": "faster revive: only minions that revive",
+     "for": [
+      "companion",
+      "reviving"
+     ]
+    },
+    "28573": {
+     "why": "faster revive: only minions that revive",
+     "for": [
+      "companion",
+      "reviving"
+     ]
+    },
+    "17394": "",
+    "45530": "",
+    "34493": "",
+    "65328": "",
+    "54964": "",
+    "49593": "",
+    "4725": "",
+    "36286": "",
+    "14033": "",
+    "41130": "",
+    "26926": {
+     "why": "Archon of Undeath = 25% more minion damage on Command use",
+     "needs": "a Command skill"
+    },
+    "47420": {
+     "why": "+2 Temporary minions, +20% minion duration",
+     "for": [
+      "temporary"
+     ]
+    },
+    "57079": {
+     "why": "+2 Temporary minions",
+     "for": [
+      "temporary"
+     ]
+    },
+    "62210": {
+     "why": "Puppet Master: minions get more speed and Command damage",
+     "needs": "a Command skill"
+    },
+    "14258": {
+     "why": "Puppet Master: minions get more speed and Command damage",
+     "needs": "a Command skill"
+    },
+    "829": {
+     "why": "longer-lived Temporary minions",
+     "for": [
+      "temporary"
+     ]
+    },
+    "19966": {
+     "why": "longer-lived Temporary minions",
+     "for": [
+      "temporary"
+     ]
+    },
+    "53444": {
+     "why": "longer-lived Temporary minions",
+     "for": [
+      "temporary"
+     ]
+    },
+    "52676": {
+     "why": "longer-lived Temporary minions",
+     "for": [
+      "temporary"
+     ]
+    },
+    "14686": {
+     "why": "Puppet Master: minions get more speed and Command damage",
+     "needs": "a Command skill"
+    },
+    "53795": {
+     "why": "Puppet Master: minions get more speed and Command damage",
+     "needs": "a Command skill"
+    },
+    "53324": {
+     "why": "Puppet Master: minions get more speed and Command damage",
+     "needs": "a Command skill"
+    },
+    "13123": {
+     "why": "Puppet Master: minions get more speed and Command damage",
+     "needs": "a Command skill"
+    },
+    "62723": {
+     "why": "Puppet Master: minions get more speed and Command damage",
+     "needs": "a Command skill"
+    }
+   }
+  },
+  {
+   "key": "near",
+   "label": "Buffs while they are near you",
+   "colour": "#2ee6c5",
+   "note": "\"Allies in your Presence\": minions are Allies (poe2db), so these apply while a minion is in your Presence.",
+   "for": [
+    "companion",
+    "reviving",
+    "temporary"
+   ],
+   "nodes": {
+    "33979": {
+     "why": "keystone: your charges go to allies INSTEAD of you",
+     "needs": "in your Presence"
+    },
+    "17725": {
+     "why": "",
+     "needs": "in your Presence"
+    },
+    "18158": {
+     "why": "",
+     "needs": "in your Presence"
+    },
+    "13468": {
+     "why": "",
+     "needs": "in your Presence"
+    },
+    "27108": {
+     "why": "",
+     "needs": "in your Presence"
+    },
+    "34340": {
+     "why": "",
+     "needs": "in your Presence"
+    },
+    "26085": {
+     "why": "",
+     "needs": "in your Presence"
+    },
+    "37872": {
+     "why": "",
+     "needs": "in your Presence"
+    },
+    "23352": {
+     "why": "",
+     "needs": "in your Presence"
+    },
+    "14761": {
+     "why": "KEY: allies in your Presence deal +40% damage, and +40% Presence AoE",
+     "needs": "in your Presence"
+    },
+    "16249": {
+     "why": "KEY: allies get 25% of your weapon damage as added attack damage",
+     "needs": "in your Presence"
+    },
+    "45586": {
+     "why": "",
+     "needs": "in your Presence"
+    },
+    "13108": {
+     "why": "",
+     "needs": "in your Presence"
+    },
+    "49543": {
+     "why": "",
+     "needs": "in your Presence"
+    },
+    "63243": {
+     "why": "",
+     "needs": "in your Presence"
+    },
+    "48160": {
+     "why": "",
+     "needs": "in your Presence"
+    },
+    "64299": {
+     "why": "stronger auras; auras also buff allies in your Presence",
+     "needs": "an aura; in your Presence"
+    },
+    "61836": {
+     "why": "stronger auras; auras also buff allies in your Presence",
+     "needs": "an aura; in your Presence"
+    },
+    "45354": {
+     "why": "stronger auras; auras also buff allies in your Presence",
+     "needs": "an aura; in your Presence"
+    },
+    "64948": {
+     "why": "stronger auras; auras also buff allies in your Presence",
+     "needs": "an aura; in your Presence"
+    },
+    "48264": {
+     "why": "stronger auras; auras also buff allies in your Presence",
+     "needs": "an aura; in your Presence"
+    },
+    "17655": {
+     "why": "stronger auras; auras also buff allies in your Presence",
+     "needs": "an aura; in your Presence"
+    },
+    "50558": {
+     "why": "stronger auras; auras also buff allies in your Presence",
+     "needs": "an aura; in your Presence"
+    },
+    "12462": {
+     "why": "stronger auras; auras also buff allies in your Presence",
+     "needs": "an aura; in your Presence"
+    },
+    "34892": {
+     "why": "stronger auras; auras also buff allies in your Presence",
+     "needs": "an aura; in your Presence"
+    },
+    "12066": {
+     "why": "stronger auras; auras also buff allies in your Presence",
+     "needs": "an aura; in your Presence"
+    }
+   }
+  },
+  {
+   "key": "enable",
+   "label": "Enablers: more, cheaper or closer minions",
+   "colour": "#ffe14d",
+   "note": "Spirit and reservation (only Companions and reviving minions reserve Spirit), extra Companions, Presence size.",
+   "for": [
+    "companion",
+    "reviving"
+   ],
+   "nodes": {
+    "62743": {
+     "why": "KEY Spirit Walker: grants a Bear Spirit Companion that does NOT count toward your Companion limit",
+     "for": [
+      "companion"
+     ]
+    },
+    "32560": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "29162": "more Spirit: room for Companions and reviving minions",
+    "5733": "more Spirit: room for Companions and reviving minions",
+    "41861": {
+     "why": "KEY keystone: TWO Companions of different types, 30% more Companion reservation efficiency",
+     "for": [
+      "companion"
+     ]
+    },
+    "46644": "more Spirit: room for Companions and reviving minions",
+    "10315": {
+     "why": "cheaper Companions (Spirit)",
+     "for": [
+      "companion"
+     ]
+    },
+    "65243": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "1861": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "8143": "more Spirit: room for Companions and reviving minions",
+    "31826": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "33240": "cheaper minion skills (Spirit)",
+    "35918": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "54814": "more Spirit: room for Companions and reviving minions",
+    "16204": "more Spirit: room for Companions and reviving minions",
+    "48734": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "39887": {
+     "why": "Spirit Walker: a Unique Tamed Beast as a Companion",
+     "for": [
+      "companion"
+     ]
+    },
+    "52971": "cheaper minion skills (Spirit)",
+    "22908": "more Spirit: room for Companions and reviving minions",
+    "23364": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "48614": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "9018": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "24801": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "31545": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "47443": {
+     "why": "cheaper Companions (Spirit)",
+     "for": [
+      "companion"
+     ]
+    },
+    "44699": {
+     "why": "cheaper Companions (Spirit)",
+     "for": [
+      "companion"
+     ]
+    },
+    "24325": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "40006": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "8171": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "45162": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "21861": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "60551": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "59498": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "4921": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "26194": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "53166": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "5740": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "17792": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "52807": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "53675": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "33348": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "15044": {
+     "why": "Persistent Buffs reserve 50% less: Rhoa Mount is a Persistent Buff Companion (check in game)",
+     "for": [
+      "companion"
+     ]
+    },
+    "40687": {
+     "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    }
+   }
+  },
+  {
+   "key": "you",
+   "label": "Benefits YOU for having minions",
+   "colour": "#ff6fb5",
+   "note": "Not a minion buff: rewards you while your minions are near, or when they die.",
+   "for": [
+    "companion"
+   ],
+   "nodes": {
+    "10305": {
+     "why": "YOU deal more damage while a minion is near",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ],
+     "needs": "an ally in your Presence"
+    },
+    "45215": {
+     "why": "YOU deal more damage while a minion is near",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ],
+     "needs": "an ally in your Presence"
+    },
+    "35011": {
+     "why": "YOU deal more damage while a minion is near",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ],
+     "needs": "an ally in your Presence"
+    },
+    "32799": "benefits you while your Companion or ally is near; does not buff the Companion",
+    "32655": "benefits you while your Companion or ally is near; does not buff the Companion",
+    "16150": "KEY for hybrid builds: increases to Companion damage also apply to YOU",
+    "21784": {
+     "why": "benefits you while your Companion or ally is near; does not buff the Companion",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "25213": {
+     "why": "benefits you while your Companion or ally is near; does not buff the Companion",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "21871": {
+     "why": "benefits you while your Companion or ally is near; does not buff the Companion",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "30197": "benefits you while your Companion or ally is near; does not buff the Companion",
+    "52415": "benefits you while your Companion or ally is near; does not buff the Companion",
+    "40333": "benefits you while your Companion or ally is near; does not buff the Companion",
+    "43102": "benefits you while your Companion or ally is near; does not buff the Companion",
+    "24178": "benefits you while your Companion or ally is near; does not buff the Companion",
+    "42998": "benefits you while your Companion or ally is near; does not buff the Companion",
+    "8397": {
+     "why": "YOU gain spell damage when a minion died recently: Temporary minions die often",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "18485": {
+     "why": "you gain Volatility when a Persistent Reviving minion is killed",
+     "for": [
+      "companion",
+      "reviving"
+     ]
+    }
+   }
+  },
+  {
+   "key": "trap",
+   "label": "Traps for a minion build",
+   "colour": "#ff3b3b",
+   "note": "Cost Spirit, cut auras, or shrink Presence.",
+   "for": [
+    "companion",
+    "reviving"
+   ],
+   "nodes": {
+    "42017": "Ritualist: 25% reduced Spirit",
+    "61942": "50% less Spirit",
+    "43854": {
+     "why": "shrinks your Presence, so the Companion drops out of it more often",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "41076": "you have NO Spirit, so no Companion",
+    "46365": "gigantic minions, but 25% reduced minion reservation efficiency",
+    "12964": {
+     "why": "your auras stop affecting allies, so your Companion loses them",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "37778": "20% reduced Spirit reservation efficiency (+40% minion efficiency: check the net)",
+    "53187": {
+     "why": "shrinks your Presence, so the Companion drops out of it more often",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "33781": {
+     "why": "shrinks your Presence",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "65493": {
+     "why": "shrinks your Presence",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
+    "11463": {
+     "why": "shrinks your Presence",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    }
+   }
+  },
+  {
+   "key": "unrelated",
+   "label": "Look-alikes: do not affect your minions",
+   "colour": "#6f7682",
+   "note": "Totems, shapeshift, enemy Beasts, Heralds, Banners. Hidden by default.",
+   "for": [],
+   "hidden": true,
+   "nodes": {
+    "63493": "",
+    "45202": "",
+    "46421": "",
+    "57775": "",
+    "16114": "",
+    "52038": "",
+    "12786": "",
+    "55491": "",
+    "3762": "",
+    "39411": "",
+    "49049": "",
+    "8916": "",
+    "59720": "",
+    "52618": "",
+    "5410": "",
+    "15030": "",
+    "17664": "",
+    "44765": "",
+    "26214": "Archon buffs on YOU; halves Archon of Undeath (a minion buff): mild anti-synergy",
+    "42245": "",
+    "3921": "",
+    "53607": "",
+    "63031": "",
+    "4331": "",
+    "9896": "",
+    "30395": "",
+    "48617": "",
+    "35187": "",
+    "3663": "",
+    "9863": "",
+    "49661": "",
+    "32951": "",
+    "43791": "",
+    "56388": "",
+    "51105": "",
+    "9328": "",
+    "3348": "",
+    "26104": "",
+    "4086": "",
+    "29881": "",
+    "63236": "",
+    "62523": "",
+    "58747": "",
+    "5580": "",
+    "44373": "",
+    "15839": "",
+    "30780": "",
+    "53261": "",
+    "18207": "",
+    "54999": "",
+    "64900": "",
+    "17112": "",
+    "41171": "",
+    "37767": "",
+    "6596": "",
+    "65439": "",
+    "6623": "",
+    "11509": "",
+    "7465": "",
+    "35284": "",
+    "31898": "",
+    "38763": "",
+    "22188": "",
+    "60480": "",
+    "8157": "",
+    "178": ""
+   }
+  }
+ ]
+}

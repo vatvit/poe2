@@ -1,0 +1,276 @@
+# Passives affecting Companions — 263 nodes — export 0.5.5 (bd87e65)
+
+## Companion [certain]: 85
+- Trusted Kinship (keystone, id 41861): You can have two Companions of different types
+30% more Reservation Efficiency of Companion Skills
+20% less Reservation Efficiency of non-Companion Skills
+- Bond of the Ape (notable, id 712): 12% increased Area of Effect; Companions have 30% increased Area of Effect
+- Bond of the Cat (notable, id 1448): Companions have 20% increased Movement Speed; 5% reduced Movement Speed Penalty from using Skills while moving
+- Bond of the Mamba (notable, id 47853): Gain 4% of Physical Damage as extra Chaos Damage; Companions gain 12% Damage as extra Chaos Damage
+- Bond of the Owl (notable, id 52568): Gain 6% of Damage as Extra Cold Damage; Companions gain 12% Damage as extra Cold Damage
+- Bond of the Viper (notable, id 34478): 16% increased Skill Effect Duration; Companions have a 40% chance to Poison on Hit
+- Bond of the Wolf (notable, id 5191): 6% increased Attack Speed; Companions have 50% chance to gain Onslaught on Kill
+- Captivating Companionship (notable, id 32799): 5% of Damage from Hits is taken from your Damageable Companion's Life before you; 20% increased Armour, Evasion and Energy Shield while your Companion is in your Presence
+- Easy Going (notable, id 10315): 25% increased Reservation Efficiency of Companion Skills
+- Hunting Companion (notable, id 32655): 20% increased Culling Strike Threshold; Culling Strike against Beasts while your Companion is in your Presence
+- Inspiring Ally (notable, id 16150): Increases and Reductions to Companion Damage also apply to you
+- Lifelong Friend (notable, id 31129): Minions Revive 35% faster if all your Minions are Companions
+- Nourishing Ally (notable, id 37266): Companions have 20% increased maximum Life; 20% increased Life Recovery Rate while your Companion is in your Presence
+- Nurturing Guardian (notable, id 60992): Life Recovery from your Flasks also applies to your Companions
+- Rallying Form (notable, id 55450): Companions in your Presence have Onslaught while you are Shapeshifted
+- Sic 'Em (notable, id 47088): Companions deal 60% increased damage against Immobilised enemies
+- Sturdy Ally (notable, id 8791): Companions gain your Strength; +15 to Strength
+- Thirsting Ally (notable, id 17600): Leeching Life from your Hits causes your Companion to also Leech the same amount of Life
+- Trusted Partner (notable, id 7553): Companions have 20% increased maximum Life; 5% of Damage from Hits is taken from your Damageable Companion's Life before you
+- Unspoken Bond (notable, id 33585): Companions have +30% to Chaos Resistance; Companions have +30% to all Elemental Resistances
+- Companion Life and Area (ascendancy, id 45228): Companions have 10% increased Area of Effect; Companions have 15% increased maximum Life
+- Idolatry (ascendancy, id 56489): Companions deal 10% increased damage per Idol in your Equipment; 2% increased Reservation Efficiency of Skills per Idol in your Equipment; -4% to all Elemental Resistances per non-Idol Augment in your Equipment
+- Shared Companion Damage (ascendancy, id 21519): Companions deal 10% increased Damage; 10% increased Damage while your Companion is in your Presence
+- Shared Companion Damage (ascendancy, id 37769): Companions deal 10% increased Damage; 10% increased Damage while your Companion is in your Presence
+- The Catha's Balance (ascendancy, id 765): Companions gain added Attack damage equal to 60% of your main hand Weapon's damage
+- Companion Mastery (mastery, id 19542): 
+- Companion Mastery (mastery, id 24889): 
+- Companion Mastery (mastery, id 24948): 
+- Companion Mastery (mastery, id 32096): 
+- Companion Mastery (mastery, id 33514): 
+- Companion Mastery (mastery, id 34443): 
+- Companion Mastery (mastery, id 37971): 
+- Companion Mastery (mastery, id 54198): 
+- Companion Mastery (mastery, id 56701): 
+- Companion Mastery (mastery, id 62779): 
+- Ailment Threshold and Companion Resistance (small, id 10041): 8% increased Elemental Ailment Threshold; Companions have +12% to all Elemental Resistances
+- Ailment Threshold and Companion Resistance (small, id 23961): 8% increased Elemental Ailment Threshold; Companions have +12% to all Elemental Resistances
+- Ailment Threshold and Companion Resistance (small, id 63246): 8% increased Elemental Ailment Threshold; Companions have +12% to all Elemental Resistances
+- Area Damage and Companion Area of Effect (small, id 12893): 6% increased Area Damage; Companions have 10% increased Area of Effect
+- Area Damage and Companion Area of Effect (small, id 65167): 6% increased Area Damage; Companions have 10% increased Area of Effect
+- Attack Damage and Companion Damage as Chaos (small, id 28414): 6% increased Attack Damage; Companions gain 4% Damage as extra Chaos Damage
+- Attack Damage and Companion Damage as Chaos (small, id 43064): 6% increased Attack Damage; Companions gain 4% Damage as extra Chaos Damage
+- Attack Damage and Companion Damage as Chaos (small, id 62096): 6% increased Attack Damage; Companions gain 4% Damage as extra Chaos Damage
+- Attack Damage and Companion Damage as Chaos (small, id 63192): 6% increased Attack Damage; Companions gain 4% Damage as extra Chaos Damage
+- Attack Damage and Companion Damage as Cold (small, id 3665): 6% increased Attack Damage; Companions gain 4% Damage as extra Cold Damage
+- Attack Damage and Companion Damage as Cold (small, id 32185): 6% increased Attack Damage; Companions gain 4% Damage as extra Cold Damage
+- Attack Speed and Companion Attack Speed (small, id 28142): 2% increased Attack Speed; Companions have 6% increased Attack Speed
+- Attack Speed with Companion in Presence (small, id 30197): 4% increased Attack Speed while your Companion is in your Presence
+- Attack Speed with Companion in Presence (small, id 52415): 4% increased Attack Speed while your Companion is in your Presence
+- Companion Attack Speed (small, id 44684): Companions have 10% increased Attack Speed
+- Companion Damage (small, id 39495): Companions deal 12% increased Damage
+- Companion Damage (small, id 39986): Companions deal 12% increased Damage
+- Companion Damage (small, id 44309): Companions deal 15% increased Damage
+- Companion Damage (small, id 44485): Companions deal 15% increased Damage
+- Companion Damage (small, id 46386): Companions deal 12% increased Damage
+- Companion Damage (small, id 57933): Companions deal 12% increased Damage
+- Companion Damage and Companion Life (small, id 8789): Companions deal 12% increased Damage; Companions have 12% increased maximum Life
+- Companion Damage and Companion Life (small, id 29930): Companions deal 12% increased Damage; Companions have 12% increased maximum Life
+- Companion Reservation (small, id 44699): 8% increased Reservation Efficiency of Companion Skills
+- Companion Reservation (small, id 47443): 8% increased Reservation Efficiency of Companion Skills
+- Companion Resistance and Life (small, id 50118): Companions have +12% to all Elemental Resistances; Companions have 12% increased maximum Life
+- Damage and Companion Damage (small, id 16938): Companions deal 12% increased Damage; 10% increased Damage while your Companion is in your Presence
+- Damage and Companion Damage (small, id 30910): Companions deal 12% increased Damage; 10% increased Damage while your Companion is in your Presence
+- Damage and Companion Damage (small, id 32943): Companions deal 12% increased Damage; 10% increased Damage while your Companion is in your Presence
+- Damage and Companion Damage (small, id 34702): Companions deal 12% increased Damage; 10% increased Damage while your Companion is in your Presence
+- Damage and Companion Damage (small, id 52440): Companions deal 12% increased Damage; 10% increased Damage while your Companion is in your Presence
+- Damage and Companion Damage (small, id 53893): Companions deal 12% increased Damage; 10% increased Damage while your Companion is in your Presence
+- Damage and Companion Damage (small, id 55635): Companions deal 12% increased Damage; 10% increased Damage while your Companion is in your Presence
+- Damage with Companion in Presence (small, id 24178): 12% increased Damage while your Companion is in your Presence
+- Damage with Companion in Presence (small, id 40333): 12% increased Damage while your Companion is in your Presence
+- Damage with Companion in Presence (small, id 42998): 12% increased Damage while your Companion is in your Presence
+- Damage with Companion in Presence (small, id 43102): 12% increased Damage while your Companion is in your Presence
+- Defences and Companion Life (small, id 16568): Companions have 12% increased maximum Life; 10% increased Armour, Evasion and Energy Shield while your Companion is in your Presence
+- Defences and Companion Life (small, id 22368): Companions have 12% increased maximum Life; 10% increased Armour, Evasion and Energy Shield while your Companion is in your Presence
+- Defences and Companion Life (small, id 27048): Companions have 12% increased maximum Life; 10% increased Armour, Evasion and Energy Shield while your Companion is in your Presence
+- Defences and Companion Life (small, id 47375): Companions have 12% increased maximum Life; 10% increased Armour, Evasion and Energy Shield while your Companion is in your Presence
+- Defences and Companion Life (small, id 51807): Companions have 12% increased maximum Life; 10% increased Armour, Evasion and Energy Shield while your Companion is in your Presence
+- Defences and Companion Life (small, id 57089): Companions have 12% increased maximum Life; 10% increased Armour, Evasion and Energy Shield while your Companion is in your Presence
+- Defences and Companion Life (small, id 59647): Companions have 12% increased maximum Life; 10% increased Armour, Evasion and Energy Shield while your Companion is in your Presence
+- Defences and Companion Life (small, id 63182): Companions have 12% increased maximum Life; 10% increased Armour, Evasion and Energy Shield while your Companion is in your Presence
+- Defences and Companion Life (small, id 63618): Companions have 12% increased maximum Life; 10% increased Armour, Evasion and Energy Shield while your Companion is in your Presence
+- Evasion and Companion Movement Speed (small, id 6530): 10% increased Evasion Rating; Companions have 8% increased Movement Speed
+- Evasion and Companion Movement Speed (small, id 24269): 10% increased Evasion Rating; Companions have 8% increased Movement Speed
+- Life Leech and Companion Damage (small, id 18519): 8% increased amount of Life Leeched; Companions deal 12% increased Damage
+- Presence Area and Companion Area (small, id 55664): 10% increased Presence Area of Effect; Companions have 10% increased Area of Effect
+
+## Minion (applies to Companions) [applies]: 154
+- Lord of the Wilds (keystone, id 61942): You can equip a non-Unique Sceptre while wielding a Talisman
+50% less Spirit
+Non-Minion Skills have 50% less Reservation Efficiency
+- Necromantic Talisman (keystone, id 39935): All bonuses from Equipped Amulet apply to your Minions instead of you
+- Among the Hordes (notable, id 20558): 3% increased Movement Speed; 15% increased Attack Damage; Minions have 10% increased Movement Speed
+- At your Command (notable, id 35560): Minions deal 10% increased Damage with Command Skills for each different type of Persistent Minion in your Presence
+- Bringer of Order (notable, id 48565): 20% increased Damage; Minions deal 20% increased Damage
+- Comradery (notable, id 49153): 30% increased Damage; Minions deal 30% increased Damage
+- Crystalline Flesh (notable, id 61026): Minions have +20% to all Elemental Resistances; Minions have +5% to all Maximum Elemental Resistances
+- Dead can Dance (notable, id 30523): Minions have 25% increased maximum Life; Minions have 25% increased Evasion Rating
+- Deadly Swarm (notable, id 5777): Minions deal 15% increased Damage; Minions have 20% increased Critical Hit Chance
+- Emboldening Lead (notable, id 34553): Minions deal 30% increased Damage if you've Hit Recently
+- Empowering Remains (notable, id 8397): 40% increased Spell Damage if one of your Minions has died Recently
+- Entropic Incarnation (notable, id 30720): Minions have +13% to Chaos Resistance; Minions gain 10% of Physical Damage as Chaos Damage
+- Expendable Army (notable, id 47420): 20% increased Minion Duration; Temporary Minion Skills have +2 to Limit of Minions summoned
+- Fleshcrafting (notable, id 21164): Minions gain 15% of their maximum Life as Extra maximum Energy Shield; 4% of Maximum Life Converted to Energy Shield
+- Forbidden Path (notable, id 53910): 5% reduced maximum Life; -10% to all Elemental Resistances; Minions Recoup 30% of Damage taken as Life; Minions Gain 20% of Elemental Damage as Extra Chaos Damage
+- Friend to Many (notable, id 64139): Minions deal 10% increased Damage with Command Skills for each different type of Persistent Minion in your Presence
+- Gigantic Following (notable, id 46365): Your Minions are Gigantic; 25% reduced Reservation Efficiency of Minion Skills
+- Gravedigger (notable, id 41905): Minions Revive 15% faster; Recover 2% of maximum Life when one of your Minions is Revived
+- Grip of Evil (notable, id 31175): Minions have 40% increased Critical Damage Bonus
+- Growing Swarm (notable, id 14945): Minions have 20% increased Area of Effect; Minions have 20% increased Cooldown Recovery Rate
+- Holy Protector (notable, id 23078): Minions have 25% increased maximum Life; 10% increased Block chance
+- Known by All (notable, id 57079): Temporary Minion Skills have +2 to Limit of Minions summoned
+- Left Hand of Darkness (notable, id 19644): Minions have 20% additional Physical Damage Reduction; Minions have +23% to Chaos Resistance; Attacks Gain 5% of Damage as extra Chaos Damage
+- Licking Wounds (notable, id 55375): Minions have 15% increased maximum Life; 5% increased Life and Mana Regeneration Rate for each Minion in your Presence, up to a maximum of 40%
+- Living Death (notable, id 62887): Minions have +22% to all Elemental Resistances; Minions have +3% to all Maximum Elemental Resistances
+- Long Distance Relationship (notable, id 31826): 30% increased Presence Area of Effect; Minions have 15% increased Area of Effect
+- Lord of Horrors (notable, id 33240): 12% increased Reservation Efficiency of Minion Skills
+- Lord of the Squall (notable, id 27779): Grant Elemental Archon to your Minions for 5 seconds when they Revive
+- Lust for Sacrifice (notable, id 27009): 50% increased Minion Damage while you have at least two different active Offerings
+- Mentorship (notable, id 39857): Minions have 15% reduced Attack Speed; Minions have 15% reduced Cast Speed; Minions deal 100% increased Damage with Command Skills
+- Necrotic Touch (notable, id 11376): Minions have 40% increased Critical Hit Chance
+- Necrotised Flesh (notable, id 59541): Minions have 40% increased maximum Life; Minions have 10% reduced Life Recovery rate
+- Pack Encouragement (notable, id 21784): 5% increased Attack Damage for each Minion in your Presence, up to a maximum of 80%
+- Regenerative Flesh (notable, id 20388): 6% of Damage taken Recouped as Life; Minions Recoup 15% of Damage taken as Life
+- Relentless Fallen (notable, id 55180): 3% increased Movement Speed; Minions have 20% increased Movement Speed; Minions have 8% increased Attack and Cast Speed
+- Replenishing Horde (notable, id 21251): 25% Chance to revive a random Permanent Minion whenever you use a Command Skill; 25% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill
+- Restless Dead (notable, id 38972): Minions Revive 25% faster
+- Right Hand of Darkness (notable, id 8957): Minions have 20% increased Area of Effect; Minions have 10% chance to inflict Withered on Hit; Spells Gain 5% of Damage as extra Chaos Damage
+- Self Sacrificing (notable, id 37778): 20% reduced Spirit Reservation Efficiency of Skills; 40% increased Reservation Efficiency of Minion Skills
+- Silent Guardian (notable, id 17229): Minions have +20% to all Elemental Resistances; 20% increased Elemental Ailment Threshold
+- Splintering Force (notable, id 49088): Minions Break Armour equal to 3% of Physical damage dealt
+- The Soul Meridian (notable, id 52971): Gain Deflection Rating equal to 8% of Evasion Rating; 8% faster start of Energy Shield Recharge; 10% increased Mana Cost Efficiency; 10% increased Reservation Efficiency of Minion Skills
+- Unstable Bond (notable, id 18485): Gain 3 Volatility when an Allied Persistent Reviving Minion is Killed
+- Vile Mending (notable, id 36507): Minions have 20% increased maximum Life; Minions Regenerate 3% of maximum Life per second; Minions have +13% to Chaos Resistance
+- Minion Damage (ascendancy, id 762): Minions deal 20% increased Damage
+- Minion Life (ascendancy, id 39470): Minions have 12% increased maximum Life
+- Attack and Minion Damage (small, id 3723): 8% increased Attack Damage; Minions deal 8% increased Damage
+- Attack and Minion Damage (small, id 16413): 8% increased Attack Damage; Minions deal 8% increased Damage
+- Command Skill Cooldown (small, id 761): Minions have 25% increased Cooldown Recovery Rate for Command Skills
+- Command Skill Cooldown (small, id 6077): Minions have 20% increased Cooldown Recovery Rate for Command Skills
+- Command Skill Cooldown (small, id 22133): Minions have 25% increased Cooldown Recovery Rate for Command Skills
+- Command Skill Cooldown (small, id 35645): Minions have 20% increased Cooldown Recovery Rate for Command Skills
+- Command Skill Damage (small, id 25927): Minions deal 20% increased Damage with Command Skills
+- Command Skill Damage (small, id 32847): Minions deal 20% increased Damage with Command Skills
+- Command Skill Damage (small, id 41511): Minions deal 15% increased Damage with Command Skills
+- Damage and Minion Damage (small, id 15580): 15% increased Damage; Minions deal 15% increased Damage
+- Damage and Minion Damage (small, id 61471): 15% increased Damage; Minions deal 15% increased Damage
+- Damage and Minion Damage (small, id 61977): 15% increased Damage; Minions deal 15% increased Damage
+- Minion Area (small, id 45343): Minions have 8% increased Area of Effect
+- Minion Area (small, id 50483): Minions have 8% increased Area of Effect
+- Minion Area (small, id 57021): Minions have 8% increased Area of Effect
+- Minion Attack and Cast Speed (small, id 1928): Minions have 5% increased Attack and Cast Speed
+- Minion Attack and Cast Speed (small, id 8357): Minions have 3% increased Attack and Cast Speed
+- Minion Attack and Cast Speed (small, id 10742): Minions have 3% increased Attack and Cast Speed
+- Minion Attack and Cast Speed (small, id 41991): Minions have 3% increased Attack and Cast Speed
+- Minion Attack and Cast Speed (small, id 56284): Minions have 5% increased Attack and Cast Speed
+- Minion Cold Resistance (small, id 3332): Minions have +20% to Cold Resistance; Minions have +3% to Maximum Cold Resistances
+- Minion Cold Resistance (small, id 47284): Minions have +20% to Cold Resistance
+- Minion Cold Resistance (small, id 61768): Minions have +20% to Cold Resistance; Minions have +3% to Maximum Cold Resistances
+- Minion Critical Chance (small, id 15809): Minions have 20% increased Critical Hit Chance
+- Minion Critical Chance (small, id 18160): Minions have 20% increased Critical Hit Chance
+- Minion Critical Chance (small, id 26945): Minions have 20% increased Critical Hit Chance
+- Minion Critical Damage (small, id 34199): Minions have 15% increased Critical Damage Bonus
+- Minion Critical Damage (small, id 43557): Minions have 15% increased Critical Damage Bonus
+- Minion Damage (small, id 95): Minions deal 10% increased Damage
+- Minion Damage (small, id 1447): Minions deal 10% increased Damage
+- Minion Damage (small, id 3443): Minions deal 10% increased Damage
+- Minion Damage (small, id 8737): Minions deal 10% increased Damage
+- Minion Damage (small, id 8983): Minions deal 12% increased Damage
+- Minion Damage (small, id 9065): Minions deal 10% increased Damage
+- Minion Damage (small, id 17501): Minions deal 10% increased Damage
+- Minion Damage (small, id 22221): Minions deal 15% increased Damage
+- Minion Damage (small, id 22393): Minions deal 10% increased Damage
+- Minion Damage (small, id 22783): Minions deal 10% increased Damage
+- Minion Damage (small, id 28458): Minions deal 10% increased Damage
+- Minion Damage (small, id 29985): Minions deal 15% increased Damage
+- Minion Damage (small, id 33612): Minions deal 12% increased Damage
+- Minion Damage (small, id 36025): Minions deal 12% increased Damage
+- Minion Damage (small, id 37594): Minions deal 12% increased Damage
+- Minion Damage (small, id 40200): Minions deal 12% increased Damage
+- Minion Damage (small, id 43385): Minions deal 15% increased Damage
+- Minion Damage (small, id 44951): Minions deal 10% increased Damage
+- Minion Damage (small, id 47155): Minions deal 10% increased Damage
+- Minion Damage (small, id 50720): Minions deal 10% increased Damage
+- Minion Damage (small, id 54036): Minions deal 10% increased Damage
+- Minion Damage (small, id 58651): Minions deal 10% increased Damage
+- Minion Damage (small, id 61113): Minions deal 15% increased Damage
+- Minion Damage (small, id 61842): Minions deal 12% increased Damage
+- Minion Damage (small, id 63545): Minions deal 10% increased Damage
+- Minion Damage (small, id 64653): Minions deal 16% increased Damage
+- Minion Damage and Command Skill Cooldown (small, id 43979): Minions deal 6% increased Damage; Minions have 8% increased Cooldown Recovery Rate for Command Skills
+- Minion Damage and Command Speed (small, id 4345): Minions deal 6% increased Damage; Minions have 8% increased Cooldown Recovery Rate for Command Skills
+- Minion Damage and Command Speed (small, id 14598): Minions deal 6% increased Damage; Minions have 8% increased Cooldown Recovery Rate for Command Skills
+- Minion Damage and Command Speed (small, id 50837): Minions deal 6% increased Damage; Minions have 8% increased Cooldown Recovery Rate for Command Skills
+- Minion Damage and Duration (small, id 752): Minions deal 6% increased Damage; 6% increased Minion Duration
+- Minion Damage and Duration (small, id 11048): Minions deal 8% increased Damage; 8% increased Minion Duration
+- Minion Damage and Life (small, id 229): Minions have 6% increased maximum Life; Minions deal 6% increased Damage
+- Minion Damage and Life (small, id 19006): Minions have 6% increased maximum Life; Minions deal 6% increased Damage
+- Minion Damage and Life (small, id 39461): Minions have 6% increased maximum Life; Minions deal 6% increased Damage
+- Minion Damage and Life (small, id 54453): Minions have 6% increased maximum Life; Minions deal 6% increased Damage
+- Minion Fire Resistance (small, id 15194): Minions have +20% to Fire Resistance
+- Minion Fire Resistance (small, id 25303): Minions have +3% to Maximum Fire Resistances; Minions have +20% to Fire Resistance
+- Minion Fire Resistance (small, id 33225): Minions have +3% to Maximum Fire Resistances; Minions have +20% to Fire Resistance
+- Minion Life (small, id 1218): Minions have 10% increased maximum Life
+- Minion Life (small, id 2606): Minions have 10% increased maximum Life
+- Minion Life (small, id 3363): Minions have 10% increased maximum Life
+- Minion Life (small, id 3866): Minions have 12% increased maximum Life
+- Minion Life (small, id 10320): Minions have 10% increased maximum Life
+- Minion Life (small, id 14548): Minions have 10% increased maximum Life
+- Minion Life (small, id 14712): Minions have 12% increased maximum Life
+- Minion Life (small, id 17378): Minions have 10% increased maximum Life
+- Minion Life (small, id 21606): Minions have 10% increased maximum Life
+- Minion Life (small, id 30554): Minions have 10% increased maximum Life
+- Minion Life (small, id 32258): Minions have 12% increased maximum Life
+- Minion Life (small, id 38433): Minions have 10% increased maximum Life
+- Minion Life (small, id 40511): Minions have 12% increased maximum Life
+- Minion Life (small, id 40894): Minions have 10% increased maximum Life
+- Minion Life (small, id 58368): Minions have 12% increased maximum Life
+- Minion Life and Chaos Resistance (small, id 10055): Minions have 8% increased maximum Life; Minions have +7% to Chaos Resistance
+- Minion Life and Chaos Resistance (small, id 41497): Minions have 8% increased maximum Life; Minions have +7% to Chaos Resistance
+- Minion Life and Chaos Resistance (small, id 54632): Minions have 8% increased maximum Life; Minions have +7% to Chaos Resistance
+- Minion Life and Chaos Resistance (small, id 56956): Minions have 8% increased maximum Life; Minions have +7% to Chaos Resistance
+- Minion Life and Minion Revive Speed (small, id 15358): Minions have 10% increased maximum Life; Minions Revive 8% faster
+- Minion Life and Physical Damage Reduction (small, id 18245): Minions have 8% increased maximum Life; Minions have 8% additional Physical Damage Reduction
+- Minion Lightning Resistance (small, id 3414): Minions have +20% to Lightning Resistance
+- Minion Lightning Resistance (small, id 14575): Minions have +20% to Lightning Resistance; Minions have +3% to Maximum Lightning Resistances
+- Minion Lightning Resistance (small, id 63926): Minions have +20% to Lightning Resistance; Minions have +3% to Maximum Lightning Resistances
+- Minion Physical Damage Reduction (small, id 4407): Minions have 12% additional Physical Damage Reduction; Minions have 25% increased Evasion Rating
+- Minion Physical Damage Reduction (small, id 43366): Minions have 12% additional Physical Damage Reduction
+- Minion Resistances (small, id 4271): Minions have +8% to all Elemental Resistances
+- Minion Resistances (small, id 22331): Minions have +8% to all Elemental Resistances
+- Minion Resistances (small, id 48611): Minions have +8% to all Elemental Resistances
+- Minion Revive Speed (small, id 28573): Minions Revive 5% faster
+- Minion Revive Speed (small, id 44255): Minions Revive 5% faster
+- Minion Stun Buildup (small, id 17394): Minions cause 15% increased Stun Buildup
+- Minion Stun Buildup (small, id 45530): Minions cause 15% increased Stun Buildup
+- Sentinels (small, id 4725): 10% increased Damage; Minions deal 10% increased Damage
+- Sentinels (small, id 34493): 10% increased Damage; Minions deal 10% increased Damage
+- Sentinels (small, id 49593): 10% increased Damage; Minions deal 10% increased Damage
+- Sentinels (small, id 54964): 10% increased Damage; Minions deal 10% increased Damage
+- Sentinels (small, id 65328): 10% increased Damage; Minions deal 10% increased Damage
+- Spell and Minion Damage (small, id 14033): 10% increased Spell Damage; Minions deal 10% increased Damage
+- Spell and Minion Damage (small, id 36286): 10% increased Spell Damage; Minions deal 10% increased Damage
+- Spell and Minion Damage (small, id 41130): 10% increased Spell Damage; Minions deal 10% increased Damage
+
+## Allies (probably applies) [probable]: 24
+- Conduit (keystone, id 33979): If you would gain a Charge, Allies in your Presence gain that Charge instead
+- Bonded Precision (notable, id 17725): Allies in your Presence have 25% increased Critical Hit Chance; 25% increased Critical Hit Chance
+- Give Up Your Essence (notable, id 13468): Allies in your Presence Regenerate 2% of your Maximum Life per second; 30% increased Life Cost of Skills
+- Lead by Example (notable, id 40687): 30% increased Presence Area of Effect; Allies in your Presence have 30% increased Glory generation
+- Lone Warrior (notable, id 12964): Aura Skills have 14% increased Magnitudes; Your Aura Buffs do not affect Allies
+- Mass Hysteria (notable, id 27108): Allies in your Presence have 6% increased Attack Speed; 6% increased Attack Speed
+- Mass Rejuvenation (notable, id 34340): Allies in your Presence Regenerate 1% of your Maximum Life per second; Regenerate 0.5% of maximum Life per second
+- Presence Present (notable, id 37872): Allies in your Presence have +100 to Accuracy Rating; 35% increased Attack Damage while you have an Ally in your Presence
+- Warlord Berserker (notable, id 53187): 40% reduced Presence Area of Effect; Allies in your Presence Regenerate 5 Rage per second if you have gained Rage Recently
+- Warlord Leader (notable, id 14761): Allies in your Presence deal 40% increased Damage; 40% increased Presence Area of Effect
+- Bringer of Flame (ascendancy, id 18158): All Damage from you and Allies in your Presence
+contributes to Flammability and Ignite Magnitudes
+- Necromantic Conduit (ascendancy, id 26085): While you are not on Low Mana, you and Allies in your Presence have Unholy Might; Lose 5% of maximum Mana per Second
+- Rupture the Soul (ascendancy, id 23352): Cursed Enemies killed by you, or by Allies in your Presence, have a 33% chance to explode, dealing a quarter of their maximum Life as Chaos damage
+- Watch How I Do It (ascendancy, id 16249): Allies in your Presence gain added Attack Damage equal
+to 25% of your main hand Weapon's damage
+- Ally Attack and Cast Speed (small, id 13108): 3% reduced Skill Speed; Allies in your Presence have 6% increased Attack Speed; Allies in your Presence have 6% increased Cast Speed
+- Ally Attack and Cast Speed (small, id 49543): 3% reduced Skill Speed; Allies in your Presence have 6% increased Attack Speed; Allies in your Presence have 6% increased Cast Speed
+- Ally Attack Damage (small, id 45586): Allies in your Presence deal 16% increased Damage
+- Ally Damage (small, id 48160): Allies in your Presence deal 20% increased Damage; 10% reduced Damage
+- Ally Damage (small, id 63243): Allies in your Presence deal 20% increased Damage; 10% reduced Damage
+- Attack Damage with Ally (small, id 10305): Allies in your Presence deal 8% increased Damage; 8% increased Attack Damage while you have an Ally in your Presence
+- Attack Damage with Ally (small, id 35011): 16% increased Attack Damage while you have an Ally in your Presence
+- Attack Damage with Ally (small, id 45215): Allies in your Presence deal 8% increased Damage; 8% increased Attack Damage while you have an Ally in your Presence
+- Attack Damage with nearby Ally (small, id 21871): 16% increased Attack Damage while you have an Ally in your Presence
+- Attack Damage with nearby Ally (small, id 25213): 16% increased Attack Damage while you have an Ally in your Presence

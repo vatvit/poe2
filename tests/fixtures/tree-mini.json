@@ -1,0 +1,29 @@
+{
+  "tree": "Default",
+  "classes": [{ "name": "Huntress", "base_str": 7, "base_dex": 15, "base_int": 7, "ascendancies": [{ "id": "Huntress1", "name": "Fake Ascendancy" }] }],
+  "groups": { "1": { "x": 0, "y": 0, "orbits": [0], "nodes": ["1"] } },
+  "nodes": {
+    "root": { "group": 0, "orbit": 0, "orbitIndex": 0, "out": ["1"], "in": [], "edges": [0] },
+    "1":  { "skill": 1,  "name": "Huntress Start", "classStartIndex": 0, "stats": [], "x": 0, "y": 0, "group": 1, "orbit": 0, "orbitIndex": 0, "in": [], "out": ["10", "20", "30", "40"] },
+    "10": { "skill": 10, "name": "Companion Damage", "isNotable": true, "stats": ["[Companion|Companions] deal 15% increased Damage"], "x": 400, "y": -300, "group": 1, "orbit": 0, "orbitIndex": 0, "in": ["1"], "out": ["11", "12"] },
+    "11": { "skill": 11, "name": "Loyal Bond", "stats": ["Your Companion gains 5% of Life Regeneration"], "x": 700, "y": -500, "group": 1, "orbit": 0, "orbitIndex": 0, "in": ["10"], "out": [] },
+    "12": { "skill": 12, "name": "Pack Leader", "isKeystone": true, "stats": ["[Minion|Minions] deal 10% more Damage", "[Companion|Companions] have 10% increased maximum Life"], "x": 900, "y": -100, "group": 1, "orbit": 0, "orbitIndex": 0, "in": ["10"], "out": [] },
+    "20": { "skill": 20, "name": "Minion Life", "stats": ["[Minion|Minions] have 12% increased maximum Life"], "x": -400, "y": -300, "group": 1, "orbit": 0, "orbitIndex": 0, "in": ["1"], "out": ["21"] },
+    "21": { "skill": 21, "name": "Beast Gift", "ascendancyId": "Huntress1", "stats": ["[Minion|Minions] gain 10% of [Physical|Physical Damage] as Extra Damage"], "x": -900, "y": -700, "group": 1, "orbit": 0, "orbitIndex": 0, "in": ["20"], "out": [] },
+    "30": { "skill": 30, "name": "Rallying Presence", "isNotable": true, "stats": ["[Allies|Allies] in your [Presence] deal 10% increased Damage"], "x": -400, "y": 300, "group": 1, "orbit": 0, "orbitIndex": 0, "in": ["1"], "out": ["31"] },
+    "31": { "skill": 31, "name": "Minimalist", "stats": ["10% increased Damage while you have no [TemporaryMinion|Temporary Minions]"], "x": -700, "y": 600, "group": 1, "orbit": 0, "orbitIndex": 0, "in": ["30"], "out": [] },
+    "40": { "skill": 40, "name": "Strength", "stats": ["+5 to [Strength]"], "x": 400, "y": 300, "group": 1, "orbit": 0, "orbitIndex": 0, "in": ["1"], "out": ["41", "42"] },
+    "41": { "skill": 41, "name": "Jewel Socket", "isJewelSocket": true, "stats": [], "x": 700, "y": 500, "group": 1, "orbit": 0, "orbitIndex": 0, "in": ["40"], "out": [] },
+    "42": { "skill": 42, "name": "Searing Heat", "isNotable": true, "stats": ["20% increased [Fire|Fire Damage]"], "x": 900, "y": 200, "group": 1, "orbit": 0, "orbitIndex": 0, "in": ["40"], "out": [] }
+  },
+  "edges": [
+    { "from": "root", "to": 1 },
+    { "from": 1, "to": 10 }, { "from": 10, "to": 11 }, { "from": 10, "to": 12 },
+    { "from": 1, "to": 20 }, { "from": 20, "to": 21 },
+    { "from": 1, "to": 30 }, { "from": 30, "to": 31 },
+    { "from": 1, "to": 40 }, { "from": 40, "to": 41 }, { "from": 40, "to": 42 }
+  ],
+  "skillOverrides": {},
+  "jewelSlots": [41],
+  "min_x": -1000, "min_y": -800, "max_x": 1000, "max_y": 800
+}

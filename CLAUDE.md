@@ -1,0 +1,29 @@
+# POE2 — instructions for Claude
+
+Project knowledge lives in `docs/`. Start at `docs/_index.md`, and see `docs/sources.md` for
+which sources to trust.
+
+## External access (granted by the user, 2026-11-28)
+
+- **Web search:** allowed freely in this project, no need to ask.
+- **Fetching sources:** pick the lightest method that works, in this order:
+  1. **Script requests** (HTTP/JSON/HTML fetched by a script). If the fetch will be repeated,
+     put it in a project `.sh` script that runs in Docker; don't use ad-hoc host runtimes.
+  2. **Browser** (Claude in Chrome), **only** when the data needs the page to render or JS
+     events to fire and no request-based route exists. When you use it, say why requests
+     weren't enough.
+- Once you know which method a source needs, record it in `docs/sources.md` so nobody
+  has to work it out again.
+
+## Answering game questions
+
+- **Passive tree questions: analyse, don't string-match** (user's instruction). Read the
+  candidate nodes (keyword search is only the first sweep), judge each by game mechanics
+  (`docs/game/`), then write an answer file `tools/tree/answers/<slug>.json` (format in
+  `docs/tools/passive-tree-viewer.md`). Check it with
+  `scripts/tree-query.sh --answer <slug>`: no missing ids, no duplicates, nothing left
+  unclassified. Reply with the URL `http://localhost:3038/tree/?answer=<slug>` plus the
+  key findings. Make sure `scripts/serve.sh` is running.
+- Mechanics learned during an analysis go into `docs/game/<topic>.md`.
+- Run runtimes only through the `scripts/*.sh` wrappers. A host hook blocks any command
+  line that names `node`/`npm`, even inside `docker run`.

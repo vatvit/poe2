@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PoE2 passive tree — questions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: dark; font: 14px/1.4 system-ui, sans-serif; }
+  body { margin: 0; display: grid; grid-template: auto 1fr / 1fr 360px; height: 100vh; background: #0d0f12; color: #ddd; }
+  header { grid-column: 1 / 3; display: flex; gap: 12px; align-items: center; padding: 8px 12px; background: #16191e; border-bottom: 1px solid #262a31; }
+  header form { display: flex; gap: 6px; }
+  select, input, button { background: #22262d; color: #eee; border: 1px solid #353a43; border-radius: 4px; padding: 4px 8px; font: inherit; }
+  #version { margin-left: auto; color: #8a8f99; font-size: 12px; }
+  #error { grid-column: 1 / 3; background: #5a1a1a; color: #fff; padding: 8px 12px; }
+  #tree { width: 100%; height: 100%; display: block; cursor: grab; }
+  main { position: relative; min-height: 0; }
+  aside { overflow: auto; border-left: 1px solid #262a31; padding: 8px 12px; min-height: 0; }
+  aside h2 { font-size: 15px; margin: 4px 0 8px; }
+  .count { color: #8a8f99; font-weight: normal; margin-left: 4px; }
+  .tier h4 { margin: 10px 0 4px; display: flex; align-items: center; gap: 6px; }
+  .swatch { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .tier ol { margin: 0; padding-left: 22px; }
+  .tier li { cursor: pointer; padding: 1px 0; }
+  .tier li:hover { color: #fff; text-decoration: underline; }
+  .t-keystone { font-weight: 700; color: #f3e6c4; }
+  .t-notable { color: #e8dcc0; }
+  .t-ascendancy { color: #e0c070; font-style: italic; }
+  #details { border-top: 1px solid #262a31; margin-top: 12px; padding-top: 8px; }
+  #details h3, #tooltip h3 { margin: 0; font-size: 14px; }
+  .type, .muted { color: #8a8f99; font-size: 12px; }
+  #details ul, #tooltip ul { margin: 4px 0 0; padding-left: 18px; }
+  .summary { margin: 0 0 8px; padding-left: 18px; color: #e8e2d0; }
+  .note { margin: 0 0 4px; color: #9aa0aa; font-size: 12px; }
+  .why-inline { color: #8a8f99; font-size: 12px; }
+  .why { margin-top: 6px; color: #e0c070; font-size: 12px; }
+  .warn { color: #ffb45a; }
+  .build { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin: 0 0 8px; padding: 6px 8px; background: #16191e; border-radius: 4px; }
+  .build label { cursor: pointer; white-space: nowrap; }
+  .kb { display: inline-block; min-width: 14px; margin-left: 3px; padding: 0 3px; border-radius: 3px; background: #2a2f38; color: #c9cdd4; font-size: 10px; text-align: center; }
+  .needs { margin-left: 6px; padding: 0 4px; border: 1px solid #4a5060; border-radius: 3px; color: #b8bcc6; font-size: 11px; }
+  .times { color: #8a8f99; }
+  .tier.off h4 { opacity: 0.5; }
+  .tier li.unmet > span:first-child { text-decoration: line-through; opacity: 0.7; }
+  .unmet-why { display: block; color: #ffb45a; font-size: 11px; }
+  #tooltip { position: fixed; pointer-events: none; max-width: 340px; background: #1c2026ee; border: 1px solid #3a404a; border-radius: 4px; padding: 6px 8px; z-index: 10; }
+</style>
+</head>
+<body>
+<header>
+  <strong>PoE2 passive tree</strong>
+  <select id="preset" aria-label="Question"></select>
+  <form id="ask"><input id="keyword" placeholder="or a keyword, e.g. Minion, Fire, Totem" size="30"><button>Ask</button></form>
+  <button id="reset" type="button">Fit</button>
+  <span id="version">loading…</span>
+</header>
+<div id="error" hidden></div>
+<main><canvas id="tree"></canvas></main>
+<aside>
+  <div id="results"><p class="muted">Open an analysed answer (<code>?answer=…</code>), or use the quick search: a preset or a keyword. Hover over a node for its stats; click one to pin it. Drag to pan, scroll to zoom.</p></div>
+  <div id="details"></div>
+</aside>
+<div id="tooltip" hidden></div>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>

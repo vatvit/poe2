@@ -1,0 +1,29 @@
+---
+title: How to run
+description: Run, test and query the project's tools — everything goes through scripts that run in Docker.
+---
+
+# How to run
+
+Every runtime (Node, npm, Playwright, Chromium) runs **inside Docker**, using the image
+`mcr.microsoft.com/playwright:v1.57.0-jammy`. Nothing is installed on the host. All
+scripts share one runner, `scripts/_docker.sh`: it mounts the project at `/work` and runs
+as the host user.
+
+| Command | Does |
+|---|---|
+| `scripts/test.sh [unit\|e2e\|all]` | The test gate. The first run installs dev deps into `node_modules/` (in the container). Unit = `node --test`, E2E = Playwright. |
+| `scripts/serve.sh` | Serves `tools/` on <http://localhost:3038> (Ctrl-C to stop). |
+| `scripts/tree-query.sh <preset\|keyword> [ref] [--counts]` | Quick keyword search on the passive tree from the command line, against the live export. |
+| `scripts/tree-query.sh --answer <slug> [--for kind,kind] [--counts]` | Checks an analysed answer file against its export: missing ids, duplicates, unclassified hits. Exits non-zero on missing or duplicate ids. |
+| `scripts/screenshot.sh [--answer] <preset\|keyword\|slug>` | Screenshots the tree page against the live export into `test-results/`. |
+
+- **Ports** come from the shared kickoff port registry (`poe2` 3038 serve, `poe2/e2e` 3039,
+  `poe2/screenshot` 3040) and are defined once, in `scripts/ports.env`.
+- **Tests never touch the network.** E2E routes the official URLs to
+  `tests/fixtures/tree-mini.json` (fake data). Only `tree-query.sh` and `screenshot.sh`
+  use the live export.
+- **Generated, never hand-edited:** `node_modules/` and `test-results/`, both in
+  `.gitignore`.
+- **Script params are data:** each script validates its params against a fixed pattern and
+  passes them quoted. A param is never executed.

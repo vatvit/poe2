@@ -1,0 +1,168 @@
+// Canvas view of the whole passive tree: draw, highlight, pan/zoom, hit-test.
+import { nodeType, realNodes } from './query.mjs';
+
+const RADIUS = { keystone: 60, notable: 40, jewel: 35, mastery: 30, classStart: 50, ascendancy: 28, small: 22 };
+const MIN_PX = { keystone: 3, notable: 2.2, jewel: 2, mastery: 1.5, classStart: 3, ascendancy: 1.5, small: 1.2 };
+const BASE = { keystone: '#d8d2c2', notable: '#b7ad94', jewel: '#7fa3a8', mastery: '#6b6b6b', classStart: '#ffffff', ascendancy: '#9a8f7a', small: '#8a8578' };
+const BG = '#0d0f12';
+
+export class TreeView {
+  constructor(canvas, tree, { onHover = () => {}, onSelect = () => {} } = {}) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.onHover = onHover;
+    this.onSelect = onSelect;
+    this.highlight = new Map(); // id -> colour
+    this.nodes = realNodes(tree).map(([id, n]) => ({ id, x: n.x, y: n.y, type: nodeType(n), raw: n }));
+    this.byId = new Map(this.nodes.map((n) => [n.id, n]));
+    this.edges = (tree.edges || [])
+      .map((e) => [this.byId.get(String(e.from)), this.byId.get(String(e.to))])
+      .filter(([a, b]) => a && b && !a.raw.hideConnection && !b.raw.hideConnection);
+    this.bounds = { minX: tree.min_x, minY: tree.min_y, maxX: tree.max_x, maxY: tree.max_y };
+    this.#bindInput();
+    new ResizeObserver(() => this.resize()).observe(canvas);
+    this.resize();
+    this.fit();
+  }
+
+  resize() {
+    const dpr = window.devicePixelRatio || 1;
+    const { width, height } = this.canvas.getBoundingClientRect();
+    this.canvas.width = Math.max(1, Math.round(width * dpr));
+    this.canvas.height = Math.max(1, Math.round(height * dpr));
+    this.dpr = dpr;
+    this.draw();
+  }
+
+  fit() {
+    const { minX, minY, maxX, maxY } = this.bounds;
+    const w = this.canvas.width / this.dpr, h = this.canvas.height / this.dpr;
+    this.scale = 0.95 * Math.min(w / (maxX - minX), h / (maxY - minY));
+    this.ox = w / 2 - ((minX + maxX) / 2) * this.scale;
+    this.oy = h / 2 - ((minY + maxY) / 2) * this.scale;
+    this.draw();
+  }
+
+  /**
+   * @param {Map<string, string|{colour:string, ring?:boolean}>} map node id -> colour, or
+   *   {colour, ring: true} for a hollow ring (a condition the build breaks); empty = nothing highlighted
+   */
+  setHighlight(map) {
+    this.highlight = new Map([...map].map(([id, v]) => [id, typeof v === 'string' ? { colour: v } : v]));
+    this.draw();
+  }
+
+  centreOn(id, minScale = 0.25) {
+    const n = this.byId.get(id);
+    if (!n) return;
+    const w = this.canvas.width / this.dpr, h = this.canvas.height / this.dpr;
+    this.scale = Math.max(this.scale, minScale);
+    this.ox = w / 2 - n.x * this.scale;
+    this.oy = h / 2 - n.y * this.scale;
+    this.selected = id;
+    this.draw();
+  }
+
+  toScreen(n) { return [n.x * this.scale + this.ox, n.y * this.scale + this.oy]; }
+  radius(n) { return Math.max(RADIUS[n.type] * this.scale, MIN_PX[n.type]); }
+
+  draw() {
+    if (!this.nodes) return;
+    const { ctx } = this;
+    const active = this.highlight.size > 0;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.fillStyle = BG;
+    ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+
+    ctx.strokeStyle = active ? 'rgba(120,120,120,0.18)' : 'rgba(150,150,150,0.45)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (const [a, b] of this.edges) {
+      const [ax, ay] = this.toScreen(a), [bx, by] = this.toScreen(b);
+      ctx.moveTo(ax, ay); ctx.lineTo(bx, by);
+    }
+    ctx.stroke();
+
+    ctx.globalAlpha = active ? 0.25 : 1;
+    for (const n of this.nodes) {
+      if (this.highlight.has(n.id)) continue;
+      this.#dot(n, BASE[n.type], this.radius(n));
+    }
+    ctx.globalAlpha = 1;
+    for (const n of this.nodes) {
+      const h = this.highlight.get(n.id);
+      if (!h) continue;
+      const r = Math.max(this.radius(n), 4);
+      if (h.ring) {
+        const [x, y] = this.toScreen(n);
+        ctx.strokeStyle = h.colour; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+        continue;
+      }
+      ctx.shadowColor = h.colour; ctx.shadowBlur = 8;
+      this.#dot(n, h.colour, r);
+      ctx.shadowBlur = 0;
+    }
+    const sel = this.selected && this.byId.get(this.selected);
+    if (sel) {
+      const [x, y] = this.toScreen(sel);
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(x, y, Math.max(this.radius(sel), 4) + 5, 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+
+  #dot(n, colour, r) {
+    const { ctx } = this;
+    const [x, y] = this.toScreen(n);
+    ctx.fillStyle = colour;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    if (n.type === 'ascendancy') { ctx.strokeStyle = '#e0c070'; ctx.lineWidth = 1; ctx.stroke(); }
+  }
+
+  /** Nearest node under a screen point, or null. Highlighted nodes win ties. */
+  hit(sx, sy) {
+    let best = null, bestD = Infinity;
+    for (const n of this.nodes) {
+      const [x, y] = this.toScreen(n);
+      const d = Math.hypot(x - sx, y - sy);
+      const r = Math.max(this.radius(n), this.highlight.has(n.id) ? 6 : 4);
+      if (d <= r && (d < bestD || (this.highlight.has(n.id) && !this.highlight.has(best?.id)))) { best = n; bestD = d; }
+    }
+    return best;
+  }
+
+  #bindInput() {
+    const c = this.canvas;
+    let drag = null;
+    const pos = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    c.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const [sx, sy] = pos(e);
+      const k = Math.exp(-e.deltaY * 0.0015);
+      this.ox = sx - (sx - this.ox) * k;
+      this.oy = sy - (sy - this.oy) * k;
+      this.scale *= k;
+      this.draw();
+    }, { passive: false });
+    c.addEventListener('mousedown', (e) => { drag = { x: e.clientX, y: e.clientY, moved: false }; });
+    window.addEventListener('mouseup', (e) => {
+      if (drag && !drag.moved) {
+        const n = this.hit(...pos(e));
+        if (n) { this.selected = n.id; this.draw(); this.onSelect(n.id); }
+      }
+      drag = null;
+    });
+    c.addEventListener('mousemove', (e) => {
+      if (drag) {
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+        if (drag.moved) { this.ox += dx; this.oy += dy; drag.x = e.clientX; drag.y = e.clientY; this.draw(); }
+        return;
+      }
+      const [sx, sy] = pos(e);
+      const n = this.hit(sx, sy);
+      this.onHover(n ? n.id : null, e.clientX, e.clientY);
+    });
+    c.addEventListener('mouseleave', () => this.onHover(null));
+  }
+}

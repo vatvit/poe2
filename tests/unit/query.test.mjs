@@ -1,0 +1,155 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { PRESETS, cleanStat, nodeType, resolveQuery, runQuery } from '../../tools/tree/query.mjs';
+
+const tree = JSON.parse(readFileSync(new URL('../fixtures/tree-mini.json', import.meta.url)));
+const ids = (tier) => tier.nodes.map((n) => n.id).sort();
+
+test('companions preset puts each node in its first matching tier', () => {
+  const r = runQuery(tree, 'companions');
+  assert.deepEqual(r.tiers.map((t) => t.label), PRESETS.companions.tiers.map((t) => t.label));
+  // 12 has both a Minion and a Companion stat → Companion tier only (first tier wins)
+  assert.deepEqual(ids(r.tiers[0]), ['10', '11', '12']);
+  assert.deepEqual(ids(r.tiers[1]), ['20', '21']);
+  assert.deepEqual(ids(r.tiers[2]), ['30']);
+  assert.equal(r.total, 6);
+});
+
+test('plain-text mention of Companion (no keyword tag) is matched', () => {
+  const r = runQuery(tree, 'companions');
+  assert.ok(r.tiers[0].nodes.some((n) => n.id === '11'));
+});
+
+test('a tag that only starts with the keyword (TemporaryMinion) does not match the Minion tag', () => {
+  const r = runQuery(tree, 'companions');
+  assert.ok(!r.tiers.flatMap((t) => t.nodes).some((n) => n.id === '31'));
+});
+
+test('unrelated nodes and the synthetic root are never matched', () => {
+  const all = runQuery(tree, 'companions').tiers.flatMap((t) => t.nodes).map((n) => n.id);
+  for (const id of ['root', '1', '40', '41', '42']) assert.ok(!all.includes(id), id);
+});
+
+test('free keyword matches tag or cleaned text, case-insensitively', () => {
+  const r = runQuery(tree, 'fire');
+  assert.equal(r.tiers.length, 1);
+  assert.deepEqual(ids(r.tiers[0]), ['42']);
+  assert.deepEqual(ids(runQuery(tree, 'presence').tiers[0]), ['30']);
+});
+
+test('cleanStat strips keyword markup', () => {
+  assert.equal(cleanStat('[Companion|Companions] deal 15% increased Damage'), 'Companions deal 15% increased Damage');
+  assert.equal(cleanStat('+5 to [Strength]'), '+5 to Strength');
+});
+
+test('matched nodes carry cleaned stats and a type', () => {
+  const n = runQuery(tree, 'companions').tiers[0].nodes.find((x) => x.id === '12');
+  assert.equal(n.type, 'keystone');
+  assert.deepEqual(n.stats, ['Minions deal 10% more Damage', 'Companions have 10% increased maximum Life']);
+});
+
+test('nodeType classifies every kind', () => {
+  const t = (id) => nodeType(tree.nodes[id]);
+  assert.equal(t('1'), 'classStart');
+  assert.equal(t('10'), 'notable');
+  assert.equal(t('12'), 'keystone');
+  assert.equal(t('21'), 'ascendancy');
+  assert.equal(t('41'), 'jewel');
+  assert.equal(t('40'), 'small');
+});
+
+test('tier nodes are ordered keystone, notable, then the rest', () => {
+  const r = runQuery(tree, 'companions');
+  assert.deepEqual(r.tiers[0].nodes.map((n) => n.id), ['12', '10', '11']);
+});
+
+test('resolveQuery rejects an empty query', () => {
+  assert.throws(() => resolveQuery('   '));
+});
+
+// ---- answers: Claude's analysed classification, shown by ?answer=<slug>
+import { buildAnswer, collapseRows, defaultSelection, filterAnswer, pickList } from '../../tools/tree/query.mjs';
+import { answerUrl } from '../../tools/tree/source.mjs';
+
+const answer = JSON.parse(readFileSync(new URL('../fixtures/answer-mini.json', import.meta.url)));
+
+test('buildAnswer turns groups into tiers with reasons, kinds and conditions, sorted by node type', () => {
+  const a = buildAnswer(tree, answer);
+  assert.equal(a.label, answer.title);
+  assert.deepEqual(a.summary, answer.summary);
+  assert.deepEqual(a.tiers.map((t) => t.key), ['buff', 'near', 'trap', 'unrelated', 'unclassified']);
+  const buff = a.tiers[0].nodes;
+  assert.deepEqual(buff.map((n) => [n.id, n.why]),
+    [['12', ''], ['10', '15% more damage for the pet'], ['11', 'works only if all your minions are Companions']]);
+  assert.deepEqual(buff[1].for, ['companion'], 'group default kinds');
+  assert.deepEqual(buff[0].for, ['companion', 'reviving', 'temporary'], 'node overrides group');
+  assert.deepEqual(buff[2].onlyWith, ['companion']);
+  assert.equal(a.tiers[1].nodes.find((n) => n.id === '30').needs, 'in your Presence');
+});
+
+test('buildAnswer reports ids missing from the tree and leaves them out', () => {
+  const a = buildAnswer(tree, answer);
+  assert.deepEqual(a.missing, ['99999']);
+  assert.deepEqual(a.tiers[1].nodes.map((n) => n.id).sort(), ['20', '30']);
+});
+
+test('buildAnswer adds keyword hits no group contains as Not classified', () => {
+  const last = buildAnswer(tree, answer).tiers.at(-1);
+  assert.match(last.label, /Not classified/);
+  assert.deepEqual(last.nodes.map((n) => n.id), ['21']);
+});
+
+test('buildAnswer without coverage has only the analysed groups', () => {
+  assert.equal(buildAnswer(tree, { ...answer, coverage: undefined }).tiers.length, 4);
+});
+
+test('buildAnswer reports an id placed in two groups', () => {
+  const dup = { ...answer, groups: [...answer.groups, { label: 'again', colour: '#fff', nodes: { 10: '' } }] };
+  assert.deepEqual(buildAnswer(tree, dup).duplicates, ['10']);
+});
+
+test('default selection: default kinds, groups that are not hidden', () => {
+  assert.deepEqual(defaultSelection(buildAnswer(tree, answer)),
+    { kinds: ['companion', 'reviving'], groups: ['buff', 'near', 'trap', 'unclassified'] });
+});
+
+test('filterAnswer keeps nodes that affect a selected kind; kind-less nodes always pass', () => {
+  const a = buildAnswer(tree, answer);
+  const f = filterAnswer(a, defaultSelection(a));
+  assert.deepEqual(f.tiers.map((t) => t.nodes.length), [3, 2, 0, 1, 1]);
+  assert.deepEqual(f.tiers.map((t) => t.shown), [true, true, true, false, true]);
+  assert.equal(f.total, 6, 'hidden groups are not counted');
+  const t = filterAnswer(a, { kinds: ['temporary'], groups: ['buff', 'trap'] });
+  assert.deepEqual(ids(t.tiers[0]), ['12']);
+  assert.deepEqual(ids(t.tiers[2]), ['31']);
+});
+
+test('filterAnswer marks a node unmet when the build has a kind outside its onlyWith', () => {
+  const a = buildAnswer(tree, answer);
+  const status = (kinds) => filterAnswer(a, { kinds }).tiers[0].nodes.find((n) => n.id === '11').status;
+  assert.equal(status(['companion', 'reviving']), 'unmet');
+  assert.equal(status(['companion']), 'on');
+});
+
+test('filterAnswer without kinds in the result does not filter by kind (presets)', () => {
+  const r = runQuery(tree, 'companions');
+  assert.deepEqual(filterAnswer(r, { kinds: [] }).tiers.map((t) => t.nodes.length), [3, 2, 1]);
+});
+
+test('pickList keeps allowed ids in allowed order; null param gives the fallback', () => {
+  assert.deepEqual(pickList('temporary,companion,evil', ['companion', 'reviving', 'temporary'], ['x']), ['companion', 'temporary']);
+  assert.deepEqual(pickList('', ['a'], ['x']), []);
+  assert.deepEqual(pickList(null, ['a'], ['x']), ['x']);
+});
+
+test('collapseRows merges identical nodes and keeps all their ids', () => {
+  const n = (id, name, why = '') => ({ id, name, type: 'small', stats: ['s'], why, for: null, needs: '', status: 'on' });
+  const rows = collapseRows([n('1', 'Minion Damage'), n('2', 'Minion Life'), n('3', 'Minion Damage'), n('4', 'Minion Damage', 'other')]);
+  assert.deepEqual(rows.map((r) => [r.name, r.ids]), [['Minion Damage', ['1', '3']], ['Minion Life', ['2']], ['Minion Damage', ['4']]]);
+});
+
+test('answerUrl accepts slugs only', () => {
+  assert.equal(answerUrl('companions'), './answers/companions.json');
+  for (const bad of ['../x', 'a/b', '', 'x.json']) assert.throws(() => answerUrl(bad), bad);
+});

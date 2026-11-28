@@ -1,0 +1,166 @@
+// Shared query core for the passive tree: pure functions, no DOM, no network.
+// Used by the page (app.mjs) and the CLI (cli.mjs), so both always give the same answer.
+// Domain rules: docs/game/companions.md, data shape: docs/game/passive-tree-data.md
+
+/** A question is data: an ordered list of tiers. A node lands in the first tier it matches. */
+export const PRESETS = {
+  companions: {
+    label: 'Passives affecting Companions',
+    tiers: [
+      { label: 'Companion', confidence: 'certain', colour: '#ffa31a',
+        rule: { any: [{ tag: 'Companion' }, { text: 'companion' }] } },
+      { label: 'Minion (applies to Companions)', confidence: 'applies', colour: '#33b8ff',
+        rule: { tag: 'Minion' } },
+      { label: 'Allies (probably applies)', confidence: 'probable', colour: '#c77dff',
+        rule: { tag: 'Allies' } },
+    ],
+  },
+};
+
+export const KEYWORD_COLOUR = '#7dff8a';
+
+const TYPE_ORDER = ['keystone', 'notable', 'ascendancy', 'jewel', 'mastery', 'classStart', 'small'];
+const byTypeThenName = (a, b) => TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || a.name.localeCompare(b.name);
+
+export function nodeType(n) {
+  if (n.ascendancyId) return 'ascendancy';
+  if (n.isKeystone) return 'keystone';
+  if (n.isNotable) return 'notable';
+  if (n.isJewelSocket) return 'jewel';
+  if (n.isMastery) return 'mastery';
+  if (n.classStartIndex !== undefined) return 'classStart';
+  return 'small';
+}
+
+/** `[Tag|Display]` → `Display`, `[Tag]` → `Tag`. */
+export function cleanStat(s) {
+  return s.replace(/\[([^\]|]+)\|([^\]]+)\]/g, '$2').replace(/\[([^\]|]+)\]/g, '$1');
+}
+
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+function matches(node, rule) {
+  if (rule.any) return rule.any.some((r) => matches(node, r));
+  const stats = node.stats || [];
+  if (rule.tag) {
+    // exact tag name: [Minion] or [Minion|…], but not [TemporaryMinion…] or [MinionDeath…]
+    const re = new RegExp(`\\[${escapeRe(rule.tag)}(\\||\\])`, 'i');
+    return stats.some((s) => re.test(s));
+  }
+  if (rule.text) {
+    const needle = rule.text.toLowerCase();
+    return [node.name || '', ...stats.map(cleanStat)].some((s) => s.toLowerCase().includes(needle));
+  }
+  return false;
+}
+
+/** Preset name → preset; anything else → a one-tier keyword question. */
+export function resolveQuery(q) {
+  const key = String(q ?? '').trim();
+  if (!key) throw new Error('empty query');
+  if (Object.hasOwn(PRESETS, key.toLowerCase())) return PRESETS[key.toLowerCase()];
+  return {
+    label: `Passives mentioning "${key}"`,
+    tiers: [{ label: `"${key}"`, confidence: 'keyword', colour: KEYWORD_COLOUR,
+      rule: { any: [{ tag: key }, { text: key }] } }],
+  };
+}
+
+/** Real passives only: skips the synthetic `root` and anything without coordinates. */
+export function realNodes(tree) {
+  return Object.entries(tree.nodes).filter(([id, n]) => id !== 'root' && n.x !== undefined);
+}
+
+export function runQuery(tree, q) {
+  const preset = typeof q === 'string' ? resolveQuery(q) : q;
+  const tiers = preset.tiers.map((t, i) => ({ key: String(i), ...t, nodes: [] }));
+  for (const [id, n] of realNodes(tree)) {
+    const tier = tiers.find((t) => matches(n, t.rule));
+    if (tier) tier.nodes.push({ id, name: n.name, type: nodeType(n), stats: (n.stats || []).map(cleanStat) });
+  }
+  for (const t of tiers) t.nodes.sort(byTypeThenName);
+  return { label: preset.label, tiers, total: tiers.reduce((s, t) => s + t.nodes.length, 0) };
+}
+
+export const UNCLASSIFIED_COLOUR = '#ffffff';
+
+/**
+ * Claude's analysed answer (tools/tree/answers/<slug>.json) → the same shape runQuery returns,
+ * plus summary, per-node `why`, ids missing from this tree version, and ids used twice.
+ */
+/** An answer node value is a reason string, or {why, for, onlyWith, needs}. */
+const nodeSpec = (v) => (typeof v === 'string' ? { why: v } : { why: '', ...v });
+
+/**
+ * Answer file -> result with every tier and node (nothing filtered yet).
+ * Node `for`: kinds it affects (node overrides group); null/[] = not kind-specific.
+ */
+export function buildAnswer(tree, answer) {
+  const seen = new Set(), missing = [], duplicates = [];
+  const nodeOf = (id, spec, groupFor) => {
+    const n = tree.nodes[id];
+    return { id, name: n.name, type: nodeType(n), stats: (n.stats || []).map(cleanStat), why: spec.why || '',
+      for: spec.for ?? groupFor ?? null, onlyWith: spec.onlyWith ?? null, needs: spec.needs ?? '' };
+  };
+  const tiers = answer.groups.map((g, i) => {
+    const nodes = [];
+    for (const [id, v] of Object.entries(g.nodes)) {
+      if (!tree.nodes[id] || id === 'root') { missing.push(id); continue; }
+      if (seen.has(id)) { duplicates.push(id); continue; }
+      seen.add(id);
+      nodes.push(nodeOf(id, nodeSpec(v), g.for));
+    }
+    return { key: g.key || String(i), label: g.label, colour: g.colour, confidence: 'analysed', note: g.note || '',
+      hidden: !!g.hidden, nodes };
+  });
+  if (answer.coverage) {
+    const hits = runQuery(tree, answer.coverage).tiers.flatMap((t) => t.nodes).filter((n) => !seen.has(n.id));
+    tiers.push({ key: 'unclassified', label: 'Not classified (keyword hits)', colour: UNCLASSIFIED_COLOUR, confidence: 'unreviewed',
+      note: `Matched the "${answer.coverage}" keyword search but not placed in any group. New after a patch, or not relevant.`,
+      hidden: false, nodes: hits.map((n) => ({ ...n, why: '', for: null, onlyWith: null, needs: '' })) });
+  }
+  for (const t of tiers) t.nodes.sort(byTypeThenName);
+  return { label: answer.title, question: answer.question, summary: answer.summary || [], kinds: answer.kinds || [], tiers,
+    total: tiers.reduce((s, t) => s + t.nodes.length, 0), missing, duplicates };
+}
+
+/** Default selection of a result: kinds marked default, groups not hidden. */
+export function defaultSelection(r) {
+  return { kinds: (r.kinds || []).filter((k) => k.default).map((k) => k.id),
+    groups: r.tiers.filter((t) => !t.hidden).map((t) => t.key) };
+}
+
+/** "a,b" from a URL -> the allowed ids it names, in allowed order; null param -> fallback. */
+export function pickList(param, allowed, fallback) {
+  if (param === null || param === undefined) return fallback;
+  const want = new Set(String(param).split(','));
+  return allowed.filter((id) => want.has(id));
+}
+
+/**
+ * Apply "my build has" kinds and group toggles. Every tier stays (with `shown`);
+ * its nodes are those that affect a selected kind. A node whose onlyWith the build breaks
+ * gets status 'unmet'. `total` counts nodes in shown tiers.
+ */
+export function filterAnswer(r, { kinds = [], groups } = {}) {
+  const sel = new Set(kinds);
+  const filterKinds = (r.kinds || []).length > 0;
+  const tiers = r.tiers.map((t) => {
+    const nodes = t.nodes
+      .filter((n) => !filterKinds || !n.for?.length || n.for.some((k) => sel.has(k)))
+      .map((n) => ({ ...n, status: n.onlyWith && kinds.some((k) => !n.onlyWith.includes(k)) ? 'unmet' : 'on' }));
+    return { ...t, shown: groups ? groups.includes(t.key) : true, nodes };
+  });
+  return { ...r, tiers, total: tiers.reduce((s, t) => s + (t.shown ? t.nodes.length : 0), 0) };
+}
+
+/** Identical nodes (same name, stats, reason, kinds, status) -> one row with all their ids. */
+export function collapseRows(nodes) {
+  const rows = new Map();
+  for (const n of nodes) {
+    const key = JSON.stringify([n.name, n.stats, n.why, n.for, n.needs, n.status]);
+    if (rows.has(key)) rows.get(key).ids.push(n.id);
+    else rows.set(key, { ...n, ids: [n.id] });
+  }
+  return [...rows.values()];
+}

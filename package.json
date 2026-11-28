@@ -1,0 +1,9 @@
+{
+  "name": "poe2-helpers",
+  "private": true,
+  "type": "module",
+  "description": "PoE2 helper-tools. Dev dependencies are installed and run inside Docker only (scripts/test.sh).",
+  "devDependencies": {
+    "@playwright/test": "1.57.0"
+  }
+}

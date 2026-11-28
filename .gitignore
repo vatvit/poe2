@@ -1,0 +1,5 @@
+node_modules/
+test-results/
+tasks/**/scratch/
+.DS_Store
+.claude/settings.local.json
