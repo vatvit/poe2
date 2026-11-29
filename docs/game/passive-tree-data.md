@@ -60,7 +60,62 @@ Checked 2026-11-29 on export `main` (0.5.5). Used by the tree viewer since POE2-
   (`meta.scale` 0.5), and the frame sizes match node spacing (the closest nodes on an orbit
   are 85 units apart) and the circle radii the viewer already used.
 - Not used yet: `group-background`, `background-<class>`, `jewel`, `jewel-radius`,
-  `mastery-effect-*`, `line`.
+  `mastery-effect-*`, `line`. The background sheets are covered in
+  [background art](#background-art-and-ascendancy-sub-trees).
+
+## Background art and ascendancy sub-trees
+
+Researched 2026-11-29 on export `main` (0.5.5). Not drawn by the viewer yet.
+
+**Size rule: tree units = atlas px / `meta.scale`.** Every sheet has `scale: "0.5"`, so a
+frame is drawn at **twice** its pixel size. Three separate fits confirm this:
+- the `line` orbit arcs: `Orbit6` 429 px, `Orbit8` 554 px, `Orbit9` 674 px give radii of
+  about 846, 1080 and 1322 units. (This is also where the orbit radii come from, since
+  `data.json` doesn't carry them.)
+- the centre ring (below): its sockets sit at about 770 px, which is ≈ 1540 units. The class
+  starts are at a radius of ≈ 1470.
+- the ascendancy discs (below): 1500 px is 3000 units across, so a radius of 1500. That
+  holds every node of a sub-tree (the farthest is 1424 from the centre).
+
+⚠ The viewer draws node icons and frames at 1 px = 1 unit (POE2-005), which by this rule is
+half the game's size. Check it by overlaying the art on the tree before changing it.
+
+| Piece | Sheet : key | Size (units) | Where |
+|---|---|---|---|
+| Canvas fill | `background` : `background:Background2` | 256 tile | Tiled over the whole canvas. |
+| Centre ring | `group-background` : `startNode:MainCircle` (inactive), `startNode:MainCircleActive` (the chosen start highlighted in gold) | 4000 | Centred at (0, 0). Its 6 sockets are the 6 class-start nodes (groups 746, 747, 818, 825, 911, 912). |
+| Class art | `background-<class>` : `class<Class>:Class0` | 3000 disc | Inside the centre ring, centred at (0, 0), before an ascendancy is chosen. |
+| Ascendancy art | `background-<class>` : `class<Class>:Class<N>` | 3000 disc | Behind the ascendancy sub-tree, at its anchor (below). |
+| Mastery pattern | `mastery-effect-active` / `-disabled` : `masteryEffectActive:<activeEffectImage>` | ≈ 488 | Behind the mastery's group (not checked further). |
+
+- **The class index `N`** is the ascendancy's position in `classes[].ascendancies[]` + 1.
+  Class0 is the base class. Example: Witch Class1 = Infernalist, … Class3 = Lich and Class4 =
+  Abyssal Lich (`Witch3b`). This was checked by eye against the Witch sheet.
+- `classes[].image` / `image_offset_*` and `ascendancies[].image` point to
+  `Art/2DArt/BaseClassIllustrations/*.png`, which are **not in the export**. Use the disc
+  sheets.
+
+### Ascendancy sub-trees ("outside the tree")
+
+The main tree reaches a radius of ≈ 13.4k units. The ascendancy nodes (`ascendancyId`) are
+parked in clusters in a ring further out (≈ 15k–23k). In the game, an ascendancy is drawn
+**inside the centre ring**, on top of its art.
+
+- **Anchor = the ascendancy start node + `ascendancies[].offsetX/offsetY`.** That offset is
+  the same for every ascendancy of a class, has length 1332, and points from the start node
+  into the sub-tree. Checked for all 21 released ascendancies:
+  - the start node is exactly 1332 from the anchor;
+  - every node is within 1424 of it, which fits inside the 1500 disc.
+- **Overview layout** (every sub-tree visible at once): draw the Class`N` disc centred at
+  the anchor, where the nodes already sit.
+- **Game layout** (one chosen ascendancy): translate the sub-tree by `-anchor`. Its start
+  node then lands on the centre ring facing its class start (Witch → top,
+  Ranger → lower right), and the Class`N` disc replaces Class0 in the centre.
+- **Skip these placeholder sub-trees.** They have nodes but no art and no anchor:
+  - `Marauder1-3`, `Duelist1-3`, `Shadow1-3`, `Templar1-3`: no class entry.
+  - `Ranger2`, `Druid3`: a class entry whose `name` is `null`, and no notables.
+- **Abyssal Lich** has no nodes of its own. It is `Witch3` plus the `overridePairs` node swaps
+  from its entry in `classes`.
 
 ## Keyword tags in stats
 
