@@ -105,6 +105,35 @@ test('hovering a legend row previews it: an unticked row shows its passives, any
   await expect.poll(white).toBeGreaterThan(before + 40);
 });
 
+test('clicking anywhere on a legend row toggles its checkbox', async ({ page }) => {
+  await openAnswer(page);
+  const box = page.locator('[data-tick="who"][value="temporary"]');
+  await page.locator('[data-facet="who"] tr[data-entry="temporary"] td:nth-child(3)').click();   // the label
+  await expect(box).toBeChecked();
+  await expect(page.locator('[data-node="31"]')).toBeVisible();
+  await page.locator('[data-facet="who"] tr[data-entry="temporary"] td.n').click();             // the count
+  await expect(box).not.toBeChecked();
+  await page.locator('[data-facet="verdict"] tr[data-entry="near"] td:nth-child(3)').click();
+  await expect(page.locator('[data-tick="verdict"][value="near"]')).not.toBeChecked();
+});
+
+test('a tick change shows on the tree at once, while the mouse is still on the row', async ({ page }) => {
+  await openAnswer(page);
+  await away(page);
+  expect(await pixelsNear(page, BLUE, 30)).toBeGreaterThan(20);
+  const tick = page.locator('[data-tick="who"][value="companion"]');
+  const nudge = async () => {                                     // a real hand moves a little: still on the row
+    const b = await tick.boundingBox();
+    await page.mouse.move(b.x + b.width / 2 + 1, b.y + b.height / 2);
+  };
+  await tick.uncheck();
+  await nudge();
+  await expect.poll(() => pixelsNear(page, BLUE, 30)).toBe(0);
+  await tick.check();
+  await nudge();
+  await expect.poll(() => pixelsNear(page, BLUE, 30)).toBeGreaterThan(20);
+});
+
 test('"who is inside whom" explainer: collapsible nested boxes, the values one per line', async ({ page }) => {
   await openAnswer(page);
   const map = page.locator('[data-facet="who"] .relmap');

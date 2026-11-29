@@ -76,8 +76,11 @@ What it does (colour by ( ))
 
 - **What you tick is what you see, and the swatch next to it is the colour on the tree**, in
   the table that is currently colouring.
+- **A click anywhere on a row** (label, words, count) toggles its checkbox.
 - Hovering a row marks its passives with the dashed ring (preview). Counts follow the
   other facets' filters.
+- **A tick shows at once:** after a change, the row under the mouse stops previewing until
+  the mouse leaves it. Otherwise the preview would keep an unticked row's passives on screen.
 - The radio on a facet header picks "colour by". The passive list is grouped by that facet.
 - The "Who gets what" boxes (Allies ⊃ Minions …) stay as a collapsible explanation of the
   `who` values. They're documentation, not the filter.

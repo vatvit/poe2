@@ -201,6 +201,7 @@ async function main() {
     view.centreOn(ids[i]);
     showDetails(ids[i]);
   });
+  let settled = null;   // "facet:entry" of a row just ticked/unticked under the mouse: no preview there
   $('#results').addEventListener('change', (e) => {
     if (!base) return;
     if (e.target.matches('[data-colour]')) sel = { ...sel, colourBy: e.target.dataset.colour };
@@ -209,14 +210,23 @@ async function main() {
       const ticked = [...document.querySelectorAll(`[data-tick="${CSS.escape(f)}"]:checked`)].map((c) => c.value);
       sel = { ...sel, ticks: { ...sel.ticks, [f]: ticked } };
     } else return;
+    // the row under the mouse stops previewing until the mouse leaves it, so the change shows at once
+    const row = e.target.closest('[data-entry]');
+    settled = row ? `${row.dataset.facet}:${row.dataset.entry}` : null;
     render();
     syncUrl();
+  });
+  // the whole legend row is the checkbox's label
+  $('#results').addEventListener('click', (e) => {
+    const row = e.target.closest('tr[data-entry]');
+    if (!row || e.target.closest('input')) return;
+    row.querySelector('input[data-tick]').click();
   });
   $('#reset').addEventListener('click', () => view.fit());
   // Hovering a legend row previews it: its passives show (even if unticked) and get a dashed white ring.
   $('#results').addEventListener('mouseover', (e) => {
     const row = e.target.closest('[data-entry]');
-    if (!base || !row || row.dataset.preview) return;
+    if (!base || !row || row.dataset.preview || settled === `${row.dataset.facet}:${row.dataset.entry}`) return;
     row.dataset.preview = '1';
     const p = filterView(base, sel, { facet: row.dataset.facet, entry: row.dataset.entry });
     view.setHighlight(p.colours);
@@ -225,6 +235,7 @@ async function main() {
   $('#results').addEventListener('mouseout', (e) => {
     const row = e.target.closest('[data-entry]');
     if (!base || !row || row.contains(e.relatedTarget)) return;
+    settled = null;
     delete row.dataset.preview;
     view.setMarked([]);
     view.setHighlight(filterView(base, sel).colours);
