@@ -220,94 +220,74 @@
    "why": "Companion damage, plus your damage while it is near you"
   },
   "34443": {
-   "who": [
-    "companion"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "62779": {
-   "who": [
-    "companion"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "32096": {
-   "who": [
-    "companion"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "54198": {
-   "who": [
-    "companion"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "33514": {
-   "who": [
-    "companion"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "19542": {
-   "who": [
-    "companion"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "24889": {
-   "who": [
-    "companion"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "24948": {
-   "who": [
-    "companion"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "56701": {
-   "who": [
-    "companion"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "37971": {
-   "who": [
-    "companion"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "712": {
    "who": [
@@ -847,235 +827,151 @@
    "why": "keystone: amulet bonuses go to your minions instead of you"
   },
   "62670": {
-   "who": [
-    "companion",
-    "reviving",
-    "temporary"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "48290": {
-   "who": [
-    "companion",
-    "reviving",
-    "temporary"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "41225": {
-   "who": [
-    "companion",
-    "reviving",
-    "temporary"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "56926": {
-   "who": [
-    "companion",
-    "reviving",
-    "temporary"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "9083": {
-   "who": [
-    "companion",
-    "reviving",
-    "temporary"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "15842": {
-   "who": [
-    "companion",
-    "reviving",
-    "temporary"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "24929": {
-   "who": [
-    "companion",
-    "reviving",
-    "temporary"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "9212": {
-   "who": [
-    "companion",
-    "reviving",
-    "temporary"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "4663": {
-   "who": [
-    "companion",
-    "reviving",
-    "temporary"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "54849": {
-   "who": [
-    "companion",
-    "reviving",
-    "temporary"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "47242": {
-   "who": [
-    "companion",
-    "reviving",
-    "temporary"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "14505": {
-   "who": [
-    "companion",
-    "reviving",
-    "temporary"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "34552": {
-   "who": [
-    "companion",
-    "reviving",
-    "temporary"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "32278": {
-   "who": [
-    "companion",
-    "reviving",
-    "temporary"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "20119": {
-   "who": [
-    "companion",
-    "reviving",
-    "temporary"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "43647": {
-   "who": [
-    "companion",
-    "reviving",
-    "temporary"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "1220": {
-   "who": [
-    "companion",
-    "reviving",
-    "temporary"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "39416": {
-   "who": [
-    "companion",
-    "reviving",
-    "temporary"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "35492": {
-   "who": [
-    "companion",
-    "reviving",
-    "temporary"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "30459": {
-   "who": [
-    "companion",
-    "reviving",
-    "temporary"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "61992": {
-   "who": [
-    "companion",
-    "reviving",
-    "temporary"
-   ],
+   "who": [],
    "verdict": [
-    "buff"
+    "unrelated"
    ],
-   "why": "mastery: effects not in the official export, check in game"
+   "why": "mastery: no stats, it is the cluster's background art and lights up when you take the cluster's notables"
   },
   "20558": {
    "who": [

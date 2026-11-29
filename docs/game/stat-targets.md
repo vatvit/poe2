@@ -19,7 +19,7 @@ Minions: **Companions**, other reviving minions and Temporary minions. Totems ar
 but not Minions.
 
 Companions *do* revive and cost Spirit like other reviving minions. But for passives they
-are the special kind (89 passives of their own in export 0.5.5), while other reviving and
+are the special kind (79 passives of their own in export 0.5.5), while other reviving and
 Temporary minions are mostly plain minions: only 24 passives (revive, Spirit) and 6
 (Temporary limit, duration) tell them apart. That's why the map shows them as siblings,
 and the viewer's "Which minions" table (the `who` entries in the same file, with their stat
@@ -41,8 +41,11 @@ words) shows the shared traits.
   a Duration instead, e.g. Raise Zombie (Mana), Wardbound Minions (Ward)
   ([poe2db](https://poe2db.tw/us/Raise_Zombie), [poe2db](https://poe2db.tw/us/Wardbound_Minions)).
 - **Only Temporary minions:** "Temporary Minion" limits and Minion Duration.
-- The answer checker enforces the first two rules: a passive with a generic "Minions …"
-  line must reach every minion kind (`genericLint` in `tools/tree/facets.mjs`).
+- **A passive with no stats reaches no one.** That covers every "… Mastery" node
+  ([passive tree data](passive-tree-data.md#node-art-sprite-sheets)). Jewel sockets are the
+  exception: the jewel brings the stats.
+- The answer checker enforces the first two rules and the no-stats rule: a passive with a
+  generic "Minions …" line must reach every minion kind (`genericLint` in `tools/tree/facets.mjs`).
 
 ## Tags and counts (export 0.5.5)
 

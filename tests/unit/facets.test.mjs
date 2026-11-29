@@ -71,6 +71,15 @@ test('genericLint: a passive with a generic "Minions …" line must reach every 
     ['Minion Life (id 20) has a generic Minion line but reaches only companion+reviving']);
 });
 
+test('genericLint: a passive with no stats (e.g. a mastery: cluster art) reaches no one; jewel sockets are exempt', () => {
+  const statless = structuredClone(answer);
+  statless.nodes['1'] = { who: ['companion'], verdict: ['buff'] };                 // Huntress Start: no stats
+  statless.nodes['41'] = { who: ['companion'], verdict: ['buff'] };                // Jewel Socket: the jewel brings stats
+  statless.nodes['42'] = { who: [], verdict: ['unrelated'] };
+  assert.deepEqual(genericLint(buildAnswer(tree, statless)),
+    ['Huntress Start (id 1) has no stats but reaches companion']);
+});
+
 test('defaultSelection: entries with show !== false, colour by the answer default', () => {
   assert.deepEqual(defaultSelection(r), {
     colourBy: 'who',

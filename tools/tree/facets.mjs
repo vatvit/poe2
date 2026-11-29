@@ -67,15 +67,23 @@ export function buildAnswer(tree, answer) {
 // "Minions Revive…" is not here: it reaches only reviving minions. See docs/game/stat-targets.md.
 const GENERIC_MINION = /^(your )?minions (deal|have|gain|cause|recoup|regenerate|break|are)\b|\bincreased minion (damage|attack speed)\b/i;
 
-/** `who` facet: a passive with a generic Minion line must reach every minion (the widest who entry). */
+/**
+ * `who` facet rules (docs/game/stat-targets.md):
+ *  - a passive with a generic Minion line must reach every minion (the widest who entry);
+ *  - a passive with no stats reaches no one (masteries are cluster art); jewel sockets are exempt.
+ */
 export function genericLint(r) {
   const who = r.facets.find((f) => f.key === 'who');
   if (!who) return [];
   const widest = who.entries.filter((e) => e.key !== '?').reduce((a, e) => (e.values.length > a.values.length ? e : a));
-  return r.nodes
-    .filter((n) => n.sets.who !== '?' && n.sets.who !== widest.key)
-    .filter((n) => n.stats.some((s) => s.split('\n').some((line) => GENERIC_MINION.test(line.trim()))))
-    .map((n) => `${n.name} (id ${n.id}) has a generic Minion line but reaches only ${n.sets.who}`);
+  const judged = r.nodes.filter((n) => n.sets.who !== '?');
+  return [
+    ...judged.filter((n) => n.sets.who !== widest.key)
+      .filter((n) => n.stats.some((s) => s.split('\n').some((line) => GENERIC_MINION.test(line.trim()))))
+      .map((n) => `${n.name} (id ${n.id}) has a generic Minion line but reaches only ${n.sets.who}`),
+    ...judged.filter((n) => !n.stats.length && n.type !== 'jewel' && n.sets.who !== '-')
+      .map((n) => `${n.name} (id ${n.id}) has no stats but reaches ${n.sets.who}`),
+  ];
 }
 
 /** Default selection: the answer's colour-by facet, entries with show !== false ticked. */

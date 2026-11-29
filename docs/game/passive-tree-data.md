@@ -49,6 +49,10 @@ Checked 2026-11-29 on export `main` (0.5.5). Used by the tree viewer since POE2-
   `<size><State>:<icon>`. `<size>` is `keystone` / `notable` / `normal` (everything else,
   jewel sockets and class starts included), and `<State>` is `Active` in `skills` and
   `Inactive` in `skills-disabled`. Icon sizes: normal 34, notable 49, keystone 68 px.
+- **Masteries give nothing** (export 0.5.5; the user confirmed it in game, 2026-11-29). All 368
+  `isMastery` nodes have empty `stats` and no `out` links. Their `in` links come from the
+  cluster's notables, and `activeEffectImage` is the cluster's background pattern: they are
+  the cluster's art, lit when you take its notables. Never classify one as a bonus.
 - **No icon** (drawn as a plain circle): all 368 masteries (their `icon` isn't in any
   sheet; `activeEffectImage` points to the large `mastery-effect-*` background art), and the
   241 nodes with an empty `icon` (ascendancy smalls and starts, 1 jewel socket).

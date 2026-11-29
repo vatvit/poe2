@@ -64,12 +64,12 @@ For each facet used by the view, one table. Its rows are the legend entries:
 
 ```
 Who gets it                 colour   #    show
-  every minion              white   238   [x]
-  Companions only           blue     89   [x]
+  every minion              white   217   [x]
+  Companions only           blue     79   [x]
   Companions + reviving     violet   18   [x]
   Temporary only            green     6   [ ]
 What it does (colour by ( ))
-  buff                      orange  254   [x]
+  buff                      orange  223   [x]
   trap                      red      11   [x]
   …
 ```
