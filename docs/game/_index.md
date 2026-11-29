@@ -12,6 +12,7 @@ description: PoE2 game facts — mechanics and data, each sourced and versioned.
 
 ### Documents
 - [`archon-buffs.md`](archon-buffs.md) — What Archon buffs are, what Archon of Undeath gives, and the tree lines that change Archon buffs.
+- [`bleeding.md`](bleeding.md) — How Bleeding is inflicted and how strong it is, which hits can cause it (spells too), and why your "on Hit" chance does not reach your minions.
 - [`companions.md`](companions.md) — How Companions work and an analysed map of which passives really help them, which help you, and which are traps.
 - [`named-mechanics.md`](named-mechanics.md) — The real effect behind the named mechanics on the passive tree (charges, Rage, Tailwind, Intimidate …), checked on poe2db, and how each is classified.
 - [`passive-tree-data.md`](passive-tree-data.md) — Where the PoE2 passive tree data comes from, how tools load it, and the fields we rely on.
