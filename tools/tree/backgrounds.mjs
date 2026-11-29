@@ -1,13 +1,13 @@
-// The tree's background art: canvas tile, centre ring, one disc per ascendancy (overview layout),
-// and the mastery glyphs behind the node clusters.
+// The tree's background art: centre ring, one disc per ascendancy (overview layout), and the
+// mastery glyphs behind the node clusters. The export's canvas tile is one flat colour, so the
+// viewer paints the game's canvas colour instead (render.mjs LOOK).
 // Placement rules: docs/game/passive-tree-data.md#background-art-and-ascendancy-sub-trees. Pure, plus one loader.
 import { loadSheet, part } from './sprites.mjs';
 
-const TILE = { sheet: 'background', key: 'background:Background2' };
 const RING = { sheet: 'group-background', key: 'startNode:MainCircle', x: 0, y: 0 };
 /**
  * The mastery glyphs: the coloured sheet, faded (the game shows them coloured with no points
- * spent; POE2-015). `alpha` is how strongly they show over the tile.
+ * spent; POE2-015). `alpha` is how strongly they show over the canvas.
  */
 export const GLYPH = { sheet: 'mastery-effect-active', prefix: 'masteryEffectActive:', alpha: 0.5 };
 
@@ -60,12 +60,12 @@ export function backgroundLayers(tree) {
 }
 
 /**
- * `{tile, layers, centre, glyphs}` at `ref` (all but the tile: `[{image, rect, scale, x, y}]`),
- * or null if no sheet loads. Each sheet is optional on its own: a failing one drops only its
+ * `{layers, centre, glyphs}` at `ref` (each `[{image, rect, scale, x, y}]`), or null if no
+ * sheet loads. Each sheet is optional on its own: a failing one drops only its
  * parts (the art is never fatal).
  */
 export async function loadBackgrounds(tree, ref = 'main', fetchFn = fetch, decode = (b) => createImageBitmap(b)) {
-  const wanted = [TILE, ...backgroundLayers(tree), ...masteryGlyphs(tree)];
+  const wanted = [...backgroundLayers(tree), ...masteryGlyphs(tree)];
   const names = [...new Set(wanted.map((l) => l.sheet))];
   const settled = await Promise.allSettled(names.map((name) => loadSheet(ref, name, fetchFn, decode)));
   const sheets = new Map();
@@ -75,11 +75,10 @@ export async function loadBackgrounds(tree, ref = 'main', fetchFn = fetch, decod
   });
   const place = ({ sheet, key, x, y }) => {
     const p = part(sheets.get(sheet), key);
-    return p && x !== undefined ? { ...p, x, y } : p;
+    return p && { ...p, x, y };
   };
-  const tile = place(TILE);
   const layers = backgroundLayers(tree).map(place).filter(Boolean);
   const centre = centreArts(tree).map(place).filter(Boolean);
   const glyphs = masteryGlyphs(tree).map(place).filter(Boolean);
-  return tile || layers.length || glyphs.length ? { tile, layers, centre, glyphs } : null;
+  return layers.length || glyphs.length ? { layers, centre, glyphs } : null;
 }

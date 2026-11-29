@@ -7,8 +7,9 @@ import { GLYPH, isPlaceholderNode } from './backgrounds.mjs';
 // Masteries and class starts have no art: they keep small markers (the ring's sockets show class starts).
 const RADIUS = { keystone: 120, notable: 80, jewel: 70, mastery: 30, classStart: 50, ascendancy: 56, small: 44 };
 const MIN_PX = { keystone: 3, notable: 2.2, jewel: 2, mastery: 1.5, classStart: 3, ascendancy: 1.5, small: 1.2 };
-const BASE = { keystone: '#d8d2c2', notable: '#b7ad94', jewel: '#7fa3a8', mastery: '#6b6b6b', classStart: '#ffffff', ascendancy: '#9a8f7a', small: '#8a8578' };
-const BG = '#0d0f12';
+export const BASE = { keystone: '#d8d2c2', notable: '#b7ad94', jewel: '#7fa3a8', mastery: '#6b6b6b', classStart: '#ffffff', ascendancy: '#9a8f7a', small: '#8a8578' };
+/** The game's look, sampled from an in-game screenshot (docs/tools/passive-tree-viewer.md, POE2-015). */
+export const LOOK = { canvas: '#11141b', edge: '#57524a', edgeDim: 'rgba(87,82,74,0.35)' };
 /** Below this on-screen size (px) a node's art is unreadable, so it's drawn as a circle. */
 const ICON_MIN_PX = 10;
 
@@ -21,7 +22,7 @@ export class TreeView {
     this.highlight = new Map(); // id -> colour
     this.marked = new Set();    // ids with a dashed white ring (hover preview)
     this.sprites = null; // the game's node art (sprites.mjs); null = circles only
-    this.background = null; // tile + art behind the tree (backgrounds.mjs); null = plain fill
+    this.background = null; // art behind the tree (backgrounds.mjs); null = plain canvas colour
     const placeholder = isPlaceholderNode(tree); // parked sub-trees the game doesn't offer
     this.nodes = realNodes(tree).filter(([, n]) => !placeholder(n)).map(([id, n]) => ({ id, x: n.x, y: n.y, type: nodeType(n), raw: n }));
     this.byId = new Map(this.nodes.map((n) => [n.id, n]));
@@ -77,7 +78,6 @@ export class TreeView {
   /** Draw the game's background art behind the tree from now on (null = plain fill). */
   setBackground(bg) {
     this.background = bg;
-    this.pattern = null;
     this.centreIndex = 0;
     this.draw();
   }
@@ -108,12 +108,12 @@ export class TreeView {
     const { ctx } = this;
     const active = this.highlight.size > 0;
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    ctx.fillStyle = BG;
+    ctx.fillStyle = LOOK.canvas;
     ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
     if (this.background) this.#drawBackground(active ? 0.35 : 1);
 
-    ctx.strokeStyle = active ? 'rgba(120,120,120,0.18)' : 'rgba(150,150,150,0.45)';
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = active ? LOOK.edgeDim : LOOK.edge;
+    ctx.lineWidth = Math.min(4, Math.max(1.5, 8 * this.scale)); // thicker as you zoom in, like the game
     ctx.beginPath();
     for (const [a, b] of this.edges) {
       const [ax, ay] = this.toScreen(a), [bx, by] = this.toScreen(b);
@@ -121,11 +121,12 @@ export class TreeView {
     }
     ctx.stroke();
 
-    // dimmed (when something is highlighted): greyed art, or faded circles
+    // not highlighted: greyed art, as the game shows a passive not taken; dimmed too while a highlight is on
     ctx.globalAlpha = active ? 0.25 : 1;
     for (const n of this.nodes) {
       if (this.highlight.has(n.id) || !this.#visible(n)) continue;
-      if (this.#art(n, { off: active }, active ? 0.6 : 1)) continue;
+      if (this.#art(n, { off: true }, active ? 0.6 : 1)) continue;
+      if (n.type === 'mastery' && this.background?.glyphs?.length) continue; // its glyph shows instead
       this.#dot(n, BASE[n.type], this.radius(n));
     }
     ctx.globalAlpha = 1;
@@ -166,18 +167,10 @@ export class TreeView {
     }
   }
 
-  /** Tile (anchored to the tree origin), mastery glyphs (faded), then the ring and ascendancy discs. */
+  /** Mastery glyphs (faded), then the centre picture, the ring and the ascendancy discs. */
   #drawBackground(alpha) {
     const { ctx } = this;
-    const { tile, layers, glyphs = [] } = this.background;
-    ctx.globalAlpha = alpha;
-    if (tile) {
-      this.pattern ??= ctx.createPattern(tile.image, 'repeat');
-      const k = this.scale / tile.scale; // the tile's whole sheet is one frame
-      this.pattern.setTransform(new DOMMatrix([k, 0, 0, k, this.ox, this.oy]));
-      ctx.fillStyle = this.pattern;
-      ctx.fillRect(0, 0, this.canvas.width / this.dpr, this.canvas.height / this.dpr);
-    }
+    const { layers, glyphs = [] } = this.background;
     ctx.globalAlpha = alpha * GLYPH.alpha;
     this.#drawPlaced(glyphs);
     ctx.globalAlpha = alpha;

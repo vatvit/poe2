@@ -87,7 +87,7 @@ frame is drawn at **twice** its pixel size. Three separate fits confirm this:
 
 | Piece | Sheet : key | Size (units) | Where |
 |---|---|---|---|
-| Canvas fill | `background` : `background:Background2` | 256 tile | Tiled over the whole canvas. A 106-byte file: one flat colour, no texture. |
+| Canvas fill | `background` : `background:Background2` | 256 tile | Tiled over the whole canvas. A 106-byte file: one flat colour (`#0b0b14`), no texture. The game screen looks lighter (`#11141b`); the viewer uses that. |
 | Centre ring | `group-background` : `startNode:MainCircle` (inactive), `startNode:MainCircleActive` (the chosen start highlighted in gold) | 4000 | Centred at (0, 0). Its 6 sockets are the 6 class-start nodes (groups 746, 747, 818, 825, 911, 912). |
 | Class art | `background-<class>` : `class<Class>:Class0` | 3000 disc | Inside the centre ring, centred at (0, 0), before an ascendancy is chosen. |
 | Ascendancy art | `background-<class>` : `class<Class>:Class<N>` | 3000 disc | Behind the ascendancy sub-tree, at its anchor (below). |

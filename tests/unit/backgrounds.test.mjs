@@ -78,16 +78,15 @@ const fakeFetch = (files) => async (url) => {
 };
 const decode = async (b) => ({ bitmap: b });
 const ALL = {
-  [assetUrl('main', 'background.json')]: atlas(['background:Background2']),
   [assetUrl('main', 'group-background.json')]: atlas(['startNode:MainCircle']),
   [assetUrl('main', 'background-witch.json')]: atlas(['classWitch:Class0', 'classWitch:Class1', 'classWitch:Class3']),
   [assetUrl('main', 'background-ranger.json')]: atlas(['classRanger:Class1']),
   [assetUrl('main', 'mastery-effect-active.json')]: atlas(['masteryEffectActive:Art/MasteryBowPattern.png']),
 };
 
-test('loadBackgrounds: tile + every layer, each with its image, rect, scale and place', async () => {
+test('loadBackgrounds: every layer, each with its image, rect, scale and place (the flat tile is not loaded)', async () => {
   const bg = await loadBackgrounds(TREE, 'main', fakeFetch(ALL), decode);
-  assert.deepEqual(bg.tile, { image: { bitmap: assetUrl('main', 'background.webp') }, rect, scale: 0.5 });
+  assert.equal('tile' in bg, false);
   assert.equal(bg.layers.length, 4);
   assert.deepEqual(bg.layers[1], { image: { bitmap: assetUrl('main', 'background-witch.webp') }, rect, scale: 0.5, x: -309, y: -17607 });
   assert.deepEqual(bg.centre, [{ image: { bitmap: assetUrl('main', 'background-witch.webp') }, rect, scale: 0.5, x: 0, y: 0 }],
@@ -102,7 +101,6 @@ test('loadBackgrounds: a failing sheet drops only its own layers; nothing at all
   assert.equal(bg.layers.length, 2, 'ring + Ranger disc');
   assert.deepEqual(bg.centre, []);
   assert.equal(bg.glyphs.length, 1, 'glyphs are a sheet of their own');
-  assert.ok(bg.tile);
   assert.equal(await loadBackgrounds(TREE, 'main', fakeFetch({}), decode), null);
   assert.equal(await loadBackgrounds(TREE, 'main', async () => { throw new Error('offline'); }, decode), null);
 });

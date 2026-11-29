@@ -93,19 +93,26 @@ entry per tool).
   [node art](../game/passive-tree-data.md#node-art-sprite-sheets)), a node at least 10 px on
   screen is drawn as its game icon plus its type's frame. Smaller ones, and nodes with no
   icon (masteries, some ascendancy nodes), stay circles.
-  - Highlighted: coloured icon, *allocated* frame, and one ring in the node's colour-by
-    entry colour ([visual grammar](tree-facets.md#the-visual-grammar-fixed-the-same-for-every-question)).
+  - Normally: greyed icon and *unallocated* frame, as the game shows a passive not yet taken
+    (POE2-015).
+  - Highlighted: coloured icon, *allocated* frame (the game's taken look), and one ring in the
+    node's colour-by entry colour ([visual grammar](tree-facets.md#the-visual-grammar-fixed-the-same-for-every-question)).
   - Everything else while a highlight is on: greyed icon, dimmed.
   - If the sheets fail to load, the page stays on circles. `body[data-icons]` is `on`/`off`.
   - Art is drawn at the game's size, atlas px / `meta.scale` (POE2-008).
-- **Background art (POE2-009)**, from the same `ref`: the canvas tile, the centre ring around
+- **Look: like the game** (user, 2026-11-29: "the tree looks like in-game", decoration only, no
+  behaviour change). Colours sampled from an in-game screenshot (POE2-015): canvas `#11141b`
+  (the export's tile is a flat, darker `#0b0b14`, so it isn't drawn); lines a muted tan
+  `#57524a`, thicker as you zoom in. Masteries get no circle while their glyph is drawn (the
+  game shows none); they can still be hovered.
+- **Background art (POE2-009)**, from the same `ref`: the centre ring around
   the class starts, and each ascendancy's disc behind its parked sub-tree (the overview layout).
   Behind every node cluster, its mastery glyph, coloured and faded (POE2-015,
   [mastery glyphs](../game/passive-tree-data.md#mastery-glyphs-the-art-under-the-whole-tree)).
   With no class chosen, the base-class pictures (Class0) **take turns in the centre ring**, the
   next one every 8 s (user's decision, POE2-014). Choosing a class is POE2-013.
   It's dimmed while a highlight is on. Placeholder sub-trees the game doesn't offer are not
-  drawn. Each sheet is optional; with none, the tree draws on the plain fill. `body[data-bg]`
+  drawn. Each sheet is optional; with none, the tree draws on the plain canvas colour. `body[data-bg]`
   is `on`/`off`. Rules: [background art](../game/passive-tree-data.md#background-art-and-ascendancy-sub-trees).
 - Tests: unit tests on `query.mjs` and `facets.mjs`, and E2E covering the success path
   and the load error, all against a fake fixture. See [how to run](../how-to-run.md).

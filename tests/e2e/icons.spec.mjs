@@ -2,11 +2,12 @@
 // The fake sheets are solid colours, so a colour on the canvas tells which sheet was drawn.
 import { test, expect } from '@playwright/test';
 import { FIXTURE, routeAnswer, routeOfficial, pixelsNear, solidPng, SHOWN_GROUPS } from './official.mjs';
+import { LOOK } from '../../tools/tree/render.mjs';
 import { iconKey, frameKey } from '../../tools/tree/sprites.mjs';
 
 const ICON = '#ff00ff';   // skills.webp
 const OFF = '#00ff00';    // skills-disabled.webp
-const BG = [13, 15, 18];  // render.mjs background
+const BG = [1, 3, 5].map((i) => parseInt(LOOK.canvas.slice(i, i + 2), 16)); // render.mjs canvas colour
 /** OFF drawn at the dimmed alpha (0.6) over the background. */
 const OFF_DIMMED = '#' + [0, 255, 0].map((c, i) => Math.round(c * 0.6 + BG[i] * 0.4).toString(16).padStart(2, '0')).join('');
 const ICON_SIZE = { keystone: 68, notable: 49, normal: 34 };
@@ -35,14 +36,14 @@ function fakeArt(scale = '0.5') {
   };
 }
 
-test('icons: with the sprite sheets loaded, every node is drawn as its icon, not a circle', async ({ page }) => {
+test('icons: with the sprite sheets loaded, every node is drawn as its greyed icon (not taken, as in the game), not a circle', async ({ page }) => {
   await routeOfficial(page, fakeArt());
   await page.goto('/tree/index.html');
   await expect(page.locator('body')).toHaveAttribute('data-icons', 'on');
-  const icon = await pixelsNear(page, ICON, 10);
-  expect(icon, 'icon pixels: 11 nodes × at least a 12 px icon').toBeGreaterThan(11 * 12 * 12);
+  const icon = await pixelsNear(page, OFF, 10);
+  expect(icon, 'greyed icon pixels: 11 nodes × at least a 12 px icon').toBeGreaterThan(11 * 12 * 12);
   expect(await pixelsNear(page, '#8a8578', 10), 'no small-node circles left').toBe(0);
-  expect(await pixelsNear(page, OFF, 10)).toBe(0);
+  expect(await pixelsNear(page, ICON, 10), 'the coloured icon is for highlighted nodes').toBe(0);
 });
 
 test('icons: drawn at atlas px / meta.scale — a 0.5 sheet draws icons twice as wide as a 1.0 sheet (POE2-008)', async ({ page }) => {
@@ -50,7 +51,7 @@ test('icons: drawn at atlas px / meta.scale — a 0.5 sheet draws icons twice as
     await routeOfficial(page, fakeArt(scale));
     await page.goto('/tree/index.html');
     await expect(page.locator('body')).toHaveAttribute('data-icons', 'on');
-    return pixelsNear(page, ICON, 10);
+    return pixelsNear(page, OFF, 10);
   };
   const full = await iconPixels('1');
   const half = await iconPixels('0.5');

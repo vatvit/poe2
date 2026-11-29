@@ -1,10 +1,10 @@
-// POE2-009: the game's background art behind the tree — canvas tile, centre ring, ascendancy discs.
+// POE2-009/015: the game's look behind the tree — canvas colour, mastery glyphs, centre ring, ascendancy discs.
 // The fake sheets are solid colours, so a colour on the canvas tells which sheet was drawn.
 import { test, expect } from '@playwright/test';
 import { FIXTURE, routeOfficial, pixelsNear, solidPng } from './official.mjs';
 import { GLYPH } from '../../tools/tree/backgrounds.mjs';
+import { BASE, LOOK } from '../../tools/tree/render.mjs';
 
-const TILE = '#203040';
 const RING = '#ffff00';
 const DISC = '#00ffff';
 const CENTRE_1 = '#ff00ff'; // Witch Class0
@@ -21,7 +21,7 @@ function fakeTree() {
     tree.classes.push({ name, ascendancies: [{ id: `${name}1`, name: `Fake ${name}`, offsetX: 0, offsetY: 0 }] });
     tree.nodes[`9${i}`] = { ascendancyId: `${name}1`, isAscendancyStart: true, x: 5000 + 1000 * i, y: 5000, group: 1 };
   }
-  // a mastery off to the right, clear of the centre pictures: its glyph shows the tile through it
+  // a mastery off to the right, clear of the centre pictures: its glyph shows the canvas through it
   tree.nodes['95'] = { isMastery: true, activeEffectImage: 'Art/FakePattern.png', x: 700, y: 0, group: 1 };
   return JSON.stringify(tree);
 }
@@ -31,7 +31,6 @@ const sheet = (key, w, rgba) => ({
   webp: { contentType: 'image/png', body: solidPng(w, w, rgba) },
 });
 const ASSETS = Object.fromEntries(Object.entries({
-  background: sheet('background:Background2', 16, [0x20, 0x30, 0x40, 255]),
   'group-background': sheet('startNode:MainCircle', 300, [255, 255, 0, 255]), // 600 units across, around the class start at (0, 0)
   'background-huntress': sheet('classHuntress:Class1', 100, [0, 255, 255, 255]), // 200 units across, around node 21
   'background-witch': sheet('classWitch:Class0', 400, [255, 0, 255, 255]), // 800 units across, at the centre
@@ -39,19 +38,20 @@ const ASSETS = Object.fromEntries(Object.entries({
   'mastery-effect-active': sheet('masteryEffectActive:Art/FakePattern.png', 244, [255, 128, 0, 255]),
 }).flatMap(([name, s]) => [[`${name}.json`, s.json], [`${name}.webp`, s.webp]]));
 
-test('background: tile over the canvas, the centre ring and the ascendancy disc are drawn', async ({ page }) => {
+test('background: the game canvas colour, the centre ring and the ascendancy disc are drawn', async ({ page }) => {
   await routeOfficial(page, { tree: fakeTree(), assets: ASSETS });
   await page.goto('/tree/index.html');
   await expect(page.locator('body')).toHaveAttribute('data-bg', 'on');
   const [w, h] = await page.$eval('#tree', (c) => [c.width, c.height]);
-  expect(await pixelsNear(page, TILE, 6), 'the tile fills most of the canvas').toBeGreaterThan(w * h * 0.5);
+  expect(await pixelsNear(page, LOOK.canvas, 3), 'the canvas colour fills most of the canvas').toBeGreaterThan(w * h * 0.5);
+  expect(await pixelsNear(page, LOOK.edge, 6), 'tan lines between the nodes').toBeGreaterThan(50);
   expect(await pixelsNear(page, RING, 10), 'centre ring').toBeGreaterThan(20);
   expect(await pixelsNear(page, DISC, 10), 'ascendancy disc').toBeGreaterThan(200);
 });
 
-/** The glyph's orange, faded by GLYPH.alpha over the tile. */
-const fadedGlyph = () => '#' + [[0x20, 255], [0x30, 128], [0x40, 0]]
-  .map(([t, g]) => Math.round(t + (g - t) * GLYPH.alpha).toString(16).padStart(2, '0')).join('');
+/** The glyph's orange, faded by GLYPH.alpha over the canvas colour. */
+const fadedGlyph = () => '#' + [[1, 255], [3, 128], [5, 0]]
+  .map(([i, g]) => { const t = parseInt(LOOK.canvas.slice(i, i + 2), 16); return Math.round(t + (g - t) * GLYPH.alpha).toString(16).padStart(2, '0'); }).join('');
 
 test('background: each mastery glyph is drawn faded behind its cluster (POE2-015)', async ({ page }) => {
   await routeOfficial(page, { tree: fakeTree(), assets: ASSETS });
@@ -61,6 +61,7 @@ test('background: each mastery glyph is drawn faded behind its cluster (POE2-015
   expect(GLYPH.alpha).toBeLessThan(1);
   expect(await pixelsNear(page, fadedGlyph(), 8), 'faded glyph around the mastery').toBeGreaterThan(500);
   expect(await pixelsNear(page, '#ff8000', 8), 'never at full strength').toBe(0);
+  expect(await pixelsNear(page, BASE.mastery, 6), 'no mastery circle on top of its glyph').toBe(0);
 });
 
 test('background: the centre ring shows the base-class pictures in turn, the next one every 8 s (POE2-014)', async ({ page }) => {
@@ -77,11 +78,13 @@ test('background: the centre ring shows the base-class pictures in turn, the nex
   expect(await pixelsNear(page, CENTRE_1, 10), 'back to the first').toBeGreaterThan(200);
 });
 
-test('background: when the sheets fail to load, the tree still draws on the plain fill', async ({ page }) => {
+test('background: when the sheets fail to load, the tree still draws on the plain canvas colour', async ({ page }) => {
   await routeOfficial(page, { tree: fakeTree() }); // assets → 404
   await page.goto('/tree/index.html');
   await expect(page.locator('body')).toHaveAttribute('data-bg', 'off');
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   expect(await pixelsNear(page, '#8a8578', 10), 'small-node circles').toBeGreaterThan(20);
-  expect(await pixelsNear(page, TILE, 6)).toBe(0);
+  expect(await pixelsNear(page, LOOK.canvas, 3)).toBeGreaterThan(1000);
+  expect(await pixelsNear(page, RING, 10)).toBe(0);
+  expect(await pixelsNear(page, BASE.mastery, 6), 'with no glyph, the mastery keeps its circle').toBeGreaterThan(20);
 });
