@@ -26,7 +26,7 @@ which sources to trust.
   candidate nodes (keyword search is only the first sweep), judge each by game mechanics
   (`docs/game/`), then write an answer file `tools/tree/answers/<slug>.json` (format in
   `docs/tools/passive-tree-viewer.md`). Check it with
-  `scripts/tree-query.sh --answer <slug>`: no missing ids, no duplicates, nothing left
+  `scripts/tree-query.sh --answer <slug>`: no missing ids, no `! check:` problems, nothing left
   unclassified. Reply with the URL `http://localhost:3038/tree/?answer=<slug>` plus the
   key findings. Make sure `scripts/serve.sh` is running.
 - Mechanics learned during an analysis go into `docs/game/<topic>.md`.

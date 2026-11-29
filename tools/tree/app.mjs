@@ -1,9 +1,11 @@
-// Page wiring: URL params, controls, side panel. Logic lives in query.mjs; drawing in render.mjs.
+// Page wiring: URL params, controls, side panel. Logic lives in facets.mjs / query.mjs; drawing in render.mjs.
 // Shows Claude's analysed answers (?answer=<slug>). No keyword search on the page: docs/tools/passive-tree-viewer.md.
-import { buildAnswer, cleanStat, collapseRows, defaultSelection, filterAnswer, kindCounts, nodeType, onlySet, pickList, previewOf, reachRows } from './query.mjs';
+import { cleanStat, nodeType } from './query.mjs';
+import { buildAnswer, collapseRows, filterView, selectionFromUrl, selectionToUrl } from './facets.mjs';
 import { ANSWERS, answerUrl, checkRef, loadTree, loadVersion } from './source.mjs';
 import { TreeView } from './render.mjs';
 import { loadSprites } from './sprites.mjs';
+import { loadBackgrounds } from './backgrounds.mjs';
 
 const $ = (sel) => document.querySelector(sel);
 const params = new URLSearchParams(location.search);
@@ -63,119 +65,89 @@ document.addEventListener('keydown', (e) => {
   if (pinned && (plainC || copyKey)) { e.preventDefault(); copyPinnedName(); }
 });
 
-// What is on screen: the unfiltered result plus the selection (kinds = "my build has", groups = shown).
+// What is on screen: the built answer plus the selection ({colourBy, ticks}), docs/tools/tree-facets.md.
 let base = null;
-let sel = { kinds: [], groups: [] };
+let sel = null;
+
+const entryOf = (facet, key) => facet.entries.find((e) => e.key === key);
+const swatch = (e) => `<span class="swatch" style="background:${esc(e.colour)}"></span>`;
 
 function rowHtml(n) {
-  const kindsOf = (ids) => base.kinds.filter((k) => ids.includes(k.id));
-  // a specific passive's badges are framed in the kind colour, like its rings on the tree
-  const badges = n.for?.length ? kindsOf(n.for).map((k) => (n.rings?.includes(k.id)
-    ? `<span class="kb spec" style="border-color:${esc(k.colour)}" title="${esc(k.label)} (specific)">${esc(k.short)}</span>`
-    : `<span class="kb" title="${esc(k.label)}">${esc(k.short)}</span>`)).join('') : '';
-  const unmet = n.status === 'unmet'
-    ? `<span class="unmet-why">⚠ only works if your build has only: ${esc(kindsOf(n.onlyWith).map((k) => k.label).join(', '))}</span>` : '';
-  return `<li data-node="${esc(n.ids[0])}" data-ids="${esc(n.ids.join(','))}"${n.status === 'unmet' ? ' class="unmet"' : ''}`
+  // one swatch per facet: the node's entry there (label on hover)
+  const marks = base.facets.map((f) => {
+    const e = entryOf(f, n.sets[f.key]);
+    return `<span class="sw" data-sw="${esc(f.key)}" style="background:${esc(e.colour)}" title="${esc(f.label)}: ${esc(e.label)}"></span>`;
+  }).join('');
+  return `<li data-node="${esc(n.ids[0])}" data-ids="${esc(n.ids.join(','))}"`
     + ` title="${esc([...n.stats, n.why].filter(Boolean).join('\n'))}">`
     + `<span class="t-${n.type}">${esc(n.name)}</span>${n.ids.length > 1 ? `<span class="times"> ×${n.ids.length}</span>` : ''}`
-    + badges + (n.needs ? `<span class="needs">needs ${esc(n.needs)}</span>` : '')
-    + (n.why ? `<span class="why-inline"> — ${esc(n.why)}</span>` : '') + unmet + '</li>';
+    + marks + (n.needs ? `<span class="needs">needs ${esc(n.needs)}</span>` : '')
+    + (n.why ? `<span class="why-inline"> — ${esc(n.why)}</span>` : '') + '</li>';
 }
 
-/** Tree highlight for a filtered result: shown groups only; a broken condition = hollow ring;
- *  a specific passive gets one ring per kind it reaches, in the kind colour. */
-function highlightOf(r) {
-  const map = new Map();
-  const colour = new Map((base.kinds || []).map((k) => [k.id, k.colour]));
-  for (const t of r.tiers) for (const n of t.nodes) {
-    if (t.shown && !map.has(n.id)) {
-      map.set(n.id, { colour: t.colour, ring: n.status === 'unmet', rings: (n.rings || []).map((k) => colour.get(k)) });
-    }
-  }
-  return map;
-}
-
-const kindInput = (k) => `<input type="checkbox" data-kind="${esc(k.id)}"${sel.kinds.includes(k.id) ? ' checked' : ''}>`;
-const allInput = () => `<input type="checkbox" data-all${sel.all ? ' checked' : ''}>`;
-
-/** Relations map: nested boxes; a box with `kind` is a selectable leaf showing how many passives reach it. */
-function mapBoxHtml(box, counts) {
+/** Explainer boxes of a facet's values (who is inside whom). Documentation, not a filter. */
+function mapBoxHtml(box) {
   const words = box.words?.length ? `<div class="words">${box.words.map((w) => `"${esc(w)}"`).join(' · ')}</div>` : '';
   const note = box.note ? `<div class="mnote">${esc(box.note)}</div>` : '';
-  if (box.kind) {
-    const k = base.kinds.find((x) => x.id === box.kind);
-    return `<label class="mbox leaf${sel.kinds.includes(k.id) ? ' on' : ''}" data-map-kind="${esc(k.id)}" style="--kc:${esc(k.colour)}"
-      title="Add the passives specific to ${esc(k.label)} (ringed in this colour). Hover to preview.">
-      <span class="mhead">${kindInput(k)} <b>+ ${esc(box.label || k.label)}</b> <span class="kb">${esc(k.short)}</span>
-      <span class="n" title="passives specific to them">${counts[k.id]}</span></span>${words}${note}</label>`;
-  }
-  const kids = (box.children || []).map((c) => mapBoxHtml(c, counts)).join('');
-  // the box holding the kinds carries "All minions": the passives every kind gets
-  const head = (box.children || []).some((c) => c.kind)
-    ? `<label class="mhead mall" data-map-all title="The passives every kind below gets. Hover to preview.">${allInput()} <b>${esc(box.label)}</b>
-        <span class="mnote">all of them</span><span class="n" title="passives every kind gets">${counts.all}</span></label>`
-    : `<div class="mhead"><b>${esc(box.label)}</b></div>`;
-  return `<div class="mbox">${head}${words}${note}${kids ? `<div class="mkids">${kids}</div>` : ''}</div>`;
+  const kids = (box.children || []).map(mapBoxHtml).join('');
+  return `<div class="mbox${box.value ? ' leaf' : ''}"><div class="mhead"><b>${esc(box.label)}</b></div>${words}${note}`
+    + `${kids ? `<div class="mkids">${kids}</div>` : ''}</div>`;
 }
 
-/** "Which words reach whom": one row per kind set, a tick per kind, passives with exactly that set. */
-function reachHtml() {
-  if (!base.reach?.length) return '';
-  const rows = reachRows(base, sel.groups);
-  return `<table class="reach"><tr><th>Words in passive text</th>${base.kinds.map((k) => `<th title="${esc(k.label)}">${esc(k.short)}</th>`).join('')}<th>#</th></tr>`
-    + rows.map((row) => `<tr data-reach="${esc(row.key)}" title="Hover: show only these passives on the tree">`
-      + `<td>${row.words.map((w) => `"${esc(w)}"`).join(' · ')}${row.note ? `<div class="mnote">${esc(row.note)}</div>` : ''}</td>`
-      + base.kinds.map((k) => `<td class="tick">${row.kinds.includes(k.id) ? '✓' : ''}</td>`).join('')
-      + `<td class="n">${row.n}</td></tr>`).join('') + '</table>';
+/** One legend-filter table per facet: swatch = the colour on the tree (when this facet colours it). */
+function facetHtml(f, counts) {
+  const colouring = sel.colourBy === f.key;
+  const rows = f.entries.map((e) => {
+    const on = sel.ticks[f.key].includes(e.key);
+    const words = e.words?.length ? `<div class="words">${e.words.map((w) => `"${esc(w)}"`).join(' · ')}</div>` : '';
+    return `<tr data-entry="${esc(e.key)}" data-facet="${esc(f.key)}" class="${on ? 'on' : 'off'}" title="${esc(e.note || '')}">`
+      + `<td><input type="checkbox" data-tick="${esc(f.key)}" value="${esc(e.key)}"${on ? ' checked' : ''} aria-label="show ${esc(e.label)}"></td>`
+      + `<td>${colouring ? swatch(e) : ''}</td><td>${esc(e.label)}${words}</td><td class="n">${counts[f.key][e.key]}</td></tr>`;
+  }).join('');
+  const map = f.map ? `<details class="relmap"><summary>Who is inside whom</summary>${mapBoxHtml(f.map)}</details>` : '';
+  return `<section class="facet${colouring ? ' colouring' : ''}" data-facet="${esc(f.key)}">`
+    + `<h4><b>${esc(f.label)}</b><label class="cb" title="Colour the tree by this"><input type="radio" name="colourBy" data-colour="${esc(f.key)}"${colouring ? ' checked' : ''}> colour by</label></h4>`
+    + `<table class="legend">${rows}</table>${map}</section>`;
 }
 
 /** Re-render the panel and the tree from `base` + `sel`. */
 function render() {
-  const r = filterAnswer(base, sel);
-  why = new Map();
-  for (const t of r.tiers) for (const n of t.nodes) {
-    why.set(n.id, { group: t.label, why: [n.why, n.needs && `needs ${n.needs}`].filter(Boolean).join('; ') });
-  }
-  view.setHighlight(highlightOf(r));
-  const missing = r.missing?.length
-    ? `<p class="warn">${r.missing.length} id${r.missing.length > 1 ? 's' : ''} not in this tree version: ${esc(r.missing.join(', '))}</p>` : '';
-  const summary = r.summary?.length ? `<ul class="summary">${r.summary.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : '';
-  const build = !r.kinds?.length ? ''
-    : r.map ? `<div class="relmap"><div class="maptitle"><b>Who gets what</b> — tick what your build has</div>${mapBoxHtml(r.map, kindCounts(base, sel.groups))}${reachHtml()}</div>`
-    : `<div class="build"><b>My build has:</b> <label>${allInput()} all</label> ${r.kinds.map((k) =>
-      `<label>${kindInput(k)} ${esc(k.label)} <span class="kb">${esc(k.short)}</span></label>`).join('')}</div>`;
-  $('#results').innerHTML = `<h2>${esc(r.label)} <span class="count">${r.total}</span></h2>`
-    + (r.question ? `<p class="muted">Q: ${esc(r.question)}</p>` : '') + build + summary + missing
-    + r.tiers.map((t) => `
-      <section class="tier${t.shown ? '' : ' off'}" data-tier="${esc(t.key)}">
-        <h4><input type="checkbox" data-group="${esc(t.key)}"${t.shown ? ' checked' : ''} aria-label="show ${esc(t.label)}">
-          <span class="swatch" style="background:${esc(t.colour)}"></span>${esc(t.label)}
-          <span class="count" data-count>${t.nodes.length}</span></h4>
-        ${t.shown && t.note ? `<p class="note">${esc(t.note)}</p>` : ''}
-        ${t.shown ? `<ol>${collapseRows(t.nodes).map(rowHtml).join('')}</ol>` : ''}
+  const v = filterView(base, sel);
+  why = new Map(v.shown.map((n) => [n.id, {
+    group: base.facets.map((f) => entryOf(f, n.sets[f.key]).label).join(' · '),
+    why: [n.why, n.needs && `needs ${n.needs}`].filter(Boolean).join('; '),
+  }]));
+  view.setMarked([]);
+  view.setHighlight(v.colours);
+  const missing = base.missing.length
+    ? `<p class="warn">${base.missing.length} id${base.missing.length > 1 ? 's' : ''} not in this tree version: ${esc(base.missing.join(', '))}</p>` : '';
+  const problems = base.problems.map((p) => `<p class="warn">check: ${esc(p)}</p>`).join('');
+  const summary = base.summary.length ? `<ul class="summary">${base.summary.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : '';
+  $('#results').innerHTML = `<h2>${esc(base.label)} <span class="count">${v.total}</span></h2>`
+    + (base.question ? `<p class="muted">Q: ${esc(base.question)}</p>` : '') + summary + missing + problems
+    + base.facets.map((f) => facetHtml(f, v.counts)).join('')
+    + v.sections.map((s) => `
+      <section class="tier" data-section="${esc(s.entry.key)}">
+        <h4>${swatch(s.entry)}${esc(s.entry.label)} <span class="count" data-count>${s.nodes.length}</span></h4>
+        ${s.entry.note ? `<p class="note">${esc(s.entry.note)}</p>` : ''}
+        <ol>${collapseRows(s.nodes).map(rowHtml).join('')}</ol>
       </section>`).join('');
 }
 
-/** Show a new result with its default (or URL) selection. */
-function show(r, fromUrl = false) {
+/** Show a built answer with its URL (or default) selection. */
+function show(r) {
   base = r;
-  const d = defaultSelection(r);
-  sel = {
-    all: fromUrl ? params.get('all') !== '0' : d.all,
-    kinds: fromUrl ? pickList(params.get('for'), r.kinds.map((k) => k.id), d.kinds) : d.kinds,
-    groups: fromUrl ? pickList(params.get('groups'), r.tiers.map((t) => t.key), d.groups) : d.groups,
-  };
+  sel = selectionFromUrl(r, params);
   render();
 }
 
-/** Replace the result-related URL params with `values` (empty values are dropped). */
-function syncUrl(values) {
+/** Keep the selection in the URL: ?answer=<slug>&colour=<facet>&f.<facet>=<entries>. */
+function syncUrl() {
   const url = new URL(location.href);
-  for (const k of ['answer', 'all', 'for', 'groups']) url.searchParams.delete(k);
-  for (const [k, v] of Object.entries(values)) if (v !== undefined && v !== null && v !== false) url.searchParams.set(k, v);
+  for (const k of [...url.searchParams.keys()]) if (k === 'colour' || k.startsWith('f.')) url.searchParams.delete(k);
+  for (const [k, v] of Object.entries(selectionToUrl(base, sel))) url.searchParams.set(k, v);
   history.replaceState(null, '', url);
 }
-
 
 async function loadAnswer(slug) {
   const url = answerUrl(slug);
@@ -215,6 +187,7 @@ async function main() {
   });
   // the game's icons arrive later and are optional: until then (or on failure) nodes are circles
   loadSprites(ref).then((s) => { view.setSprites(s); document.body.dataset.icons = s ? 'on' : 'off'; });
+  loadBackgrounds(tree, ref).then((b) => { view.setBackground(b); document.body.dataset.bg = b ? 'on' : 'off'; });
 
   select.addEventListener('change', () => {
     if (select.value.startsWith('answer:')) location.search = `?answer=${encodeURIComponent(select.value.slice(7))}`;
@@ -229,41 +202,35 @@ async function main() {
     showDetails(ids[i]);
   });
   $('#results').addEventListener('change', (e) => {
-    if (!base || !e.target.matches('[data-all], [data-kind], [data-group]')) return;
-    const checked = (attr) => [...document.querySelectorAll(`[${attr}]:checked`)].map((c) => c.getAttribute(attr));
-    sel = { all: $('[data-all]') ? $('[data-all]').checked : true, kinds: checked('data-kind'), groups: checked('data-group') };
+    if (!base) return;
+    if (e.target.matches('[data-colour]')) sel = { ...sel, colourBy: e.target.dataset.colour };
+    else if (e.target.matches('[data-tick]')) {
+      const f = e.target.dataset.tick;
+      const ticked = [...document.querySelectorAll(`[data-tick="${CSS.escape(f)}"]:checked`)].map((c) => c.value);
+      sel = { ...sel, ticks: { ...sel.ticks, [f]: ticked } };
+    } else return;
     render();
-    const slug = params.get('answer');
-    if (slug) syncUrl({ answer: slug, all: sel.all ? undefined : '0', for: sel.kinds.join(','), groups: sel.groups.join(',') });
+    syncUrl();
   });
   $('#reset').addEventListener('click', () => view.fit());
-  // Hover previews on the tree; leaving restores the selection.
-  //  - a kind box on the map / a group heading: the selection plus it, its passives marked with a white ring
-  //  - a "which words reach whom" row: only the passives with exactly that kind set
-  const PREVIEW = '[data-map-kind], [data-map-all], [data-reach], [data-tier] > h4';
+  // Hovering a legend row previews it: its passives show (even if unticked) and get a dashed white ring.
   $('#results').addEventListener('mouseover', (e) => {
-    const box = e.target.closest(PREVIEW);
-    if (!base || !box || box.dataset.preview) return;
-    box.dataset.preview = '1';
-    if (box.dataset.reach) {
-      const all = base.kinds.map((k) => k.id);
-      view.setHighlight(highlightOf(onlySet(filterAnswer(base, { kinds: all, groups: sel.groups }), box.dataset.reach)));
-      return;
-    }
-    const p = previewOf(base, sel, box.dataset.mapKind ? { kind: box.dataset.mapKind }
-      : 'mapAll' in box.dataset ? { all: true } : { group: box.parentElement.dataset.tier });
-    view.setHighlight(highlightOf(p.view));
+    const row = e.target.closest('[data-entry]');
+    if (!base || !row || row.dataset.preview) return;
+    row.dataset.preview = '1';
+    const p = filterView(base, sel, { facet: row.dataset.facet, entry: row.dataset.entry });
+    view.setHighlight(p.colours);
     view.setMarked(p.marked);
   });
   $('#results').addEventListener('mouseout', (e) => {
-    const box = e.target.closest(PREVIEW);
-    if (!base || !box || box.contains(e.relatedTarget)) return;
-    delete box.dataset.preview;
+    const row = e.target.closest('[data-entry]');
+    if (!base || !row || row.contains(e.relatedTarget)) return;
+    delete row.dataset.preview;
     view.setMarked([]);
-    view.setHighlight(highlightOf(filterAnswer(base, sel)));
+    view.setHighlight(filterView(base, sel).colours);
   });
 
-  if (answer) show(buildAnswer(tree, answer), true);
+  if (answer) show(buildAnswer(tree, answer));
   document.body.dataset.ready = 'true';
 }
 

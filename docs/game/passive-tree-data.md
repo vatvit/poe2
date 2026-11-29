@@ -56,16 +56,17 @@ Checked 2026-11-29 on export `main` (0.5.5). Used by the tree viewer since POE2-
   `PSSkillFrame` / `PSSkillFrameActive` (small, 51 px), `NotableFrame{Unallocated,Allocated}`
   (76), `KeystoneFrame…` (109×111), `JewelFrame…` (76), `AscendancyFrameNormal…` (80),
   `AscendancyFrameNotable…` (103×102), `AscendancyStartNode` (45). Class starts have no frame.
-- **Size on the tree (inferred):** atlas pixels ≈ tree units. The sheets are pre-scaled
-  (`meta.scale` 0.5), and the frame sizes match node spacing (the closest nodes on an orbit
-  are 85 units apart) and the circle radii the viewer already used.
+- **Size on the tree:** atlas px / `meta.scale` (0.5), so a frame is drawn at twice its pixel
+  size: a small frame is 102 units. See the [size rule](#background-art-and-ascendancy-sub-trees).
+  (Before POE2-008 the viewer drew 1 px = 1 unit, which is half size.)
 - Not used yet: `group-background`, `background-<class>`, `jewel`, `jewel-radius`,
   `mastery-effect-*`, `line`. The background sheets are covered in
   [background art](#background-art-and-ascendancy-sub-trees).
 
 ## Background art and ascendancy sub-trees
 
-Researched 2026-11-29 on export `main` (0.5.5). Not drawn by the viewer yet.
+Researched 2026-11-29 on export `main` (0.5.5). The viewer draws the overview layout
+(tile, centre ring, ascendancy discs) since POE2-009.
 
 **Size rule: tree units = atlas px / `meta.scale`.** Every sheet has `scale: "0.5"`, so a
 frame is drawn at **twice** its pixel size. Three separate fits confirm this:
@@ -77,8 +78,8 @@ frame is drawn at **twice** its pixel size. Three separate fits confirm this:
 - the ascendancy discs (below): 1500 px is 3000 units across, so a radius of 1500. That
   holds every node of a sub-tree (the farthest is 1424 from the centre).
 
-⚠ The viewer draws node icons and frames at 1 px = 1 unit (POE2-005), which by this rule is
-half the game's size. Check it by overlaying the art on the tree before changing it.
+- the closest pair of small nodes on the tree is 101 units apart, the width of a small frame
+  (51 px = 102 units): the frames just touch, as GGG lays them out (POE2-008).
 
 | Piece | Sheet : key | Size (units) | Where |
 |---|---|---|---|

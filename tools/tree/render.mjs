@@ -1,8 +1,11 @@
 // Canvas view of the whole passive tree: draw, highlight, pan/zoom, hit-test.
 import { nodeType, realNodes } from './query.mjs';
-import { spriteOf } from './sprites.mjs';
+import { spriteOf, drawSize } from './sprites.mjs';
+import { isPlaceholderNode } from './backgrounds.mjs';
 
-const RADIUS = { keystone: 60, notable: 40, jewel: 35, mastery: 30, classStart: 50, ascendancy: 28, small: 22 };
+// tree units; about the size of the node's art (px / meta.scale), which a circle stands in for.
+// Masteries and class starts have no art: they keep small markers (the ring's sockets show class starts).
+const RADIUS = { keystone: 120, notable: 80, jewel: 70, mastery: 30, classStart: 50, ascendancy: 56, small: 44 };
 const MIN_PX = { keystone: 3, notable: 2.2, jewel: 2, mastery: 1.5, classStart: 3, ascendancy: 1.5, small: 1.2 };
 const BASE = { keystone: '#d8d2c2', notable: '#b7ad94', jewel: '#7fa3a8', mastery: '#6b6b6b', classStart: '#ffffff', ascendancy: '#9a8f7a', small: '#8a8578' };
 const BG = '#0d0f12';
@@ -18,7 +21,9 @@ export class TreeView {
     this.highlight = new Map(); // id -> colour
     this.marked = new Set();    // ids with a dashed white ring (hover preview)
     this.sprites = null; // the game's node art (sprites.mjs); null = circles only
-    this.nodes = realNodes(tree).map(([id, n]) => ({ id, x: n.x, y: n.y, type: nodeType(n), raw: n }));
+    this.background = null; // tile + art behind the tree (backgrounds.mjs); null = plain fill
+    const placeholder = isPlaceholderNode(tree); // parked sub-trees the game doesn't offer
+    this.nodes = realNodes(tree).filter(([, n]) => !placeholder(n)).map(([id, n]) => ({ id, x: n.x, y: n.y, type: nodeType(n), raw: n }));
     this.byId = new Map(this.nodes.map((n) => [n.id, n]));
     this.edges = (tree.edges || [])
       .map((e) => [this.byId.get(String(e.from)), this.byId.get(String(e.to))])
@@ -49,12 +54,11 @@ export class TreeView {
   }
 
   /**
-   * @param {Map<string, string|{colour:string, ring?:boolean, rings?:string[]}>} map node id -> colour, or
-   *   {colour, ring: true} for a hollow ring (a condition the build breaks); `rings`: extra
-   *   concentric rings around the node, one colour each (its kinds); empty = nothing highlighted
+   * @param {Map<string, string>} map node id -> its one colour (docs/tools/tree-facets.md, visual grammar);
+   *   empty = nothing highlighted
    */
   setHighlight(map) {
-    this.highlight = new Map([...map].map(([id, v]) => [id, typeof v === 'string' ? { colour: v } : v]));
+    this.highlight = new Map(map);
     this.draw();
   }
 
@@ -67,6 +71,13 @@ export class TreeView {
   /** Use the official icons and frames from now on (null = back to circles). */
   setSprites(sprites) {
     this.sprites = sprites;
+    this.draw();
+  }
+
+  /** Draw the game's background art behind the tree from now on (null = plain fill). */
+  setBackground(bg) {
+    this.background = bg;
+    this.pattern = null;
     this.draw();
   }
 
@@ -91,6 +102,7 @@ export class TreeView {
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     ctx.fillStyle = BG;
     ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    if (this.background) this.#drawBackground(active ? 0.35 : 1);
 
     ctx.strokeStyle = active ? 'rgba(120,120,120,0.18)' : 'rgba(150,150,150,0.45)';
     ctx.lineWidth = 1;
@@ -110,43 +122,30 @@ export class TreeView {
     }
     ctx.globalAlpha = 1;
     for (const n of this.nodes) {
-      const h = this.highlight.get(n.id);
-      if (!h || !this.#visible(n)) continue;
-      // a ring = the build breaks the node's condition: greyed art (if any) inside the ring
-      const state = h.ring ? { off: true } : { on: true };
+      const colour = this.highlight.get(n.id);
+      if (!colour || !this.#visible(n)) continue;
+      const state = { on: true };
       const art = this.#artSize(n, state) / 2;
       const r = art ? art + 2 : Math.max(this.radius(n), 4); // around the frame, not under it
-      if (h.ring || art) {
-        // ring (and its glow) first, so the glow doesn't tint the icon drawn on top
+      ctx.shadowColor = colour; ctx.shadowBlur = 8;
+      if (art) {
+        // the one ring (and its glow) first, so the glow doesn't tint the icon drawn on top
         const [x, y] = this.toScreen(n);
-        ctx.strokeStyle = h.colour; ctx.lineWidth = art ? 3 : 2;
-        if (!h.ring) { ctx.shadowColor = h.colour; ctx.shadowBlur = 8; }
+        ctx.strokeStyle = colour; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
         ctx.shadowBlur = 0;
         this.#art(n, state);
         continue;
       }
-      ctx.shadowColor = h.colour; ctx.shadowBlur = 8;
-      this.#dot(n, h.colour, r);
+      this.#dot(n, colour, r);
       ctx.shadowBlur = 0;
-    }
-    // kind rings: concentric, outside the node (and its group ring)
-    ctx.lineWidth = 2;
-    for (const n of this.nodes) {
-      const rings = this.highlight.get(n.id)?.rings;
-      if (!rings?.length || !this.#visible(n)) continue;
-      const [x, y] = this.toScreen(n);
-      rings.forEach((c, i) => {
-        ctx.strokeStyle = c;
-        ctx.beginPath(); ctx.arc(x, y, this.#outer(n) + 3 + 3 * i, 0, Math.PI * 2); ctx.stroke();
-      });
     }
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.setLineDash([3, 2]);
     for (const id of this.marked) {
       const n = this.byId.get(id);
       if (!n || !this.#visible(n)) continue;
       const [x, y] = this.toScreen(n);
-      const r = this.#outer(n) + 3 + 3 * (this.highlight.get(id)?.rings?.length || 0);
+      const r = this.#outer(n) + 3;
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
     }
     ctx.setLineDash([]);
@@ -159,13 +158,36 @@ export class TreeView {
     }
   }
 
+  /** Tile (anchored to the tree origin), then the ring and ascendancy discs, culled to the view. */
+  #drawBackground(alpha) {
+    const { ctx } = this;
+    const { tile, layers } = this.background;
+    const w = this.canvas.width / this.dpr, h = this.canvas.height / this.dpr;
+    ctx.globalAlpha = alpha;
+    if (tile) {
+      this.pattern ??= ctx.createPattern(tile.image, 'repeat');
+      const k = this.scale / tile.scale; // the tile's whole sheet is one frame
+      this.pattern.setTransform(new DOMMatrix([k, 0, 0, k, this.ox, this.oy]));
+      ctx.fillStyle = this.pattern;
+      ctx.fillRect(0, 0, w, h);
+    }
+    for (const l of layers) {
+      const { w: tw, h: th } = drawSize(l);
+      const lw = tw * this.scale, lh = th * this.scale;
+      const [x, y] = this.toScreen(l);
+      if (x + lw / 2 < 0 || y + lh / 2 < 0 || x - lw / 2 > w || y - lh / 2 > h) continue;
+      ctx.drawImage(l.image, l.rect.x, l.rect.y, l.rect.w, l.rect.h, x - lw / 2, y - lh / 2, lw, lh);
+    }
+    ctx.globalAlpha = 1;
+  }
+
   /** Radius of a node as drawn: its art (with frame) or its circle. */
   #outer(n) { return Math.max(this.#artSize(n, {}) / 2, this.radius(n), 4); }
 
   /** On screen (with a margin for the node's own size)? Off-screen nodes aren't drawn. */
   #visible(n) {
     const [x, y] = this.toScreen(n);
-    const m = Math.max(this.radius(n), 120 * this.scale);
+    const m = Math.max(this.radius(n), 240 * this.scale);
     const w = this.canvas.width / this.dpr, h = this.canvas.height / this.dpr;
     return x > -m && y > -m && x < w + m && y < h + m;
   }
@@ -173,7 +195,7 @@ export class TreeView {
   /** The node's art and its on-screen size (px), or null when it gets a circle instead. */
   #sprite(n, state) {
     const s = spriteOf(this.sprites, n.raw, state);
-    const size = s ? (s.frame ?? s.icon).rect.w * this.scale : 0;
+    const size = s ? drawSize(s.frame ?? s.icon).w * this.scale : 0;
     return size >= ICON_MIN_PX ? { parts: [s.icon, s.frame].filter(Boolean), size } : null;
   }
 
@@ -187,8 +209,10 @@ export class TreeView {
     const [x, y] = this.toScreen(n);
     const keep = ctx.globalAlpha;
     ctx.globalAlpha = alpha;
-    for (const { image, rect } of s.parts) {
-      const w = rect.w * this.scale, h = rect.h * this.scale;
+    for (const part of s.parts) {
+      const { image, rect } = part;
+      const { w: tw, h: th } = drawSize(part);
+      const w = tw * this.scale, h = th * this.scale;
       ctx.drawImage(image, rect.x, rect.y, rect.w, rect.h, x - w / 2, y - h / 2, w, h);
     }
     ctx.globalAlpha = keep;

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { iconKey, frameKey, spriteOf, loadSprites } from '../../tools/tree/sprites.mjs';
+import { iconKey, frameKey, spriteOf, loadSprites, drawSize } from '../../tools/tree/sprites.mjs';
 import { assetUrl } from '../../tools/tree/source.mjs';
 
 const ICON = 'Art/2DArt/SkillIcons/passives/damage.png';
@@ -77,6 +77,25 @@ test('loadSprites: loads the three sheets from the given ref', async () => {
   assert.ok(s);
   assert.deepEqual(s.iconsOff.image, { bitmap: assetUrl('abc123', 'skills-disabled.webp') });
   assert.ok(asked.every((u) => u.includes('/abc123/assets/')));
+});
+
+test('drawSize: atlas px / the sheet scale = tree units (docs/game/passive-tree-data.md#background-art-and-ascendancy-sub-trees)', () => {
+  assert.deepEqual(drawSize({ rect: { x: 0, y: 0, w: 51, h: 40 }, scale: 0.5 }), { w: 102, h: 80 });
+  assert.deepEqual(drawSize({ rect: { x: 0, y: 0, w: 51, h: 40 }, scale: 1 }), { w: 51, h: 40 });
+});
+
+test('loadSprites: each sheet keeps its meta.scale (1 when missing); sprite parts carry it', async () => {
+  const files = {};
+  for (const [name, scale] of [['skills', '0.5'], ['skills-disabled', '0.5'], ['frame', undefined]]) {
+    files[assetUrl('main', `${name}.json`)] = { frames: { [`normalActive:${ICON}`]: { frame: rect(34) }, 'frame:PSSkillFrame': { frame: rect(51) } }, meta: scale ? { scale } : {} };
+    files[assetUrl('main', `${name}.webp`)] = 'img';
+  }
+  const s = await loadSprites('main', fakeFetch(files).fn, decode);
+  assert.equal(s.icons.scale, 0.5);
+  assert.equal(s.frames.scale, 1);
+  const p = spriteOf(s, small);
+  assert.equal(p.icon.scale, 0.5);
+  assert.equal(p.frame.scale, 1);
 });
 
 test('loadSprites: any failure gives null, never throws', async () => {

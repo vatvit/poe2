@@ -38,37 +38,30 @@
   .why-inline { color: #8a8f99; font-size: 12px; }
   .why { margin-top: 6px; color: #e0c070; font-size: 12px; }
   .warn { color: #ffb45a; }
-  .build { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin: 0 0 8px; padding: 6px 8px; background: #16191e; border-radius: 4px; }
-  .build label { cursor: pointer; white-space: nowrap; }
-  .kb { display: inline-block; min-width: 14px; margin-left: 3px; padding: 0 3px; border-radius: 3px; background: #2a2f38; color: #c9cdd4; font-size: 10px; text-align: center; }
   .needs { margin-left: 6px; padding: 0 4px; border: 1px solid #4a5060; border-radius: 3px; color: #b8bcc6; font-size: 11px; }
   .times { color: #8a8f99; }
-  .tier.off h4 { opacity: 0.5; }
-  .tier li.unmet > span:first-child { text-decoration: line-through; opacity: 0.7; }
-  .unmet-why { display: block; color: #ffb45a; font-size: 11px; }
-  .relmap { margin: 0 0 10px; }
+  .facet { margin: 0 0 10px; padding: 4px 6px; background: #16191e; border-radius: 4px; }
+  .facet h4 { margin: 2px 0 4px; display: flex; align-items: center; gap: 8px; }
+  .facet .cb { margin-left: auto; font-weight: normal; font-size: 12px; color: #9aa0aa; cursor: pointer; }
+  .facet.colouring .cb { color: #fff; }
+  .legend { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .legend td { padding: 2px 4px; border-bottom: 1px solid #23272e; vertical-align: top; }
+  .legend td:first-child, .legend td:nth-child(2) { width: 14px; }
+  .legend td.n { text-align: right; color: #c9cdd4; }
+  .legend tr.off td:nth-child(3) { opacity: 0.5; }
+  .legend tr:hover td { background: #ffffff10; }
+  .sw { display: inline-block; width: 8px; height: 8px; margin-left: 4px; border-radius: 50%; }
+  .relmap { margin: 4px 0 0; font-size: 12px; }
+  .relmap summary { cursor: pointer; color: #9aa0aa; }
   .maptitle { font-size: 12px; color: #9aa0aa; margin-bottom: 4px; }
   .mbox { border: 1px solid #353b46; border-radius: 6px; padding: 4px 6px; margin: 3px 0; background: #ffffff06; font-size: 12px; }
   .mkids { display: flex; flex-wrap: wrap; gap: 4px; }
   .mkids > .mbox { flex: 1 1 140px; margin: 0; }
   .mkids:has(> .leaf) { flex-direction: column; }
-  .mkids:has(> .leaf) > .mbox { flex: none; }   /* the kinds you tick: one per line, in map order */
+  .mkids:has(> .leaf) > .mbox { flex: none; }   /* the values: one per line, in map order */
   .mhead { display: flex; align-items: center; gap: 4px; }
   .words { color: #e0c070; font-size: 11px; }
   .mnote { color: #8a8f99; font-size: 11px; }
-  .mbox.leaf { cursor: pointer; border-style: dashed; display: block; border-color: var(--kc, #353b46); }
-  .mbox.leaf.on { border: 1px solid var(--kc, #ffa31a); background: #ffffff0d; }
-  .mall { cursor: pointer; }
-  .kb.spec { border: 1px solid; }
-  .mbox.leaf:hover { border-color: #fff; }
-  .reach { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12px; }
-  .reach th { color: #9aa0aa; font-weight: normal; text-align: left; border-bottom: 1px solid #353b46; }
-  .reach td { padding: 3px 4px; border-bottom: 1px solid #23272e; color: #e0c070; vertical-align: top; }
-  .reach td.tick { color: #7dff8a; text-align: center; width: 18px; }
-  .reach td.n { color: #c9cdd4; text-align: right; }
-  .reach tr[data-reach] { cursor: default; }
-  .reach tr[data-reach]:hover td { background: #ffffff10; }
-  .mbox .n { margin-left: auto; color: #c9cdd4; background: #2a2f38; border-radius: 8px; padding: 0 6px; }
   #tooltip { position: fixed; pointer-events: none; max-width: 340px; background: #1c2026ee; border: 1px solid #3a404a; border-radius: 4px; padding: 6px 8px; z-index: 10; }
 </style>
 </head>

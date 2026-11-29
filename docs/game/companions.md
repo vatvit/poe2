@@ -152,8 +152,8 @@ Node names are from the export. The ×N after a small node means N identical cop
 The per-node classification lives in the answer file `tools/tree/answers/minions.json`,
 which covers Companions, other reviving minions and Temporary minions (which kinds each
 passive reaches: [stat targets](stat-targets.md)). View it at
-<http://localhost:3038/tree/?answer=minions>; for a Companion-only view use
-`&for=companion`. This doc holds the Companion rules and key nodes; the answer file holds
+<http://localhost:3038/tree/?answer=minions>; for a Companion-only view untick the other
+rows of "Which minions". This doc holds the Companion rules and key nodes; the answer file holds
 the full membership.
 
 For comparison, a plain keyword search finds 85 Companion, 154 Minion and 24 Allies

@@ -1,5 +1,4 @@
 // Shared E2E helpers: fake the official export (tests never touch the network) and read canvas pixels.
-// TODO(POE2-007): tests/e2e/tree.spec.mjs still has its own copy of routeOfficial / pixelsNear.
 import { readFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 
@@ -14,16 +13,18 @@ export const ANSWER_DATA = JSON.parse(ANSWER);
 export async function routeAnswer(page, slug = 'test-mini') {
   await page.route(`**/tree/answers/${slug}.json`, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: ANSWER }));
 }
-/** The groups the fake answer shows on the tree by default (with nodes for the default kinds). */
-export const SHOWN_GROUPS = ANSWER_DATA.groups.filter((g) => ['buff', 'near'].includes(g.key));
+/** The entries ({label, colour}) of the fake answer's colour-by facet that colour the tree by default. */
+export const SHOWN_GROUPS = ANSWER_DATA.facets.find((f) => f.key === ANSWER_DATA.colourBy).entries
+  .filter((e) => ['companion+reviving+temporary', 'companion', 'companion+reviving'].includes([...e.values].sort().join('+')));
 
 /**
- * Official URLs → fakes: data.json → `tree` (the fixture by default), commits API → fake commit,
+ * Official URLs → fakes: data.json → `tree` (the fixture by default; null = 404), commits API → fake commit,
  * `assets/<file>` → `assets[file]` ({body, contentType}) or 404.
  */
 export async function routeOfficial(page, { tree = FIXTURE, assets = {} } = {}) {
   await page.route('https://raw.githubusercontent.com/**', (r) => {
     const url = r.request().url();
+    if (url.endsWith('/data.json') && tree === null) return r.fulfill({ status: 404, body: 'nope', headers: CORS });
     if (url.endsWith('/data.json')) return r.fulfill({ status: 200, contentType: 'application/json', body: tree, headers: CORS });
     const a = assets[url.split('/assets/')[1]];
     return a ? r.fulfill({ status: 200, ...a, headers: CORS }) : r.fulfill({ status: 404, body: 'nope', headers: CORS });

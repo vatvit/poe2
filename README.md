@@ -18,16 +18,13 @@ your build.
   you, enables them (Spirit, reservation, extra Companions, Presence size), rewards *you*
   for having them, or is a **trap** for a minion build. Look-alikes (totems, shapeshift,
   enemy Beasts) are listed but hidden.
-- **"Who gets what" map:** Allies ⊃ Minions ⊃ Companions / other reviving minions /
-  Temporary minions, plus a "which words reach whom" table (e.g. Revive/Spirit passives reach
-  Companions and reviving minions, not Temporary ones). One checkbox shows the passives
-  every minion gets; "+ Companions", "+ Other reviving" and "+ Temporary" add the ones specific
-  to that kind, ringed in its colour on the tree (hover to preview). E.g. Known by All
-  (+2 Temporary minions) only shows with "+ Temporary".
-- **Conditions are checked against your build.** Lifelong Friend ("revive faster if all
-  your minions are Companions") is crossed out when you also run other minions.
-- Badges show which minion kinds a passive reaches, and what it needs ("a Command skill",
-  "in your Presence").
+- **Two legend-filter tables** ([facets](docs/tools/tree-facets.md)): "Which minions" a
+  passive reaches (every minion / Companions only / Companions + other reviving / Temporary
+  only, with the stat words that signal each) and "What it does". Tick rows to filter, pick
+  which table **colours the tree** (one colour per passive), hover a row to mark its
+  passives. E.g. Known by All (+2 Temporary minions) is in "Temporary only".
+- Each listed passive shows a swatch per table and what it needs ("a Command skill", "in
+  your Presence", "all your minions are Companions").
 
 Why a keyword search isn't enough: searching "Companion" finds 85 passives, but misses
 Wild Protector (an extra Bear Companion; its text only says "Grants Skill"), Spirit and
@@ -53,7 +50,7 @@ nothing to install on your machine.
 ```bash
 scripts/serve.sh                                # http://localhost:3038/tree/?answer=minions
 scripts/test.sh                                 # unit + end-to-end tests (fixtures, no network)
-scripts/tree-query.sh --answer minions --for temporary   # the same answer in the terminal
+scripts/tree-query.sh --answer minions --by verdict      # the same answer in the terminal
 scripts/tree-query.sh Totem                     # keyword sweep on the live tree (CLI only)
 ```
 

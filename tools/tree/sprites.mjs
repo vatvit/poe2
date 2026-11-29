@@ -26,10 +26,19 @@ export function frameKey(n, on = false) {
   return on ? 'frame:PSSkillFrameActive' : 'frame:PSSkillFrame';
 }
 
-const part = (sheet, key) => {
+/** `{image, rect, scale}` of one atlas key in a loaded sheet, or null if it isn't there. */
+export const part = (sheet, key) => {
   const f = key && sheet?.frames[key];
-  return f ? { image: sheet.image, rect: f.frame } : null;
+  return f ? { image: sheet.image, rect: f.frame, scale: sheet.scale ?? 1 } : null;
 };
+
+/**
+ * Size of a sprite part in tree units: atlas px / the sheet's `meta.scale` (every official
+ * sheet is pre-scaled by 0.5). docs/game/passive-tree-data.md#background-art-and-ascendancy-sub-trees
+ */
+export function drawSize({ rect, scale = 1 }) {
+  return { w: rect.w / scale, h: rect.h / scale };
+}
 
 /**
  * What to draw for a node: `{icon: {image, rect}, frame: {image, rect} | null}`, or null when
@@ -43,7 +52,8 @@ export function spriteOf(sprites, n, { on = false, off = false } = {}) {
   return { icon, frame: part(sprites.frames, frameKey(n, on)) };
 }
 
-async function loadSheet(ref, name, fetchFn, decode) {
+/** One sheet at `ref`: `{image, frames, scale}`; throws if it can't be loaded or isn't an atlas. */
+export async function loadSheet(ref, name, fetchFn = fetch, decode = (b) => createImageBitmap(b)) {
   const get = async (file) => {
     const res = await fetchFn(assetUrl(ref, file));
     if (!res.ok) throw new Error(`HTTP ${res.status} for ${file}`);
@@ -54,7 +64,7 @@ async function loadSheet(ref, name, fetchFn, decode) {
     get(`${name}.webp`).then((r) => r.blob()).then(decode),
   ]);
   if (!atlas || typeof atlas.frames !== 'object') throw new Error(`${name}.json is not an atlas`);
-  return { image, frames: atlas.frames };
+  return { image, frames: atlas.frames, scale: Number(atlas.meta?.scale) || 1 };
 }
 
 /**

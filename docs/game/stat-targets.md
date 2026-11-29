@@ -12,7 +12,7 @@ for one word misses the others. Counts are stat lines in export 0.5.5 (`bd87e65`
 ## How the targets nest
 
 The **map** (who is inside whom, which stat words reach each one, examples) is drawn in
-the tree viewer from the `map` field of
+the tree viewer from the `map` of the `who` facet in
 [`tools/tree/answers/minions.json`](../../tools/tree/answers/minions.json), the single
 source for it. Open <http://localhost:3038/tree/?answer=minions>. In short: Allies contain
 Minions: **Companions**, other reviving minions and Temporary minions. Totems are Allies
@@ -22,8 +22,8 @@ Companions *do* revive and cost Spirit like other reviving minions. But for pass
 are the special kind (89 passives of their own in export 0.5.5), while other reviving and
 Temporary minions are mostly plain minions: only 24 passives (revive, Spirit) and 6
 (Temporary limit, duration) tell them apart. That's why the map shows them as siblings,
-and the viewer's "Which words reach whom" table (`reach` in the same file) shows the shared
-traits.
+and the viewer's "Which minions" table (the `who` entries in the same file, with their stat
+words) shows the shared traits.
 
 ## How a passive's kinds are decided
 
@@ -42,7 +42,7 @@ traits.
   ([poe2db](https://poe2db.tw/us/Raise_Zombie), [poe2db](https://poe2db.tw/us/Wardbound_Minions)).
 - **Only Temporary minions:** "Temporary Minion" limits and Minion Duration.
 - The answer checker enforces the first two rules: a passive with a generic "Minions …"
-  line must reach every minion kind.
+  line must reach every minion kind (`genericLint` in `tools/tree/facets.mjs`).
 
 ## Tags and counts (export 0.5.5)
 

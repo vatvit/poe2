@@ -1,188 +1,242 @@
 {
-  "title": "Test answer: what helps the pet",
-  "question": "Which fixture passives help a minion build?",
-  "ref": "abcdef1234567890",
-  "analysed": "2026-11-28",
-  "summary": [
-    "Pack Leader is the key node.",
-    "Minion Life also applies."
-  ],
-  "coverage": "companions",
-  "kinds": [
+ "title": "Test answer: what helps the pet",
+ "question": "Which fixture passives help a minion build?",
+ "ref": "abcdef1234567890",
+ "analysed": "2026-11-28",
+ "summary": [
+  "Pack Leader is the key node.",
+  "Minion Life also applies."
+ ],
+ "coverage": "companions",
+ "colourBy": "who",
+ "facets": [
+  {
+   "key": "who",
+   "label": "Which minions",
+   "entries": [
     {
-      "id": "companion",
-      "label": "Companions",
-      "short": "C",
-      "default": true,
-      "colour": "#4da3ff"
+     "values": [
+      "companion",
+      "reviving",
+      "temporary"
+     ],
+     "label": "every minion",
+     "colour": "#ffa31a",
+     "words": [
+      "Minion",
+      "Allies"
+     ],
+     "note": "generic"
     },
     {
-      "id": "reviving",
-      "label": "Other reviving minions",
-      "short": "R",
-      "default": true,
-      "colour": "#b07cff"
+     "values": [
+      "companion"
+     ],
+     "label": "Companions only",
+     "colour": "#4da3ff",
+     "words": [
+      "Companion"
+     ]
     },
     {
-      "id": "temporary",
-      "label": "Temporary minions",
-      "short": "T",
-      "default": false,
-      "colour": "#7dff8a"
+     "values": [
+      "companion",
+      "reviving"
+     ],
+     "label": "Companions + other reviving",
+     "colour": "#b07cff",
+     "words": [
+      "Revive"
+     ],
+     "note": "reviving minions"
+    },
+    {
+     "values": [
+      "temporary"
+     ],
+     "label": "Temporary minions only",
+     "colour": "#7dff8a",
+     "words": [
+      "Temporary Minion"
+     ],
+     "show": false
+    },
+    {
+     "values": [],
+     "label": "no minion (look-alikes)",
+     "colour": "#6f7682",
+     "show": false
     }
-  ],
-  "map": {
+   ],
+   "map": {
     "label": "Allies",
     "words": [
-      "Allies"
+     "Allies"
     ],
     "note": "only in your Presence",
     "children": [
-      {
-        "label": "Other players",
-        "note": "in a party"
-      },
-      {
-        "label": "Totems",
-        "note": "not minions"
-      },
-      {
-        "label": "Minions",
+     {
+      "label": "Other players",
+      "note": "in a party"
+     },
+     {
+      "label": "Totems",
+      "note": "not minions"
+     },
+     {
+      "label": "Minions",
+      "words": [
+       "Minion"
+      ],
+      "children": [
+       {
         "words": [
-          "Minion"
+         "Companion"
         ],
-        "children": [
-          {
-            "kind": "companion",
-            "words": [
-              "Companion"
-            ],
-            "note": "one pet"
-          },
-          {
-            "kind": "reviving"
-          },
-          {
-            "kind": "temporary",
-            "words": [
-              "Temporary Minion"
-            ]
-          }
-        ]
-      }
+        "note": "one pet",
+        "value": "companion",
+        "label": "Companions"
+       },
+       {
+        "value": "reviving",
+        "label": "Other reviving minions"
+       },
+       {
+        "words": [
+         "Temporary Minion"
+        ],
+        "value": "temporary",
+        "label": "Temporary minions"
+       }
+      ]
+     }
     ]
+   }
   },
-  "reach": [
+  {
+   "key": "verdict",
+   "label": "What it does",
+   "entries": [
     {
-      "kinds": [
-        "companion",
-        "reviving",
-        "temporary"
-      ],
-      "words": [
-        "Minion",
-        "Allies"
-      ],
-      "note": "generic"
+     "values": [
+      "buff"
+     ],
+     "label": "Buffs",
+     "colour": "#ffa31a",
+     "note": "Stats on the minion."
     },
     {
-      "kinds": [
-        "companion"
-      ],
-      "words": [
-        "Companion"
-      ]
+     "values": [
+      "near"
+     ],
+     "label": "Buffs while near you",
+     "colour": "#2ee6c5"
     },
     {
-      "kinds": [
-        "companion",
-        "reviving"
-      ],
-      "words": [
-        "Revive"
-      ],
-      "note": "reviving minions"
+     "values": [
+      "trap"
+     ],
+     "label": "Traps",
+     "colour": "#ff3b3b"
     },
     {
-      "kinds": [
-        "temporary"
-      ],
-      "words": [
-        "Temporary Minion"
-      ]
+     "values": [
+      "unrelated"
+     ],
+     "label": "Look-alikes",
+     "colour": "#6f7682",
+     "show": false
     }
-  ],
-  "groups": [
-    {
-      "key": "buff",
-      "label": "Buffs",
-      "colour": "#ffa31a",
-      "note": "Stats on the minion.",
-      "for": [
-        "companion"
-      ],
-      "nodes": {
-        "10": "15% more damage for the pet",
-        "12": {
-          "why": "",
-          "for": [
-            "companion",
-            "reviving",
-            "temporary"
-          ]
-        },
-        "11": {
-          "why": "works only if all your minions are Companions",
-          "onlyWith": [
-            "companion"
-          ]
-        },
-        "40": {
-          "why": "revive helper (fake)",
-          "for": [
-            "companion",
-            "reviving"
-          ]
-        }
-      }
-    },
-    {
-      "key": "near",
-      "label": "Buffs while near you",
-      "colour": "#2ee6c5",
-      "for": [
-        "companion",
-        "reviving",
-        "temporary"
-      ],
-      "nodes": {
-        "30": {
-          "needs": "in your Presence"
-        },
-        "20": "",
-        "99999": "id that does not exist"
-      }
-    },
-    {
-      "key": "trap",
-      "label": "Traps",
-      "colour": "#ff3b3b",
-      "for": [
-        "temporary"
-      ],
-      "nodes": {
-        "31": "you lose it with Temporary minions"
-      }
-    },
-    {
-      "key": "unrelated",
-      "label": "Look-alikes",
-      "colour": "#6f7682",
-      "for": [],
-      "hidden": true,
-      "nodes": {
-        "42": "fire, not minions"
-      }
-    }
-  ]
+   ]
+  }
+ ],
+ "nodes": {
+  "10": {
+   "who": [
+    "companion"
+   ],
+   "verdict": [
+    "buff"
+   ],
+   "why": "15% more damage for the pet"
+  },
+  "12": {
+   "who": [
+    "companion",
+    "reviving",
+    "temporary"
+   ],
+   "verdict": [
+    "buff"
+   ]
+  },
+  "11": {
+   "who": [
+    "companion"
+   ],
+   "verdict": [
+    "buff"
+   ],
+   "why": "works only if all your minions are Companions",
+   "needs": "all your minions are Companions"
+  },
+  "40": {
+   "who": [
+    "companion",
+    "reviving"
+   ],
+   "verdict": [
+    "buff"
+   ],
+   "why": "revive helper (fake)"
+  },
+  "30": {
+   "who": [
+    "companion",
+    "reviving",
+    "temporary"
+   ],
+   "verdict": [
+    "near"
+   ],
+   "needs": "in your Presence"
+  },
+  "20": {
+   "who": [
+    "companion",
+    "reviving",
+    "temporary"
+   ],
+   "verdict": [
+    "near"
+   ]
+  },
+  "99999": {
+   "who": [
+    "companion",
+    "reviving",
+    "temporary"
+   ],
+   "verdict": [
+    "near"
+   ],
+   "why": "id that does not exist"
+  },
+  "31": {
+   "who": [
+    "temporary"
+   ],
+   "verdict": [
+    "trap"
+   ],
+   "why": "you lose it with Temporary minions"
+  },
+  "42": {
+   "who": [],
+   "verdict": [
+    "unrelated"
+   ],
+   "why": "fire, not minions"
+  }
+ }
 }
