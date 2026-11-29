@@ -69,7 +69,7 @@ test('resolveQuery rejects an empty query', () => {
 });
 
 // ---- answers: Claude's analysed classification, shown by ?answer=<slug>
-import { buildAnswer, collapseRows, defaultSelection, filterAnswer, kindCounts, kindLint, mapProblems, pickList, reachRows } from '../../tools/tree/query.mjs';
+import { buildAnswer, collapseRows, defaultSelection, filterAnswer, kindCounts, kindLint, mapProblems, pickList, previewOf, reachRows } from '../../tools/tree/query.mjs';
 import { ANSWERS, answerUrl } from '../../tools/tree/source.mjs';
 import { existsSync } from 'node:fs';
 
@@ -204,4 +204,19 @@ test('ANSWERS: every listed answer has a file', () => {
   for (const slug of Object.keys(ANSWERS)) {
     assert.ok(existsSync(new URL(`../../tools/tree/answers/${slug}.json`, import.meta.url)), slug);
   }
+});
+
+test('previewOf: hovering a kind or a group marks its passives and shows them even when unticked', () => {
+  const a = buildAnswer(tree, answer);
+  const sel = defaultSelection(a);                                   // companion+reviving; trap shown
+  const ids = (r) => r.tiers.filter((t) => t.shown).flatMap((t) => t.nodes.map((n) => n.id)).sort();
+  const t = previewOf(a, sel, { kind: 'temporary' });               // unticked kind
+  assert.deepEqual(t.marked.sort(), ['12', '20', '21', '30', '31']);
+  assert.ok(ids(t.view).includes('31'), 'the trap for temporary minions appears');
+  const c = previewOf(a, sel, { kind: 'companion' });               // already ticked: the view stays, the mark differs
+  assert.deepEqual(ids(c.view), ids(filterAnswer(a, sel)));
+  assert.deepEqual(c.marked.sort(), ['10', '11', '12', '20', '21', '30']);
+  const g = previewOf(a, { ...sel, groups: ['buff'] }, { group: 'near' });   // unticked group
+  assert.deepEqual(g.marked.sort(), ['20', '30']);
+  assert.ok(g.view.tiers.find((x) => x.key === 'near').shown);
 });

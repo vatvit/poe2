@@ -50,7 +50,10 @@ colour per group, a reason per node, and a summary.
 - **Relations map = "My build has".** The `map` is drawn as nested boxes (Allies ⊃
   Minions ⊃ Reviving ⊃ Companions …), each with the stat words that reach it. The kind
   boxes have checkboxes and show how many passives reach that kind (`?for=companion,temporary`).
-  Hovering a kind box previews what adding it would show on the tree.
+  Hovering a kind box previews what adding it would show on the tree, and **marks that kind's
+  passives with a dashed white ring**. Hovering a group's checkbox or heading does the same
+  for the group. So a hover shows something even when the box is already ticked
+  (`previewOf` in `query.mjs`, `setMarked` in `render.mjs`).
   Below it, the **"Which words reach whom"** table has one row per `reach` set, a ✓ per kind,
   and the number of passives with exactly that set. Hovering a row shows only those passives
   on the tree. A passive shows if it affects
@@ -65,14 +68,14 @@ colour per group, a reason per node, and a summary.
 
 ## What it does
 
-The page shows either an **answer** (above), or a quick **preset**/keyword search, a
-plain string match useful for exploring. Either way it lists the passives grouped by tier
-or group, and highlights them on the whole tree, dimming everything else.
-- **The dropdown has two sections.** *Analysed answers* (`ANSWERS` in `source.mjs`; the
-  unit tests check each one has a file) opens `?answer=<slug>` with the "Who gets what"
-  map. *Keyword search* holds the presets. A keyword view starts with a note that it is
-  only string matching, with links to the analysed answers. That way the preset
-  "Passives affecting Companions" can't be mistaken for the analysis.
+The page shows an **answer** (above): it lists the passives by group and highlights them
+on the whole tree, dimming everything else.
+- **The dropdown lists the analysed answers** (`ANSWERS` in `source.mjs`; the unit tests
+  check each one has a file). Choosing one opens `?answer=<slug>`.
+- **The page has no keyword search** (user's decision, 2026-11-29). A string match mixes
+  passives that do different things, so on the page it misled more than it helped. Keyword
+  matching stays a **command-line** tool for Claude's first sweep (`tree-query.sh`), and
+  for an answer's `coverage` check.
 - Hover over a node to see its stats. Click it to pin them in the side panel.
 - **Copy the pinned passive's name:** the ⧉ button next to its name, or the hotkey **C**
   (also **Ctrl/⌘+C** when no text is selected). A short "Copied" note confirms it.
@@ -82,10 +85,11 @@ or group, and highlights them on the whole tree, dimming everything else.
 The first answer is the minion build, built on [Companions](../game/companions.md) and [stat targets](../game/stat-targets.md).
 
 - Open it: `scripts/serve.sh`, then <http://localhost:3038/tree/?answer=minions>.
-- Ask from the command line: `scripts/tree-query.sh companions` (or any keyword).
+- Keyword sweep from the command line (Claude's first step of an analysis):
+  `scripts/tree-query.sh companions` (or any keyword).
 - More commands: [how to run](../how-to-run.md).
 
-URL params: `?answer=<slug>` (with `for=` and `groups=`), `?q=<preset or keyword>`, and `?ref=<commit sha>`, which
+URL params: `?answer=<slug>` (with `for=` and `groups=`) and `?ref=<commit sha>`, which
 pins a version of the export (an answer brings its own `ref`).
 With no params (`/tree/`) the page shows the whole tree with nothing highlighted, ready for a
 question. The title in the top-left corner goes back to the Home page (`tools/index.html`, one
@@ -102,10 +106,10 @@ entry per tool).
   | `render.mjs` | Canvas drawing (straight lines between nodes), highlight/dim, pan/zoom, hit-testing, viewport culling. |
   | `sprites.mjs` | The game's node art (POE2-005): pure icon/frame atlas lookups and the live sheet loader. |
   | `app.mjs`, `index.html` | Page wiring: URL params, controls, side panel. |
-  | `cli.mjs` | Command-line output of the same query. |
+  | `cli.mjs` | Command line: keyword sweep and answer check. |
 
-- **A question is data, not code.** To add a question, add an entry to `PRESETS` in
-  `query.mjs`: a label, plus ordered tiers, each with a label, a colour and a rule. A
+- **Keyword presets are data, not code** (command line and `coverage` only). To add one,
+  add an entry to `PRESETS` in `query.mjs`: a label, plus ordered tiers, each with a label, a colour and a rule. A
   node goes in the **first** tier it matches. A rule is:
   - `{tag: 'Minion'}`: exact keyword tag, so `[TemporaryMinion…]` doesn't match; or
   - `{text: 'companion'}`: case-insensitive, on the name and the cleaned stats; or
@@ -121,5 +125,5 @@ entry per tool).
   - Ring-only (a condition the build breaks): greyed icon plus the ring.
   - Everything else while a highlight is on: greyed icon, dimmed.
   - If the sheets fail to load, the page stays on circles. `body[data-icons]` is `on`/`off`.
-- Tests: unit tests on `query.mjs`, and E2E covering the success path, the keyword search
+- Tests: unit tests on `query.mjs`, and E2E covering the success path
   and the load error, all against a fake fixture. See [how to run](../how-to-run.md).

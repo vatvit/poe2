@@ -195,6 +195,19 @@ export function defaultSelection(r) {
     groups: r.tiers.filter((t) => !t.hidden).map((t) => t.key) };
 }
 
+/**
+ * Hover preview of a kind box or a group heading: `view` = the selection plus the hovered item,
+ * `marked` = the ids of the hovered item's passives (drawn with an extra ring, so a hover shows
+ * something even when the item is already ticked).
+ */
+export function previewOf(r, sel, { kind, group } = {}) {
+  const plus = (list, x) => (x ? [...new Set([...list, x])] : list);
+  const view = filterAnswer(r, { kinds: plus(sel.kinds, kind), groups: plus(sel.groups, group) });
+  const own = filterAnswer(r, { kinds: kind ? [kind] : sel.kinds, groups: group ? [group] : sel.groups });
+  const marked = [...new Set(own.tiers.filter((t) => t.shown).flatMap((t) => t.nodes.map((n) => n.id)))];
+  return { view, marked };
+}
+
 /** "a,b" from a URL -> the allowed ids it names, in allowed order; null param -> fallback. */
 export function pickList(param, allowed, fallback) {
   if (param === null || param === undefined) return fallback;

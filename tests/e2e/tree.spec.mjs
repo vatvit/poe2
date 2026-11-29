@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { PRESETS } from '../../tools/tree/query.mjs';
+import { routeAnswer, SHOWN_GROUPS } from './official.mjs';
 
 const FIXTURE = readFileSync(new URL('../fixtures/tree-mini.json', import.meta.url), 'utf8');
 const COMMIT = JSON.stringify({ sha: 'abcdef1234567890', commit: { message: '0.5.5\n\nfake commit body' } });
@@ -25,17 +25,11 @@ async function pixelsNear(page, hex, tol = 40) {
   }, [hex, tol]);
 }
 
-test('companions question: lists tiers, highlights the tree, shows node stats', async ({ page }) => {
-  await routeOfficial(page);
-  await page.goto('/tree/index.html?q=companions');
-  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+test('an answer highlights its groups in their colours, shows the version and node stats', async ({ page }) => {
+  await openAnswer(page);
   await expect(page.locator('#version')).toHaveText('0.5.5 · abcdef1');
-
-  const counts = page.locator('.tier [data-count]');
-  await expect(counts).toHaveText(['3', '2', '1']);
-
-  for (const tier of PRESETS.companions.tiers) {
-    expect(await pixelsNear(page, tier.colour), `pixels in ${tier.label} colour`).toBeGreaterThan(20);
+  for (const g of SHOWN_GROUPS) {
+    expect(await pixelsNear(page, g.colour), `pixels in ${g.label} colour`).toBeGreaterThan(20);
   }
 
   await page.locator('[data-node="11"]').click();
@@ -45,8 +39,7 @@ test('companions question: lists tiers, highlights the tree, shows node stats', 
 
 async function openAnswer(page, query = '') {
   await routeOfficial(page);
-  const ANSWER = readFileSync(new URL('../fixtures/answer-mini.json', import.meta.url), 'utf8');
-  await page.route('**/tree/answers/test-mini.json', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: ANSWER }));
+  await routeAnswer(page);
   await page.goto(`/tree/?answer=test-mini${query}`);
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
 }
@@ -150,14 +143,26 @@ test.describe('copy the pinned passive name', () => {
     await expect.poll(() => clipboard(page)).toBe('Rallying Presence');
   });
 
-  test('typing c in the keyword box does not copy', async ({ page }) => {
+  test('pressing c on the focused question dropdown does not copy', async ({ page }) => {
     await openAnswer(page);
     await page.locator('[data-node="12"]').click();
     await page.evaluate(() => navigator.clipboard.writeText('before'));
-    await page.locator('#keyword').press('c');
-    await expect(page.locator('#keyword')).toHaveValue('c');
+    await page.locator('#preset').press('c');
     expect(await clipboard(page)).toBe('before');
   });
+});
+
+test('hovering a ticked kind box or a group heading marks its passives on the tree with a white ring', async ({ page }) => {
+  await openAnswer(page);
+  const white = () => pixelsNear(page, '#ffffff', 30);
+  await page.locator('h2').hover();
+  const before = await white();
+  await page.locator('[data-map-kind="companion"]').hover();          // ticked: the colours alone would not change
+  await expect.poll(white).toBeGreaterThan(before + 40);
+  await page.locator('h2').hover();
+  await expect.poll(white).toBe(before);
+  await page.locator('[data-tier="near"] h4').hover();
+  await expect.poll(white).toBeGreaterThan(before + 20);
 });
 
 test('group checkboxes show hidden look-alikes and the selection survives a reload', async ({ page }) => {
@@ -172,15 +177,17 @@ test('group checkboxes show hidden look-alikes and the selection survives a relo
   await expect(page.locator('[data-kind="reviving"]')).not.toBeChecked();
 });
 
-test('keyword view says it is string matching and links to the analysed answer; the dropdown opens it', async ({ page }) => {
+test('no keyword search: the dropdown lists only analysed answers and opens one; an old ?q= link shows the bare tree', async ({ page }) => {
   await routeOfficial(page);
-  const ANSWER = readFileSync(new URL('../fixtures/answer-mini.json', import.meta.url), 'utf8');
-  await page.route('**/tree/answers/minions.json', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: ANSWER }));
+  await routeAnswer(page, 'minions');
   await page.goto('/tree/?q=companions');
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
-  await expect(page.locator('#results .keyword-note')).toContainText('keyword');
-  await expect(page.locator('#results .keyword-note a[href="?answer=minions"]')).toHaveCount(1);
-  await expect(page.locator('#preset optgroup')).toHaveText([/./, /./]);
+  await expect(page.locator('#keyword, #ask')).toHaveCount(0);
+  await expect(page.locator('#results [data-node]')).toHaveCount(0);
+  await expect(page.locator('#error')).toBeHidden();
+  const values = await page.locator('#preset option').evaluateAll((os) => os.map((o) => o.value).filter(Boolean));
+  expect(values.length).toBeGreaterThan(0);
+  for (const v of values) expect(v).toMatch(/^answer:/);
   await page.locator('#preset').selectOption('answer:minions');
   await expect(page).toHaveURL(/\?answer=minions$/);
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
@@ -189,23 +196,12 @@ test('keyword view says it is string matching and links to the analysed answer; 
 });
 
 test('folder URL /tree/ is served as an HTML page, not a download', async ({ page, request }) => {
-  const res = await request.get('/tree/?q=companions');
+  const res = await request.get('/tree/');
   expect(res.status()).toBe(200);
   expect(res.headers()['content-type']).toContain('text/html');
   await routeOfficial(page);
-  await page.goto('/tree/?q=companions');
+  await page.goto('/tree/');
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
-});
-
-test('free keyword question highlights only matching nodes', async ({ page }) => {
-  await routeOfficial(page);
-  await page.goto('/tree/index.html');
-  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
-  await page.fill('#keyword', 'fire');
-  await page.click('#ask button');
-  await expect(page.locator('.tier [data-count]')).toHaveText(['1']);
-  await expect(page.locator('[data-node="42"]')).toHaveText('Searing Heat');
-  await expect(page).toHaveURL(/q=fire/);
 });
 
 test('data that cannot be loaded shows an error naming the URL', async ({ page }) => {

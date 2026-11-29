@@ -53,7 +53,7 @@ nothing to install on your machine.
 scripts/serve.sh                                # http://localhost:3038/tree/?answer=minions
 scripts/test.sh                                 # unit + end-to-end tests (fixtures, no network)
 scripts/tree-query.sh --answer minions --for temporary   # the same answer in the terminal
-scripts/tree-query.sh Totem                     # quick keyword search on the live tree
+scripts/tree-query.sh Totem                     # keyword sweep on the live tree (CLI only)
 ```
 
 More in [docs/how-to-run.md](docs/how-to-run.md).

@@ -1,6 +1,6 @@
 // Page wiring: URL params, controls, side panel. Logic lives in query.mjs; drawing in render.mjs.
-// Two sources of a result, one display: ?answer=<slug> (Claude's analysis) or ?q= (preset/keyword search).
-import { PRESETS, buildAnswer, cleanStat, collapseRows, defaultSelection, filterAnswer, kindCounts, nodeType, onlySet, pickList, reachRows, runQuery } from './query.mjs';
+// Shows Claude's analysed answers (?answer=<slug>). No keyword search on the page: docs/tools/passive-tree-viewer.md.
+import { buildAnswer, cleanStat, collapseRows, defaultSelection, filterAnswer, kindCounts, nodeType, onlySet, pickList, previewOf, reachRows } from './query.mjs';
 import { ANSWERS, answerUrl, checkRef, loadTree, loadVersion } from './source.mjs';
 import { TreeView } from './render.mjs';
 import { loadSprites } from './sprites.mjs';
@@ -131,10 +131,8 @@ function render() {
     : r.map ? `<div class="relmap"><div class="maptitle"><b>Who gets what</b> — tick what your build has</div>${mapBoxHtml(r.map, kindCounts(base, sel.groups))}${reachHtml()}</div>`
     : `<div class="build"><b>My build has:</b> ${r.kinds.map((k) =>
       `<label>${kindInput(k)} ${esc(k.label)} <span class="kb">${esc(k.short)}</span></label>`).join('')}</div>`;
-  const keywordNote = r.kinds?.length || r.question ? '' : `<p class="keyword-note">Plain keyword matching, not an analysis. Analysed: ${
-    Object.entries(ANSWERS).map(([k, l]) => `<a href="?answer=${esc(k)}">${esc(l)}</a>`).join(', ')}.</p>`;
   $('#results').innerHTML = `<h2>${esc(r.label)} <span class="count">${r.total}</span></h2>`
-    + keywordNote + (r.question ? `<p class="muted">Q: ${esc(r.question)}</p>` : '') + build + summary + missing
+    + (r.question ? `<p class="muted">Q: ${esc(r.question)}</p>` : '') + build + summary + missing
     + r.tiers.map((t) => `
       <section class="tier${t.shown ? '' : ' off'}" data-tier="${esc(t.key)}">
         <h4><input type="checkbox" data-group="${esc(t.key)}"${t.shown ? ' checked' : ''} aria-label="show ${esc(t.label)}">
@@ -156,27 +154,14 @@ function show(r, fromUrl = false) {
   render();
 }
 
-function clear() {
-  base = null;
-  view.setHighlight(new Map());
-  why = new Map();
-  $('#results').innerHTML = '';
-}
-
 /** Replace the result-related URL params with `values` (empty values are dropped). */
 function syncUrl(values) {
   const url = new URL(location.href);
-  for (const k of ['q', 'answer', 'for', 'groups']) url.searchParams.delete(k);
+  for (const k of ['answer', 'for', 'groups']) url.searchParams.delete(k);
   for (const [k, v] of Object.entries(values)) if (v !== undefined && v !== null && v !== false) url.searchParams.set(k, v);
   history.replaceState(null, '', url);
 }
 
-function ask(q) {
-  const query = q.trim();
-  if (!query) { clear(); syncUrl({}); return; }
-  show(runQuery(tree, query));
-  syncUrl({ q: query });
-}
 
 async function loadAnswer(slug) {
   const url = answerUrl(slug);
@@ -195,10 +180,8 @@ async function main() {
   } catch (e) { showError(e.message); return; }
 
   const select = $('#preset');
-  // two sections: analysed answers (open ?answer=) and keyword-search presets
   select.innerHTML = '<option value="">— choose a question —</option>'
-    + `<optgroup label="Analysed answers">${Object.entries(ANSWERS).map(([k, l]) => `<option value="answer:${k}">${esc(l)}</option>`).join('')}</optgroup>`
-    + `<optgroup label="Keyword search">${Object.entries(PRESETS).map(([k, p]) => `<option value="${k}">${esc(p.label)}</option>`).join('')}</optgroup>`;
+    + Object.entries(ANSWERS).map(([k, l]) => `<option value="answer:${k}">${esc(l)}</option>`).join('');
   if (params.get('answer')) select.value = `answer:${params.get('answer')}`;
 
   const versionP = loadVersion(ref);
@@ -220,10 +203,8 @@ async function main() {
   loadSprites(ref).then((s) => { view.setSprites(s); document.body.dataset.icons = s ? 'on' : 'off'; });
 
   select.addEventListener('change', () => {
-    if (select.value.startsWith('answer:')) { location.search = `?answer=${encodeURIComponent(select.value.slice(7))}`; return; }
-    $('#keyword').value = ''; ask(select.value);
+    if (select.value.startsWith('answer:')) location.search = `?answer=${encodeURIComponent(select.value.slice(7))}`;
   });
-  $('#ask').addEventListener('submit', (e) => { e.preventDefault(); select.value = ''; ask($('#keyword').value); });
   $('#results').addEventListener('click', (e) => {
     const li = e.target.closest('[data-node]');
     if (!li) return;
@@ -243,35 +224,31 @@ async function main() {
   });
   $('#reset').addEventListener('click', () => view.fit());
   // Hover previews on the tree; leaving restores the selection.
-  //  - a kind box on the map: what adding that kind would show
+  //  - a kind box on the map / a group heading: the selection plus it, its passives marked with a white ring
   //  - a "which words reach whom" row: only the passives with exactly that kind set
-  const PREVIEW = '[data-map-kind], [data-reach]';
+  const PREVIEW = '[data-map-kind], [data-reach], [data-tier] > h4';
   $('#results').addEventListener('mouseover', (e) => {
     const box = e.target.closest(PREVIEW);
     if (!base || !box || box.dataset.preview) return;
     box.dataset.preview = '1';
-    const all = base.kinds.map((k) => k.id);
-    const r = box.dataset.reach
-      ? onlySet(filterAnswer(base, { kinds: all, groups: sel.groups }), box.dataset.reach)
-      : filterAnswer(base, { kinds: [...new Set([...sel.kinds, box.dataset.mapKind])], groups: sel.groups });
-    view.setHighlight(highlightOf(r));
+    if (box.dataset.reach) {
+      const all = base.kinds.map((k) => k.id);
+      view.setHighlight(highlightOf(onlySet(filterAnswer(base, { kinds: all, groups: sel.groups }), box.dataset.reach)));
+      return;
+    }
+    const p = previewOf(base, sel, box.dataset.mapKind ? { kind: box.dataset.mapKind } : { group: box.parentElement.dataset.tier });
+    view.setHighlight(highlightOf(p.view));
+    view.setMarked(p.marked);
   });
   $('#results').addEventListener('mouseout', (e) => {
     const box = e.target.closest(PREVIEW);
     if (!base || !box || box.contains(e.relatedTarget)) return;
     delete box.dataset.preview;
+    view.setMarked([]);
     view.setHighlight(highlightOf(filterAnswer(base, sel)));
   });
 
-  if (answer) {
-    show(buildAnswer(tree, answer), true);
-  } else {
-    const q = params.get('q');
-    if (q) {
-      if (Object.hasOwn(PRESETS, q)) select.value = q; else $('#keyword').value = q;
-      ask(q);
-    }
-  }
+  if (answer) show(buildAnswer(tree, answer), true);
   document.body.dataset.ready = 'true';
 }
 

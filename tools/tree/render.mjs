@@ -16,6 +16,7 @@ export class TreeView {
     this.onHover = onHover;
     this.onSelect = onSelect;
     this.highlight = new Map(); // id -> colour
+    this.marked = new Set();    // ids with a dashed white ring (hover preview)
     this.sprites = null; // the game's node art (sprites.mjs); null = circles only
     this.nodes = realNodes(tree).map(([id, n]) => ({ id, x: n.x, y: n.y, type: nodeType(n), raw: n }));
     this.byId = new Map(this.nodes.map((n) => [n.id, n]));
@@ -53,6 +54,12 @@ export class TreeView {
    */
   setHighlight(map) {
     this.highlight = new Map([...map].map(([id, v]) => [id, typeof v === 'string' ? { colour: v } : v]));
+    this.draw();
+  }
+
+  /** Ids to mark with a dashed white ring on top of their highlight (empty = none). */
+  setMarked(ids) {
+    this.marked = new Set(ids);
     this.draw();
   }
 
@@ -122,6 +129,15 @@ export class TreeView {
       this.#dot(n, h.colour, r);
       ctx.shadowBlur = 0;
     }
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.setLineDash([3, 2]);
+    for (const id of this.marked) {
+      const n = this.byId.get(id);
+      if (!n || !this.#visible(n)) continue;
+      const [x, y] = this.toScreen(n);
+      const r = Math.max(this.#artSize(n, {}) / 2, this.radius(n), 4) + 3;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.setLineDash([]);
     const sel = this.selected && this.byId.get(this.selected);
     if (sel) {
       const [x, y] = this.toScreen(sel);

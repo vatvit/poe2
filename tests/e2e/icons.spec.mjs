@@ -1,9 +1,8 @@
 // POE2-005: passives drawn with the game's own icons from the official sprite sheets.
 // The fake sheets are solid colours, so a colour on the canvas tells which sheet was drawn.
 import { test, expect } from '@playwright/test';
-import { FIXTURE, routeOfficial, pixelsNear, solidPng } from './official.mjs';
+import { FIXTURE, routeAnswer, routeOfficial, pixelsNear, solidPng, SHOWN_GROUPS } from './official.mjs';
 import { iconKey, frameKey } from '../../tools/tree/sprites.mjs';
-import { PRESETS } from '../../tools/tree/query.mjs';
 
 const ICON = '#ff00ff';   // skills.webp
 const OFF = '#00ff00';    // skills-disabled.webp
@@ -48,12 +47,13 @@ test('icons: with the sprite sheets loaded, every node is drawn as its icon, not
 
 test('icons: a highlight keeps coloured icons with a group ring; the rest turn greyed', async ({ page }) => {
   await routeOfficial(page, fakeArt());
-  await page.goto('/tree/index.html?q=companions');
+  await routeAnswer(page);
+  await page.goto('/tree/index.html?answer=test-mini');
   await expect(page.locator('body')).toHaveAttribute('data-icons', 'on');
   expect(await pixelsNear(page, ICON, 10), 'highlighted nodes: coloured icon').toBeGreaterThan(6 * 12 * 12);
   expect(await pixelsNear(page, OFF_DIMMED, 12), 'other nodes: greyed icon, dimmed').toBeGreaterThan(12 * 12);
-  for (const tier of PRESETS.companions.tiers) {
-    expect(await pixelsNear(page, tier.colour), `ring in ${tier.label} colour`).toBeGreaterThan(20);
+  for (const g of SHOWN_GROUPS) {
+    expect(await pixelsNear(page, g.colour), `ring in ${g.label} colour`).toBeGreaterThan(20);
   }
 });
 

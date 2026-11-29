@@ -38,8 +38,6 @@
   .why-inline { color: #8a8f99; font-size: 12px; }
   .why { margin-top: 6px; color: #e0c070; font-size: 12px; }
   .warn { color: #ffb45a; }
-  .keyword-note { margin: 0 0 8px; padding: 6px 8px; border: 1px solid #4a5060; border-radius: 4px; color: #c9cdd4; font-size: 12px; }
-  .keyword-note a { color: #ffa31a; }
   .build { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin: 0 0 8px; padding: 6px 8px; background: #16191e; border-radius: 4px; }
   .build label { cursor: pointer; white-space: nowrap; }
   .kb { display: inline-block; min-width: 14px; margin-left: 3px; padding: 0 3px; border-radius: 3px; background: #2a2f38; color: #c9cdd4; font-size: 10px; text-align: center; }
@@ -76,14 +74,13 @@
 <header>
   <a class="home" href="/" title="Home"><strong>PoE2 passive tree</strong></a>
   <select id="preset" aria-label="Question"></select>
-  <form id="ask"><input id="keyword" placeholder="or a keyword, e.g. Minion, Fire, Totem" size="30"><button>Ask</button></form>
   <button id="reset" type="button">Fit</button>
   <span id="version">loading…</span>
 </header>
 <div id="error" hidden></div>
 <main><canvas id="tree"></canvas></main>
 <aside>
-  <div id="results"><p class="muted">Open an analysed answer (<code>?answer=…</code>), or use the quick search: a preset or a keyword. Hover over a node for its stats; click one to pin it. Drag to pan, scroll to zoom.</p></div>
+  <div id="results"><p class="muted">Choose a question above to see its analysed answer on the tree. Hover over a node for its stats; click one to pin it. Drag to pan, scroll to zoom.</p></div>
   <div id="details"></div>
 </aside>
 <div id="tooltip" hidden></div>

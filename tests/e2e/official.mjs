@@ -7,6 +7,16 @@ export const FIXTURE = readFileSync(new URL('../fixtures/tree-mini.json', import
 export const COMMIT = JSON.stringify({ sha: 'abcdef1234567890', commit: { message: '0.5.5\n\nfake commit body' } });
 const CORS = { 'access-control-allow-origin': '*' };
 
+/** The fake analysed answer (tests/fixtures/answer-mini.json), as text and parsed. */
+export const ANSWER = readFileSync(new URL('../fixtures/answer-mini.json', import.meta.url), 'utf8');
+export const ANSWER_DATA = JSON.parse(ANSWER);
+/** Serve the fake answer as tools/tree/answers/<slug>.json. */
+export async function routeAnswer(page, slug = 'test-mini') {
+  await page.route(`**/tree/answers/${slug}.json`, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: ANSWER }));
+}
+/** The groups the fake answer shows on the tree by default (with nodes for the default kinds). */
+export const SHOWN_GROUPS = ANSWER_DATA.groups.filter((g) => ['buff', 'near'].includes(g.key));
+
 /**
  * Official URLs → fakes: data.json → `tree` (the fixture by default), commits API → fake commit,
  * `assets/<file>` → `assets[file]` ({body, contentType}) or 404.
