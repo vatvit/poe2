@@ -30,13 +30,25 @@ export function isPlaceholderNode(tree) {
   return (n) => Boolean(n.ascendancyId) && !released.has(n.ascendancyId);
 }
 
+/**
+ * The base-class pictures (Class0) that take turns in the centre ring while no class is chosen
+ * (POE2-014): one per class with a released ascendancy, whose sheet the discs load anyway.
+ */
+export function centreArts(tree) {
+  const sheets = [...new Set(releasedAscendancies(tree).map((a) => a.sheet))];
+  return (tree.classes || [])
+    .filter((c) => sheets.includes(`background-${c.name.toLowerCase()}`))
+    .map((c) => ({ sheet: `background-${c.name.toLowerCase()}`, key: `class${c.name}:Class0`, x: 0, y: 0 }));
+}
+
 /** What to draw behind the tree, back to front: `[{sheet, key, x, y}]` (centres, tree units). */
 export function backgroundLayers(tree) {
   return [RING, ...releasedAscendancies(tree).map(({ sheet, key, x, y }) => ({ sheet, key, x, y }))];
 }
 
 /**
- * `{tile, layers: [{image, rect, scale, x, y}]}` at `ref`, or null if no sheet loads. Each sheet
+ * `{tile, layers, centre}` at `ref` (layers and centre: `[{image, rect, scale, x, y}]`), or null
+ * if no sheet loads. Each sheet
  * is optional on its own: a failing one drops only its layers (the art is never fatal).
  */
 export async function loadBackgrounds(tree, ref = 'main', fetchFn = fetch, decode = (b) => createImageBitmap(b)) {
@@ -54,5 +66,6 @@ export async function loadBackgrounds(tree, ref = 'main', fetchFn = fetch, decod
   };
   const tile = place(TILE);
   const layers = backgroundLayers(tree).map(place).filter(Boolean);
-  return tile || layers.length ? { tile, layers } : null;
+  const centre = centreArts(tree).map(place).filter(Boolean);
+  return tile || layers.length ? { tile, layers, centre } : null;
 }

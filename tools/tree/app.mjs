@@ -188,6 +188,7 @@ async function main() {
   // the game's icons arrive later and are optional: until then (or on failure) nodes are circles
   loadSprites(ref).then((s) => { view.setSprites(s); document.body.dataset.icons = s ? 'on' : 'off'; });
   loadBackgrounds(tree, ref).then((b) => { view.setBackground(b); document.body.dataset.bg = b ? 'on' : 'off'; });
+  setInterval(() => view.nextCentre(), 8000); // no class chosen: the base-class pictures take turns (POE2-014)
 
   select.addEventListener('change', () => {
     if (select.value.startsWith('answer:')) location.search = `?answer=${encodeURIComponent(select.value.slice(7))}`;

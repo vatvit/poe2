@@ -100,6 +100,8 @@ entry per tool).
   - Art is drawn at the game's size, atlas px / `meta.scale` (POE2-008).
 - **Background art (POE2-009)**, from the same `ref`: the canvas tile, the centre ring around
   the class starts, and each ascendancy's disc behind its parked sub-tree (the overview layout).
+  With no class chosen, the base-class pictures (Class0) **take turns in the centre ring**, the
+  next one every 8 s (user's decision, POE2-014). Choosing a class is POE2-013.
   It's dimmed while a highlight is on. Placeholder sub-trees the game doesn't offer are not
   drawn. Each sheet is optional; with none, the tree draws on the plain fill. `body[data-bg]`
   is `on`/`off`. Rules: [background art](../game/passive-tree-data.md#background-art-and-ascendancy-sub-trees).

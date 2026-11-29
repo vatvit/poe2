@@ -1,7 +1,7 @@
 // POE2-009: where the background art goes (docs/game/passive-tree-data.md#background-art-and-ascendancy-sub-trees).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { releasedAscendancies, isPlaceholderNode, backgroundLayers, loadBackgrounds } from '../../tools/tree/backgrounds.mjs';
+import { releasedAscendancies, isPlaceholderNode, backgroundLayers, centreArts, loadBackgrounds } from '../../tools/tree/backgrounds.mjs';
 import { assetUrl } from '../../tools/tree/source.mjs';
 
 /** Two classes; Witch has a hidden (null-name) slot and an override-only ascendancy with no nodes. */
@@ -54,6 +54,13 @@ test('backgroundLayers: the centre ring at the origin, then one disc per release
   assert.deepEqual(layers.slice(1).map((l) => l.key), ['classWitch:Class1', 'classWitch:Class3', 'classRanger:Class1']);
 });
 
+test('centreArts: the base-class picture (Class0) at the origin, for each class with a released ascendancy, in class order', () => {
+  assert.deepEqual(centreArts(TREE), [
+    { sheet: 'background-witch', key: 'classWitch:Class0', x: 0, y: 0 },
+    { sheet: 'background-ranger', key: 'classRanger:Class0', x: 0, y: 0 },
+  ]);
+});
+
 const rect = { x: 0, y: 0, w: 10, h: 10 };
 const atlas = (keys) => ({ frames: Object.fromEntries(keys.map((k) => [k, { frame: rect }])), meta: { scale: '0.5' } });
 /** Fake fetch serving `files` (url -> json), 404 otherwise. */
@@ -65,7 +72,7 @@ const decode = async (b) => ({ bitmap: b });
 const ALL = {
   [assetUrl('main', 'background.json')]: atlas(['background:Background2']),
   [assetUrl('main', 'group-background.json')]: atlas(['startNode:MainCircle']),
-  [assetUrl('main', 'background-witch.json')]: atlas(['classWitch:Class1', 'classWitch:Class3']),
+  [assetUrl('main', 'background-witch.json')]: atlas(['classWitch:Class0', 'classWitch:Class1', 'classWitch:Class3']),
   [assetUrl('main', 'background-ranger.json')]: atlas(['classRanger:Class1']),
 };
 
@@ -74,6 +81,8 @@ test('loadBackgrounds: tile + every layer, each with its image, rect, scale and 
   assert.deepEqual(bg.tile, { image: { bitmap: assetUrl('main', 'background.webp') }, rect, scale: 0.5 });
   assert.equal(bg.layers.length, 4);
   assert.deepEqual(bg.layers[1], { image: { bitmap: assetUrl('main', 'background-witch.webp') }, rect, scale: 0.5, x: -309, y: -17607 });
+  assert.deepEqual(bg.centre, [{ image: { bitmap: assetUrl('main', 'background-witch.webp') }, rect, scale: 0.5, x: 0, y: 0 }],
+    'Ranger has no Class0 in the fake sheet, so only Witch takes part');
 });
 
 test('loadBackgrounds: a failing sheet drops only its own layers; nothing at all gives null', async () => {
@@ -81,6 +90,7 @@ test('loadBackgrounds: a failing sheet drops only its own layers; nothing at all
   delete noWitch[assetUrl('main', 'background-witch.json')];
   const bg = await loadBackgrounds(TREE, 'main', fakeFetch(noWitch), decode);
   assert.equal(bg.layers.length, 2, 'ring + Ranger disc');
+  assert.deepEqual(bg.centre, []);
   assert.ok(bg.tile);
   assert.equal(await loadBackgrounds(TREE, 'main', fakeFetch({}), decode), null);
   assert.equal(await loadBackgrounds(TREE, 'main', async () => { throw new Error('offline'); }, decode), null);

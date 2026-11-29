@@ -78,6 +78,14 @@ export class TreeView {
   setBackground(bg) {
     this.background = bg;
     this.pattern = null;
+    this.centreIndex = 0;
+    this.draw();
+  }
+
+  /** Show the next base-class picture in the centre ring (they take turns, POE2-014). */
+  nextCentre() {
+    if (!this.background?.centre?.length) return;
+    this.centreIndex = (this.centreIndex + 1) % this.background.centre.length;
     this.draw();
   }
 
@@ -171,7 +179,8 @@ export class TreeView {
       ctx.fillStyle = this.pattern;
       ctx.fillRect(0, 0, w, h);
     }
-    for (const l of layers) {
+    const centre = this.background.centre?.[this.centreIndex];
+    for (const l of centre ? [centre, ...layers] : layers) {
       const { w: tw, h: th } = drawSize(l);
       const lw = tw * this.scale, lh = th * this.scale;
       const [x, y] = this.toScreen(l);
