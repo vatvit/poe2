@@ -5,7 +5,7 @@
  "analysed": "2026-11-29",
  "exportVersion": "0.5.5",
  "summary": [
-  "Tick what your build has on the \"Who gets what\" map (hover a box to preview it); the tree and the list follow. ⚠ marks a passive your build breaks.",
+  "\"Who gets what\": the Minions checkbox shows the passives every minion gets; \"+ Companions\", \"+ Other reviving\" and \"+ Temporary\" add the ones specific to that kind, ringed in its colour (blue, violet, green). Hover a box to preview it. ⚠ marks a passive your build breaks.",
   "Companion core: Trusted Kinship (two Companions) + Wild Protector (an extra Bear outside the limit) + The Catha's Balance (weapon damage to Companions).",
   "Inspiring Ally makes Companion-damage increases apply to you too: key for a hybrid build.",
   "Generic \"Minion\" passives reach all three kinds; revive passives only Companions and reviving minions; Known by All, Expendable Army and Minion Duration only Temporary minions.",
@@ -18,19 +18,22 @@
    "id": "companion",
    "label": "Companions",
    "short": "C",
-   "default": true
+   "default": true,
+   "colour": "#4da3ff"
   },
   {
    "id": "reviving",
    "label": "Other reviving minions",
    "short": "R",
-   "default": true
+   "default": true,
+   "colour": "#b07cff"
   },
   {
    "id": "temporary",
    "label": "Temporary minions",
    "short": "T",
-   "default": true
+   "default": true,
+   "colour": "#7dff8a"
   }
  ],
  "map": {

@@ -49,8 +49,9 @@ export class TreeView {
   }
 
   /**
-   * @param {Map<string, string|{colour:string, ring?:boolean}>} map node id -> colour, or
-   *   {colour, ring: true} for a hollow ring (a condition the build breaks); empty = nothing highlighted
+   * @param {Map<string, string|{colour:string, ring?:boolean, rings?:string[]}>} map node id -> colour, or
+   *   {colour, ring: true} for a hollow ring (a condition the build breaks); `rings`: extra
+   *   concentric rings around the node, one colour each (its kinds); empty = nothing highlighted
    */
   setHighlight(map) {
     this.highlight = new Map([...map].map(([id, v]) => [id, typeof v === 'string' ? { colour: v } : v]));
@@ -129,12 +130,23 @@ export class TreeView {
       this.#dot(n, h.colour, r);
       ctx.shadowBlur = 0;
     }
+    // kind rings: concentric, outside the node (and its group ring)
+    ctx.lineWidth = 2;
+    for (const n of this.nodes) {
+      const rings = this.highlight.get(n.id)?.rings;
+      if (!rings?.length || !this.#visible(n)) continue;
+      const [x, y] = this.toScreen(n);
+      rings.forEach((c, i) => {
+        ctx.strokeStyle = c;
+        ctx.beginPath(); ctx.arc(x, y, this.#outer(n) + 3 + 3 * i, 0, Math.PI * 2); ctx.stroke();
+      });
+    }
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.setLineDash([3, 2]);
     for (const id of this.marked) {
       const n = this.byId.get(id);
       if (!n || !this.#visible(n)) continue;
       const [x, y] = this.toScreen(n);
-      const r = Math.max(this.#artSize(n, {}) / 2, this.radius(n), 4) + 3;
+      const r = this.#outer(n) + 3 + 3 * (this.highlight.get(id)?.rings?.length || 0);
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
     }
     ctx.setLineDash([]);
@@ -146,6 +158,9 @@ export class TreeView {
       ctx.beginPath(); ctx.arc(x, y, r + 5, 0, Math.PI * 2); ctx.stroke();
     }
   }
+
+  /** Radius of a node as drawn: its art (with frame) or its circle. */
+  #outer(n) { return Math.max(this.#artSize(n, {}) / 2, this.radius(n), 4); }
 
   /** On screen (with a margin for the node's own size)? Off-screen nodes aren't drawn. */
   #visible(n) {

@@ -139,6 +139,7 @@ const setKey = (ids, kinds) => kinds.map((k) => k.id).filter((id) => ids.include
  */
 export function mapProblems(answer) {
   const kinds = answer.kinds || [], ids = kinds.map((k) => k.id), problems = [];
+  problems.push(...kinds.filter((k) => !k.colour).map((k) => `kind "${k.id}" has no colour`));
   if (answer.map) {
     const onMap = mapKinds(answer.map);
     problems.push(...ids.filter((k) => !onMap.includes(k)).map((k) => `kind "${k}" is not in the map`),
@@ -186,26 +187,32 @@ export function onlySet(r, key) {
 
 /** How many passives (in the given shown groups) reach each kind on its own. */
 export function kindCounts(r, groups) {
-  return Object.fromEntries(r.kinds.map((k) => [k.id, filterAnswer(r, { kinds: [k.id], groups }).total]));
+  const count = (s) => filterAnswer(r, { ...s, groups }).tiers.filter((t) => t.shown)
+    .flatMap((t) => t.nodes).filter((n) => n.for?.length).length;
+  return { all: count({ all: true, kinds: [] }), ...Object.fromEntries(r.kinds.map((k) => [k.id, count({ all: false, kinds: [k.id] })])) };
 }
 
 /** Default selection of a result: kinds marked default, groups not hidden. */
 export function defaultSelection(r) {
-  return { kinds: (r.kinds || []).filter((k) => k.default).map((k) => k.id),
+  return { all: true, kinds: (r.kinds || []).filter((k) => k.default).map((k) => k.id),
     groups: r.tiers.filter((t) => !t.hidden).map((t) => t.key) };
 }
 
 /**
- * Hover preview of a kind box or a group heading: `view` = the selection plus the hovered item,
- * `marked` = the ids of the hovered item's passives (drawn with an extra ring, so a hover shows
- * something even when the item is already ticked).
+ * Hover preview of a kind box, "All minions" or a group heading: `view` = the selection plus the
+ * hovered item; `marked` = the passives it adds (a kind: its specific ones; all: the general ones;
+ * a group: all of its shown ones), drawn with a dashed ring so a hover shows something even when
+ * the item is already ticked.
  */
-export function previewOf(r, sel, { kind, group } = {}) {
+export function previewOf(r, sel, { kind, group, all } = {}) {
   const plus = (list, x) => (x ? [...new Set([...list, x])] : list);
-  const view = filterAnswer(r, { kinds: plus(sel.kinds, kind), groups: plus(sel.groups, group) });
-  const own = filterAnswer(r, { kinds: kind ? [kind] : sel.kinds, groups: group ? [group] : sel.groups });
-  const marked = [...new Set(own.tiers.filter((t) => t.shown).flatMap((t) => t.nodes.map((n) => n.id)))];
-  return { view, marked };
+  const selAll = sel.all !== false;
+  const view = filterAnswer(r, { all: selAll || !!all, kinds: plus(sel.kinds, kind), groups: plus(sel.groups, group) });
+  const own = group ? filterAnswer(r, { all: selAll, kinds: sel.kinds, groups: [group] })
+    : filterAnswer(r, { all: !!all, kinds: kind ? [kind] : [], groups: sel.groups });
+  const marked = own.tiers.filter((t) => t.shown).flatMap((t) => t.nodes)
+    .filter((n) => group || n.for?.length).map((n) => n.id);
+  return { view, marked: [...new Set(marked)] };
 }
 
 /** "a,b" from a URL -> the allowed ids it names, in allowed order; null param -> fallback. */
@@ -220,13 +227,17 @@ export function pickList(param, allowed, fallback) {
  * its nodes are those that affect a selected kind. A node whose onlyWith the build breaks
  * gets status 'unmet'. `total` counts nodes in shown tiers.
  */
-export function filterAnswer(r, { kinds = [], groups } = {}) {
+export function filterAnswer(r, { all = true, kinds = [], groups } = {}) {
   const sel = new Set(kinds);
-  const filterKinds = (r.kinds || []).length > 0;
+  const ids = (r.kinds || []).map((k) => k.id);
+  const kinded = (n) => ids.length > 0 && n.for?.length > 0;      // no kinds in r, or none on n: always shown
+  const general = (n) => ids.every((k) => n.for.includes(k));     // reaches every kind
   const tiers = r.tiers.map((t) => {
     const nodes = t.nodes
-      .filter((n) => !filterKinds || !n.for?.length || n.for.some((k) => sel.has(k)))
-      .map((n) => ({ ...n, status: n.onlyWith && kinds.some((k) => !n.onlyWith.includes(k)) ? 'unmet' : 'on' }));
+      .filter((n) => !kinded(n) || (general(n) ? all : n.for.some((k) => sel.has(k))))
+      .map((n) => ({ ...n,
+        rings: kinded(n) && !general(n) ? ids.filter((k) => n.for.includes(k)) : [],
+        status: n.onlyWith && kinds.some((k) => !n.onlyWith.includes(k)) ? 'unmet' : 'on' }));
     return { ...t, shown: groups ? groups.includes(t.key) : true, nodes };
   });
   return { ...r, tiers, total: tiers.reduce((s, t) => s + (t.shown ? t.nodes.length : 0), 0) };

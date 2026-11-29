@@ -69,7 +69,10 @@ let sel = { kinds: [], groups: [] };
 
 function rowHtml(n) {
   const kindsOf = (ids) => base.kinds.filter((k) => ids.includes(k.id));
-  const badges = n.for?.length ? kindsOf(n.for).map((k) => `<span class="kb" title="${esc(k.label)}">${esc(k.short)}</span>`).join('') : '';
+  // a specific passive's badges are framed in the kind colour, like its rings on the tree
+  const badges = n.for?.length ? kindsOf(n.for).map((k) => (n.rings?.includes(k.id)
+    ? `<span class="kb spec" style="border-color:${esc(k.colour)}" title="${esc(k.label)} (specific)">${esc(k.short)}</span>`
+    : `<span class="kb" title="${esc(k.label)}">${esc(k.short)}</span>`)).join('') : '';
   const unmet = n.status === 'unmet'
     ? `<span class="unmet-why">⚠ only works if your build has only: ${esc(kindsOf(n.onlyWith).map((k) => k.label).join(', '))}</span>` : '';
   return `<li data-node="${esc(n.ids[0])}" data-ids="${esc(n.ids.join(','))}"${n.status === 'unmet' ? ' class="unmet"' : ''}`
@@ -79,16 +82,21 @@ function rowHtml(n) {
     + (n.why ? `<span class="why-inline"> — ${esc(n.why)}</span>` : '') + unmet + '</li>';
 }
 
-/** Tree highlight for a filtered result: shown groups only; a broken condition = hollow ring. */
+/** Tree highlight for a filtered result: shown groups only; a broken condition = hollow ring;
+ *  a specific passive gets one ring per kind it reaches, in the kind colour. */
 function highlightOf(r) {
   const map = new Map();
+  const colour = new Map((base.kinds || []).map((k) => [k.id, k.colour]));
   for (const t of r.tiers) for (const n of t.nodes) {
-    if (t.shown && !map.has(n.id)) map.set(n.id, { colour: t.colour, ring: n.status === 'unmet' });
+    if (t.shown && !map.has(n.id)) {
+      map.set(n.id, { colour: t.colour, ring: n.status === 'unmet', rings: (n.rings || []).map((k) => colour.get(k)) });
+    }
   }
   return map;
 }
 
 const kindInput = (k) => `<input type="checkbox" data-kind="${esc(k.id)}"${sel.kinds.includes(k.id) ? ' checked' : ''}>`;
+const allInput = () => `<input type="checkbox" data-all${sel.all ? ' checked' : ''}>`;
 
 /** Relations map: nested boxes; a box with `kind` is a selectable leaf showing how many passives reach it. */
 function mapBoxHtml(box, counts) {
@@ -96,13 +104,18 @@ function mapBoxHtml(box, counts) {
   const note = box.note ? `<div class="mnote">${esc(box.note)}</div>` : '';
   if (box.kind) {
     const k = base.kinds.find((x) => x.id === box.kind);
-    return `<label class="mbox leaf${sel.kinds.includes(k.id) ? ' on' : ''}" data-map-kind="${esc(k.id)}"
-      title="Tick if your build has these. Hover to preview what adding them would show.">
-      <span class="mhead">${kindInput(k)} <b>${esc(box.label || k.label)}</b> <span class="kb">${esc(k.short)}</span>
-      <span class="n" title="passives that reach them">${counts[k.id]}</span></span>${words}${note}</label>`;
+    return `<label class="mbox leaf${sel.kinds.includes(k.id) ? ' on' : ''}" data-map-kind="${esc(k.id)}" style="--kc:${esc(k.colour)}"
+      title="Add the passives specific to ${esc(k.label)} (ringed in this colour). Hover to preview.">
+      <span class="mhead">${kindInput(k)} <b>+ ${esc(box.label || k.label)}</b> <span class="kb">${esc(k.short)}</span>
+      <span class="n" title="passives specific to them">${counts[k.id]}</span></span>${words}${note}</label>`;
   }
   const kids = (box.children || []).map((c) => mapBoxHtml(c, counts)).join('');
-  return `<div class="mbox"><div class="mhead"><b>${esc(box.label)}</b></div>${words}${note}${kids ? `<div class="mkids">${kids}</div>` : ''}</div>`;
+  // the box holding the kinds carries "All minions": the passives every kind gets
+  const head = (box.children || []).some((c) => c.kind)
+    ? `<label class="mhead mall" data-map-all title="The passives every kind below gets. Hover to preview.">${allInput()} <b>${esc(box.label)}</b>
+        <span class="mnote">all of them</span><span class="n" title="passives every kind gets">${counts.all}</span></label>`
+    : `<div class="mhead"><b>${esc(box.label)}</b></div>`;
+  return `<div class="mbox">${head}${words}${note}${kids ? `<div class="mkids">${kids}</div>` : ''}</div>`;
 }
 
 /** "Which words reach whom": one row per kind set, a tick per kind, passives with exactly that set. */
@@ -129,7 +142,7 @@ function render() {
   const summary = r.summary?.length ? `<ul class="summary">${r.summary.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : '';
   const build = !r.kinds?.length ? ''
     : r.map ? `<div class="relmap"><div class="maptitle"><b>Who gets what</b> — tick what your build has</div>${mapBoxHtml(r.map, kindCounts(base, sel.groups))}${reachHtml()}</div>`
-    : `<div class="build"><b>My build has:</b> ${r.kinds.map((k) =>
+    : `<div class="build"><b>My build has:</b> <label>${allInput()} all</label> ${r.kinds.map((k) =>
       `<label>${kindInput(k)} ${esc(k.label)} <span class="kb">${esc(k.short)}</span></label>`).join('')}</div>`;
   $('#results').innerHTML = `<h2>${esc(r.label)} <span class="count">${r.total}</span></h2>`
     + (r.question ? `<p class="muted">Q: ${esc(r.question)}</p>` : '') + build + summary + missing
@@ -148,6 +161,7 @@ function show(r, fromUrl = false) {
   base = r;
   const d = defaultSelection(r);
   sel = {
+    all: fromUrl ? params.get('all') !== '0' : d.all,
     kinds: fromUrl ? pickList(params.get('for'), r.kinds.map((k) => k.id), d.kinds) : d.kinds,
     groups: fromUrl ? pickList(params.get('groups'), r.tiers.map((t) => t.key), d.groups) : d.groups,
   };
@@ -157,7 +171,7 @@ function show(r, fromUrl = false) {
 /** Replace the result-related URL params with `values` (empty values are dropped). */
 function syncUrl(values) {
   const url = new URL(location.href);
-  for (const k of ['answer', 'for', 'groups']) url.searchParams.delete(k);
+  for (const k of ['answer', 'all', 'for', 'groups']) url.searchParams.delete(k);
   for (const [k, v] of Object.entries(values)) if (v !== undefined && v !== null && v !== false) url.searchParams.set(k, v);
   history.replaceState(null, '', url);
 }
@@ -215,18 +229,18 @@ async function main() {
     showDetails(ids[i]);
   });
   $('#results').addEventListener('change', (e) => {
-    if (!base || !e.target.matches('[data-kind], [data-group]')) return;
+    if (!base || !e.target.matches('[data-all], [data-kind], [data-group]')) return;
     const checked = (attr) => [...document.querySelectorAll(`[${attr}]:checked`)].map((c) => c.getAttribute(attr));
-    sel = { kinds: checked('data-kind'), groups: checked('data-group') };
+    sel = { all: $('[data-all]') ? $('[data-all]').checked : true, kinds: checked('data-kind'), groups: checked('data-group') };
     render();
     const slug = params.get('answer');
-    if (slug) syncUrl({ answer: slug, ref: undefined, for: sel.kinds.join(','), groups: sel.groups.join(',') });
+    if (slug) syncUrl({ answer: slug, all: sel.all ? undefined : '0', for: sel.kinds.join(','), groups: sel.groups.join(',') });
   });
   $('#reset').addEventListener('click', () => view.fit());
   // Hover previews on the tree; leaving restores the selection.
   //  - a kind box on the map / a group heading: the selection plus it, its passives marked with a white ring
   //  - a "which words reach whom" row: only the passives with exactly that kind set
-  const PREVIEW = '[data-map-kind], [data-reach], [data-tier] > h4';
+  const PREVIEW = '[data-map-kind], [data-map-all], [data-reach], [data-tier] > h4';
   $('#results').addEventListener('mouseover', (e) => {
     const box = e.target.closest(PREVIEW);
     if (!base || !box || box.dataset.preview) return;
@@ -236,7 +250,8 @@ async function main() {
       view.setHighlight(highlightOf(onlySet(filterAnswer(base, { kinds: all, groups: sel.groups }), box.dataset.reach)));
       return;
     }
-    const p = previewOf(base, sel, box.dataset.mapKind ? { kind: box.dataset.mapKind } : { group: box.parentElement.dataset.tier });
+    const p = previewOf(base, sel, box.dataset.mapKind ? { kind: box.dataset.mapKind }
+      : 'mapAll' in box.dataset ? { all: true } : { group: box.parentElement.dataset.tier });
     view.setHighlight(highlightOf(p.view));
     view.setMarked(p.marked);
   });

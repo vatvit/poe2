@@ -82,7 +82,7 @@ test('buildAnswer turns groups into tiers with reasons, kinds and conditions, so
   assert.deepEqual(a.tiers.map((t) => t.key), ['buff', 'near', 'trap', 'unrelated', 'unclassified']);
   const buff = a.tiers[0].nodes;
   assert.deepEqual(buff.map((n) => [n.id, n.why]),
-    [['12', ''], ['10', '15% more damage for the pet'], ['11', 'works only if all your minions are Companions']]);
+    [['12', ''], ['10', '15% more damage for the pet'], ['11', 'works only if all your minions are Companions'], ['40', 'revive helper (fake)']]);
   assert.deepEqual(buff[1].for, ['companion'], 'group default kinds');
   assert.deepEqual(buff[0].for, ['companion', 'reviving', 'temporary'], 'node overrides group');
   assert.deepEqual(buff[2].onlyWith, ['companion']);
@@ -112,15 +112,15 @@ test('buildAnswer reports an id placed in two groups', () => {
 
 test('default selection: default kinds, groups that are not hidden', () => {
   assert.deepEqual(defaultSelection(buildAnswer(tree, answer)),
-    { kinds: ['companion', 'reviving'], groups: ['buff', 'near', 'trap', 'unclassified'] });
+    { all: true, kinds: ['companion', 'reviving'], groups: ['buff', 'near', 'trap', 'unclassified'] });
 });
 
 test('filterAnswer keeps nodes that affect a selected kind; kind-less nodes always pass', () => {
   const a = buildAnswer(tree, answer);
   const f = filterAnswer(a, defaultSelection(a));
-  assert.deepEqual(f.tiers.map((t) => t.nodes.length), [3, 2, 0, 1, 1]);
+  assert.deepEqual(f.tiers.map((t) => t.nodes.length), [4, 2, 0, 1, 1]);
   assert.deepEqual(f.tiers.map((t) => t.shown), [true, true, true, false, true]);
-  assert.equal(f.total, 6, 'hidden groups are not counted');
+  assert.equal(f.total, 7, 'hidden groups are not counted');
   const t = filterAnswer(a, { kinds: ['temporary'], groups: ['buff', 'trap'] });
   assert.deepEqual(ids(t.tiers[0]), ['12']);
   assert.deepEqual(ids(t.tiers[2]), ['31']);
@@ -167,10 +167,10 @@ test('buildAnswer carries the map and its problems', () => {
   assert.deepEqual(a.problems, []);
 });
 
-test('kindCounts: passives reaching each kind, in the shown groups', () => {
+test('kindCounts: general passives (all), and the specific ones per kind, in the shown groups', () => {
   const a = buildAnswer(tree, answer);
-  assert.deepEqual(kindCounts(a, defaultSelection(a).groups), { companion: 6, reviving: 4, temporary: 5 });
-  assert.deepEqual(kindCounts(a, ['trap']), { companion: 0, reviving: 0, temporary: 1 });
+  assert.deepEqual(kindCounts(a, defaultSelection(a).groups), { all: 3, companion: 3, reviving: 1, temporary: 1 });
+  assert.deepEqual(kindCounts(a, ['trap']), { all: 0, companion: 0, reviving: 0, temporary: 1 });
 });
 
 test('mapProblems: every kind set used by a node needs a reach row', () => {
@@ -182,8 +182,8 @@ test('mapProblems: every kind set used by a node needs a reach row', () => {
 test('reachRows: passives with exactly each kind set, in the shown groups', () => {
   const a = buildAnswer(tree, answer);
   assert.deepEqual(reachRows(a, defaultSelection(a).groups).map((r) => [r.key, r.n]),
-    [['companion+reviving+temporary', 3], ['companion', 2], ['temporary', 1]]);
-  assert.deepEqual(reachRows(a, ['buff']).map((r) => r.n), [1, 2, 0]);
+    [['companion+reviving+temporary', 3], ['companion', 2], ['companion+reviving', 1], ['temporary', 1]]);
+  assert.deepEqual(reachRows(a, ['buff']).map((r) => r.n), [1, 2, 1, 0]);
 });
 
 test('kindLint: a passive with a generic "Minions …" line must reach every minion kind', () => {
@@ -206,17 +206,40 @@ test('ANSWERS: every listed answer has a file', () => {
   }
 });
 
-test('previewOf: hovering a kind or a group marks its passives and shows them even when unticked', () => {
+test('previewOf: hovering a kind or "All minions" previews it and marks the passives it adds; a group marks its passives', () => {
   const a = buildAnswer(tree, answer);
-  const sel = defaultSelection(a);                                   // companion+reviving; trap shown
+  const sel = defaultSelection(a);                                   // all + companion + reviving; trap shown
   const ids = (r) => r.tiers.filter((t) => t.shown).flatMap((t) => t.nodes.map((n) => n.id)).sort();
   const t = previewOf(a, sel, { kind: 'temporary' });               // unticked kind
-  assert.deepEqual(t.marked.sort(), ['12', '20', '21', '30', '31']);
+  assert.deepEqual(t.marked, ['31']);
   assert.ok(ids(t.view).includes('31'), 'the trap for temporary minions appears');
   const c = previewOf(a, sel, { kind: 'companion' });               // already ticked: the view stays, the mark differs
   assert.deepEqual(ids(c.view), ids(filterAnswer(a, sel)));
-  assert.deepEqual(c.marked.sort(), ['10', '11', '12', '20', '21', '30']);
+  assert.deepEqual(c.marked.sort(), ['10', '11', '40']);
+  const all = previewOf(a, { ...sel, all: false }, { all: true });
+  assert.deepEqual(all.marked.sort(), ['12', '20', '30']);
+  assert.ok(ids(all.view).includes('12'));
   const g = previewOf(a, { ...sel, groups: ['buff'] }, { group: 'near' });   // unticked group
   assert.deepEqual(g.marked.sort(), ['20', '30']);
   assert.ok(g.view.tiers.find((x) => x.key === 'near').shown);
+});
+
+test('filterAnswer: "all" shows the general passives, kinds add the specific ones with their rings', () => {
+  const a = buildAnswer(tree, answer);
+  const groups = ['buff', 'near', 'trap', 'unclassified'];
+  const shown = (s) => filterAnswer(a, { ...s, groups }).tiers.filter((t) => t.shown).flatMap((t) => t.nodes.map((n) => n.id)).sort();
+  assert.deepEqual(shown({ all: true, kinds: [] }), ['12', '20', '21', '30']);          // 21 has no kinds: always
+  assert.deepEqual(shown({ all: false, kinds: ['reviving'] }), ['21', '40']);
+  assert.deepEqual(shown({ all: false, kinds: ['companion'] }), ['10', '11', '21', '40']);
+  const node = (id) => filterAnswer(a, { all: true, kinds: ['companion', 'reviving'], groups }).tiers.flatMap((t) => t.nodes).find((n) => n.id === id);
+  assert.deepEqual(node('40').rings, ['companion', 'reviving']);
+  assert.deepEqual(node('10').rings, ['companion']);
+  assert.deepEqual(node('12').rings, [], 'general: no ring');
+  assert.deepEqual(node('21').rings, []);
+});
+
+test('mapProblems: a kind needs a ring colour', () => {
+  const noColour = structuredClone(answer);
+  delete noColour.kinds[1].colour;
+  assert.deepEqual(mapProblems(noColour), ['kind "reviving" has no colour']);
 });

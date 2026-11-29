@@ -13,19 +13,22 @@
       "id": "companion",
       "label": "Companions",
       "short": "C",
-      "default": true
+      "default": true,
+      "colour": "#4da3ff"
     },
     {
       "id": "reviving",
       "label": "Other reviving minions",
       "short": "R",
-      "default": true
+      "default": true,
+      "colour": "#b07cff"
     },
     {
       "id": "temporary",
       "label": "Temporary minions",
       "short": "T",
-      "default": false
+      "default": false,
+      "colour": "#7dff8a"
     }
   ],
   "map": {
@@ -92,6 +95,16 @@
     },
     {
       "kinds": [
+        "companion",
+        "reviving"
+      ],
+      "words": [
+        "Revive"
+      ],
+      "note": "reviving minions"
+    },
+    {
+      "kinds": [
         "temporary"
       ],
       "words": [
@@ -122,6 +135,13 @@
           "why": "works only if all your minions are Companions",
           "onlyWith": [
             "companion"
+          ]
+        },
+        "40": {
+          "why": "revive helper (fake)",
+          "for": [
+            "companion",
+            "reviving"
           ]
         }
       }

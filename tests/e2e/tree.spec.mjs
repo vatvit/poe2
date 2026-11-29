@@ -48,7 +48,7 @@ test('?answer=<slug> shows the analysed groups, summary, reasons and Not-classif
   await openAnswer(page);
   await expect(page.locator('#results h2')).toContainText('Test answer: what helps the pet');
   await expect(page.locator('#results')).toContainText('Pack Leader is the key node.');
-  await expect(page.locator('.tier [data-count]')).toHaveText(['3', '2', '0', '1', '1']);
+  await expect(page.locator('.tier [data-count]')).toHaveText(['4', '2', '0', '1', '1']);
   await expect(page.locator('#results')).toContainText('1 id not in this tree version: 99999');
   await expect(page.locator('[data-node="30"]')).toContainText('in your Presence');
   await expect(page.locator('[data-node="12"] .kb')).toHaveText(['C', 'R', 'T']);
@@ -68,7 +68,7 @@ test('"My build has" chips filter by minion kind, mark broken conditions, and go
   await page.locator('[data-kind="reviving"]').uncheck();
   await page.locator('[data-kind="companion"]').uncheck();
   await expect(page).toHaveURL(/for=temporary(&|$)/);
-  await expect(page.locator('[data-tier="buff"] li')).toHaveCount(1);
+  await expect(page.locator('[data-tier="buff"] li')).toHaveCount(1);                // only the general one
   await expect(page.locator('[data-node="31"]')).toBeVisible();
   expect(await pixelsNear(page, '#ff3b3b', 30), 'trap drawn with Temporary').toBeGreaterThan(20);
 
@@ -93,7 +93,8 @@ test('relations map: nested boxes with stat words, per-kind counts, tick on the 
   }
   for (const b of boxes) expect(b.bottom - b.top).toBeLessThan(90);                  // sized to content, no empty space
   await expect(page.locator('[data-map-kind="companion"]')).toContainText('"Companion"');
-  await expect(page.locator('[data-map-kind] .n')).toHaveText(['6', '4', '5']);
+  await expect(page.locator('[data-map-kind] .n')).toHaveText(['3', '1', '1']);   // specific passives per kind
+  await expect(page.locator('.mall .n')).toHaveText('3');                          // general passives
 
   await page.locator('[data-map-kind="temporary"]').click();                      // the box itself toggles the kind
   await expect(page.locator('[data-kind="temporary"]')).toBeChecked();
@@ -109,12 +110,38 @@ test('relations map: nested boxes with stat words, per-kind counts, tick on the 
   await expect.poll(() => pixelsNear(page, '#ff3b3b', 30)).toBe(0);
 });
 
+test('"All minions" shows the general passives; kind boxes add the specific ones, ringed in the kind colour', async ({ page }) => {
+  await openAnswer(page);
+  const BLUE = '#4da3ff', VIOLET = '#b07cff', GREEN = '#7dff8a';
+  await page.locator('#results h2').hover();
+  expect(await pixelsNear(page, BLUE, 30), 'Companion rings: 10, 11, 40').toBeGreaterThan(20);
+  expect(await pixelsNear(page, VIOLET, 30), 'reviving ring: 40').toBeGreaterThan(10);
+  expect(await pixelsNear(page, GREEN, 30), 'Temporary is off').toBe(0);
+  await expect(page.locator('[data-node="40"] .kb.spec')).toHaveCount(2);
+  await expect(page.locator('[data-node="12"] .kb.spec')).toHaveCount(0);
+
+  await page.locator('[data-all]').uncheck();                                     // specific only
+  await expect(page).toHaveURL(/all=0/);
+  await expect(page.locator('[data-node="12"]')).toHaveCount(0);
+  await expect(page.locator('[data-node="20"]')).toHaveCount(0);
+  await expect(page.locator('[data-node="10"]')).toBeVisible();
+  await expect(page.locator('[data-node="21"]')).toBeVisible();                   // no kinds: always shown
+  await page.locator('[data-kind="companion"]').uncheck();
+  await page.locator('[data-kind="reviving"]').uncheck();
+  await page.locator('#results h2').hover();
+  await expect.poll(() => pixelsNear(page, BLUE, 30)).toBe(0);
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await expect(page.locator('[data-all]')).not.toBeChecked();
+  await expect(page.locator('[data-node="10"]')).toHaveCount(0);
+});
+
 test('"which words reach whom" table: a row per kind set with ticks and counts; hover shows only that set', async ({ page }) => {
   await openAnswer(page);
   const rows = page.locator('.reach tr[data-reach]');
-  await expect(rows).toHaveCount(3);
+  await expect(rows).toHaveCount(4);
   await expect(rows.nth(1)).toContainText('"Companion"');
-  await expect(page.locator('.reach tr[data-reach] .n')).toHaveText(['3', '2', '1']);
+  await expect(page.locator('.reach tr[data-reach] .n')).toHaveText(['3', '2', '1', '1']);
   await expect(rows.nth(1).locator('td.tick')).toHaveText(['✓', '', '']);
   await page.locator('#results h2').hover();
   expect(await pixelsNear(page, '#2ee6c5')).toBeGreaterThan(20);                 // "near" passives reach all kinds

@@ -21,7 +21,8 @@ colour per group, a reason per node, and a summary.
     the ids always match.
   - `summary[]`: the key takeaways.
   - Optional `kinds[]`: **whom** a passive can affect, for the "My build has" filter. Each
-    has an `id`, a `label`, a one-letter `short` badge and `default` (on or off).
+    has an `id`, a `label`, a one-letter `short` badge, `default` (on or off) and a `colour`
+    for the ring around its specific passives. The checker reports a kind with no colour.
   - Optional `map`: the **relations map** of who is inside whom. It's a tree of boxes,
     each `{label | kind, words[], note, children[]}`. A box with `kind` is one of `kinds`
     and is a selectable leaf. The checker reports a kind missing from the map, or a map kind
@@ -47,17 +48,27 @@ colour per group, a reason per node, and a summary.
 
 ## Answer view (UX)
 
-- **Relations map = "My build has".** The `map` is drawn as nested boxes (Allies ⊃
-  Minions ⊃ Reviving ⊃ Companions …), each with the stat words that reach it. The kind
-  boxes have checkboxes and show how many passives reach that kind (`?for=companion,temporary`).
-  Hovering a kind box previews what adding it would show on the tree, and **marks that kind's
-  passives with a dashed white ring**. Hovering a group's checkbox or heading does the same
+- **Relations map = "My build has"** (user's design, 2026-11-29). The `map` is drawn as
+  nested boxes (Allies ⊃ Minions ⊃ Companions / Other reviving / Temporary), each with the
+  stat words that reach it.
+  - A passive is **general** if it reaches every kind, and **specific** otherwise (it
+    reaches some kinds). Passives with no kinds (e.g. Not classified) always show.
+  - **"All minions"**, the checkbox on the box that holds the kinds, shows the general
+    passives only. Its count is how many there are (`?all=0` turns it off).
+  - **"+ <kind>"**, the checkbox on each kind box, adds the specific passives that reach
+    that kind. Its count is how many there are (`?for=companion,temporary`). A passive
+    specific to Companions *and* reviving minions shows if either is ticked.
+  - **A specific passive keeps its group-coloured circle and gets one ring per kind it
+    reaches, in the kind's `colour`** (e.g. a Revive passive: blue + violet). The same colour
+    frames the kind box and the passive's kind badges in the list.
+  - The ticked kind boxes are also "your build" for `onlyWith` (⚠ below).
+  Hovering a kind box (or "All minions") previews what ticking it would show on the tree, and
+  **marks the passives it adds with a dashed white ring**. Hovering a group's checkbox or heading does the same
   for the group. So a hover shows something even when the box is already ticked
   (`previewOf` in `query.mjs`, `setMarked` in `render.mjs`).
   Below it, the **"Which words reach whom"** table has one row per `reach` set, a ✓ per kind,
   and the number of passives with exactly that set. Hovering a row shows only those passives
-  on the tree. A passive shows if it affects
-  any kind you ticked. A passive whose `onlyWith` your build breaks stays
+  on the tree. A passive whose `onlyWith` your build breaks stays
   listed, marked ⚠, and is drawn as a hollow ring on the tree.
 - **Group checkboxes** in each group header show or hide that group on the tree and in
   the list (`?groups=buff,trap`). Look-alikes are hidden by default.

@@ -20,9 +20,10 @@ your build.
   enemy Beasts) are listed but hidden.
 - **"Who gets what" map:** Allies ⊃ Minions ⊃ Companions / other reviving minions /
   Temporary minions, plus a "which words reach whom" table (e.g. Revive/Spirit passives reach
-  Companions and reviving minions, not Temporary ones). Tick the kinds your build has (hover
-  to preview); the tree and the list follow your choice, e.g. Known by All (+2 Temporary minions) only shows when you
-  have Temporary minions.
+  Companions and reviving minions, not Temporary ones). One checkbox shows the passives
+  every minion gets; "+ Companions", "+ Other reviving" and "+ Temporary" add the ones specific
+  to that kind, ringed in its colour on the tree (hover to preview). E.g. Known by All
+  (+2 Temporary minions) only shows with "+ Temporary".
 - **Conditions are checked against your build.** Lifelong Friend ("revive faster if all
   your minions are Companions") is crossed out when you also run other minions.
 - Badges show which minion kinds a passive reaches, and what it needs ("a Command skill",
