@@ -15,6 +15,11 @@ which sources to trust.
 - Once you know which method a source needs, record it in `docs/sources.md` so nobody
   has to work it out again.
 
+## Git (granted by the user, 2026-11-29)
+
+- In this project you may `git add`, commit and push without asking, once the gate
+  (`scripts/test.sh`) is green.
+
 ## Answering game questions
 
 - **Passive tree questions: analyse, don't string-match** (user's instruction). Read the
