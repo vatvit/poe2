@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { pixelsNear, routeAnswer, routeOfficial, SHOWN_GROUPS } from './official.mjs';
+import { pixelsNear, routeAnswer, routeKbView, routeOfficial, SHOWN_GROUPS } from './official.mjs';
 
 // colours of the fake answer (tests/fixtures/answer-mini.json)
 const EVERY = '#ffa31a', BLUE = '#4da3ff', VIOLET = '#b07cff', GREEN = '#7dff8a', NEAR = '#2ee6c5', TRAP = '#ff3b3b';
@@ -162,6 +162,25 @@ test('look-alikes are hidden by default; ticking them in both facets shows them,
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   await expect(page.locator('[data-node="42"]')).toBeVisible();
+});
+
+test('whole-tree view: "Who gets it" x "What it improves" from the knowledge base, matched per stat line', async ({ page }) => {
+  await routeOfficial(page);
+  await routeKbView(page);
+  await page.goto('/tree/?answer=test-kb');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await expect(page.locator('[data-facet="who"] tr[data-entry]')).toHaveCount(5);              // me, minions, totems, allies, ?
+  await expect(page.locator('[data-colour="effect"]')).toBeChecked();
+  await expect(page.locator('[data-node="42"]')).toBeVisible();                                 // its line is not in the KB: ?
+  await expect(page.locator('[data-node="12"] [data-sw="effect"]')).toHaveCount(2);           // damage and life lines
+
+  for (const w of ['you', 'totems', 'allies', '?']) await page.locator(`[data-tick="who"][value="${w}"]`).uncheck();
+  for (const e of ['damage', 'physical', '?']) await page.locator(`[data-tick="effect"][value="${e}"]`).uncheck();
+  const shown = await page.locator('#results [data-node]').evaluateAll((els) => els.flatMap((e) => e.dataset.ids.split(',')).sort());
+  expect(shown).toEqual(['11', '12', '20']);                                                    // minions + life
+  await away(page);
+  await expect.poll(() => pixelsNear(page, '#ff3b5c', 30)).toBeGreaterThan(20);                 // in the life colour
+  await expect(page).toHaveURL(/f\.who=minions(&|$)/);
 });
 
 test.describe('copy the pinned passive name', () => {

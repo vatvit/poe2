@@ -21,8 +21,8 @@ test('buildAnswer: nodes with their entry per facet, reasons, needs; sorted by t
   assert.equal(r.label, answer.title);
   assert.equal(r.colourBy, 'who');
   assert.deepEqual(r.facets.map((f) => f.key), ['who', 'verdict']);
-  assert.deepEqual(node('40').sets, { who: 'companion+reviving', verdict: 'buff' });
-  assert.deepEqual(node('42').sets, { who: '-', verdict: 'unrelated' });
+  assert.deepEqual(node('40').keys, { who: ['companion+reviving'], verdict: ['buff'] });
+  assert.deepEqual(node('42').keys, { who: ['-'], verdict: ['unrelated'] });
   assert.equal(node('11').needs, 'all your minions are Companions');
   assert.equal(node('10').why, '15% more damage for the pet');
   assert.equal(r.nodes[0].id, '12', 'keystone first');
@@ -34,7 +34,7 @@ test('buildAnswer: ids missing from the tree are reported and left out', () => {
 });
 
 test('buildAnswer: coverage hits get "?" in every facet, with a white Not classified entry added to each', () => {
-  assert.deepEqual(node('21').sets, { who: '?', verdict: '?' });
+  assert.deepEqual(node('21').keys, { who: ['?'], verdict: ['?'] });
   for (const f of r.facets) {
     const e = f.entries.at(-1);
     assert.equal(e.key, '?');
@@ -138,7 +138,7 @@ test('pickList keeps allowed ids in allowed order; null param gives the fallback
 });
 
 test('collapseRows merges identical nodes and keeps all their ids', () => {
-  const n = (id, name, why = '') => ({ id, name, type: 'small', stats: ['s'], why, needs: '', sets: { who: 'companion' } });
+  const n = (id, name, why = '') => ({ id, name, type: 'small', stats: ['s'], why, needs: '', lines: [{ who: ['companion'] }] });
   const rows = collapseRows([n('1', 'Minion Damage'), n('2', 'Minion Life'), n('3', 'Minion Damage'), n('4', 'Minion Damage', 'other')]);
   assert.deepEqual(rows.map((x) => [x.name, x.ids]), [['Minion Damage', ['1', '3']], ['Minion Life', ['2']], ['Minion Damage', ['4']]]);
 });

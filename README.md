@@ -33,6 +33,15 @@ also reaches your Companion. The rules behind the classification are in
 [docs/game/stat-targets.md](docs/game/stat-targets.md) and
 [docs/game/companions.md](docs/game/companions.md).
 
+## The second answer: what does each passive improve, and for whom?
+
+<http://localhost:3038/tree/?answer=build>: the whole tree, from a knowledge base of every
+stat line (1,585 of them). Two tables: **who gets it** (me, minions, totems, allies) and
+**what it improves** (melee, ranged, spells, physical, fire/cold/lightning, chaos, ailments,
+crits, speed, defence, life, mana, resistances …). Tick "minions" + "defence" to see the
+passives that make your minions tankier. A passive matches only if one of its lines does
+both. Rules: [docs/game/stat-effects.md](docs/game/stat-effects.md).
+
 ## Data
 
 The tree comes **live** from Grinding Gear Games' official export,
@@ -60,8 +69,8 @@ More in [docs/how-to-run.md](docs/how-to-run.md).
 
 - A static page with plain ES modules: no framework, no build step. A canvas draws all
   ~5k nodes. The same pure core (`tools/tree/query.mjs`) drives the page and the CLI.
-- An **answer** is a JSON file in `tools/tree/answers/`: groups, reasons, minion kinds and
-  conditions. The format is in [docs/tools/passive-tree-viewer.md](docs/tools/passive-tree-viewer.md).
+- An **answer** is a JSON file in `tools/tree/answers/`: facets, reasons and conditions, or
+  a view on the stat-line knowledge base (`tools/tree/kb/`). The format is in [docs/tools/passive-tree-viewer.md](docs/tools/passive-tree-viewer.md).
 - Work is tracked as tasks in [`tasks/`](tasks/). Project knowledge lives in [`docs/`](docs/).
 
 ## Disclaimer

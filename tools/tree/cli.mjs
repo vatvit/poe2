@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { runQuery } from './query.mjs';
 import { buildAnswer, collapseRows, genericLint } from './facets.mjs';
-import { answerUrl, loadTree, loadVersion } from './source.mjs';
+import { answerUrl, kbUrl, loadTree, loadVersion } from './source.mjs';
 
 const args = process.argv.slice(2);
 const countsOnly = args.includes('--counts');
@@ -33,11 +33,11 @@ function printAnswer(r, facetKey, header) {
   if (r.missing.length) console.log(`! ids not in this tree: ${r.missing.join(', ')}`);
   for (const p of r.problems) console.log(`! check: ${p}`);
   for (const e of facet.entries) {
-    const nodes = r.nodes.filter((n) => n.sets[facet.key] === e.key);
+    const nodes = r.nodes.filter((n) => n.keys[facet.key].includes(e.key));
     console.log(`\n## ${e.label} (${e.key})${e.show ? '' : ' [hidden by default]'}: ${nodes.length}`);
     if (countsOnly) continue;
     for (const n of collapseRows(nodes)) {
-      const others = r.facets.filter((f) => f !== facet).map((f) => `${f.key} ${n.sets[f.key]}`);
+      const others = r.facets.filter((f) => f !== facet).map((f) => `${f.key} ${n.keys[f.key].join(',')}`);
       console.log(line(n, [...others, n.needs && `needs ${n.needs}`].filter(Boolean)));
     }
   }
@@ -47,9 +47,10 @@ try {
   if (rest[0] === '--answer') {
     const file = join(import.meta.dirname, answerUrl(rest[1] ?? ''));
     const answer = JSON.parse(await readFile(file, 'utf8'));
+    const kb = answer.kb ? JSON.parse(await readFile(join(import.meta.dirname, kbUrl(answer.kb)), 'utf8')) : null;
     const ref = answer.ref || 'main';
     const [tree, v] = await Promise.all([loadTree(ref), loadVersion(ref)]);
-    const r = buildAnswer(tree, answer);
+    const r = buildAnswer(tree, answer, kb);
     r.problems.push(...genericLint(r));
     printAnswer(r, by ?? r.colourBy, `answer ${rest[1]} @ export ${v ? `${v.label} (${v.sha})` : ref}`);
     if (r.missing.length || r.problems.length) process.exit(1);

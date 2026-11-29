@@ -2,7 +2,7 @@
 // Shows Claude's analysed answers (?answer=<slug>). No keyword search on the page: docs/tools/passive-tree-viewer.md.
 import { cleanStat, nodeType } from './query.mjs';
 import { buildAnswer, collapseRows, filterView, selectionFromUrl, selectionToUrl } from './facets.mjs';
-import { ANSWERS, answerUrl, checkRef, loadTree, loadVersion } from './source.mjs';
+import { ANSWERS, answerUrl, checkRef, kbUrl, loadTree, loadVersion } from './source.mjs';
 import { TreeView } from './render.mjs';
 import { loadSprites } from './sprites.mjs';
 import { loadBackgrounds } from './backgrounds.mjs';
@@ -74,10 +74,10 @@ const swatch = (e) => `<span class="swatch" style="background:${esc(e.colour)}">
 
 function rowHtml(n) {
   // one swatch per facet: the node's entry there (label on hover)
-  const marks = base.facets.map((f) => {
-    const e = entryOf(f, n.sets[f.key]);
+  const marks = base.facets.flatMap((f) => n.keys[f.key].map((k) => {
+    const e = entryOf(f, k);
     return `<span class="sw" data-sw="${esc(f.key)}" style="background:${esc(e.colour)}" title="${esc(f.label)}: ${esc(e.label)}"></span>`;
-  }).join('');
+  })).join('');
   return `<li data-node="${esc(n.ids[0])}" data-ids="${esc(n.ids.join(','))}"`
     + ` title="${esc([...n.stats, n.why].filter(Boolean).join('\n'))}">`
     + `<span class="t-${n.type}">${esc(n.name)}</span>${n.ids.length > 1 ? `<span class="times"> ×${n.ids.length}</span>` : ''}`
@@ -114,7 +114,7 @@ function facetHtml(f, counts) {
 function render() {
   const v = filterView(base, sel);
   why = new Map(v.shown.map((n) => [n.id, {
-    group: base.facets.map((f) => entryOf(f, n.sets[f.key]).label).join(' · '),
+    group: base.facets.map((f) => n.keys[f.key].map((k) => entryOf(f, k).label).join(', ')).join(' · '),
     why: [n.why, n.needs && `needs ${n.needs}`].filter(Boolean).join('; '),
   }]));
   view.setMarked([]);
@@ -149,18 +149,19 @@ function syncUrl() {
   history.replaceState(null, '', url);
 }
 
-async function loadAnswer(slug) {
-  const url = answerUrl(slug);
+/** An answer or knowledge base file next to the page. */
+async function loadJson(url, what) {
   const res = await fetch(url);
-  if (!res.ok) throw new Error(`cannot load answer ${url}: HTTP ${res.status}`);
+  if (!res.ok) throw new Error(`cannot load ${what} ${url}: HTTP ${res.status}`);
   return res.json();
 }
 
 async function main() {
-  let ref, answer;
+  let ref, answer, kb = null;
   try {
     const slug = params.get('answer');
-    if (slug) answer = await loadAnswer(slug);
+    if (slug) answer = await loadJson(answerUrl(slug), 'answer');
+    if (answer?.kb) kb = await loadJson(kbUrl(answer.kb), 'knowledge base');
     // an answer's node ids were checked against its own export version
     ref = checkRef(params.get('ref') || answer?.ref || 'main');
   } catch (e) { showError(e.message); return; }
@@ -242,7 +243,7 @@ async function main() {
     view.setHighlight(filterView(base, sel).colours);
   });
 
-  if (answer) show(buildAnswer(tree, answer));
+  if (answer) show(buildAnswer(tree, answer, kb));
   document.body.dataset.ready = 'true';
 }
 

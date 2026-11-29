@@ -1,0 +1,9 @@
+{
+ "title": "Test view: what each passive improves",
+ "question": "Which passives improve what, for whom?",
+ "analysed": "2026-11-29",
+ "ref": "main",
+ "summary": ["Built from the stat-line knowledge base."],
+ "kb": "kb-mini",
+ "colourBy": "effect"
+}

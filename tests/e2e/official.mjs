@@ -13,6 +13,12 @@ export const ANSWER_DATA = JSON.parse(ANSWER);
 export async function routeAnswer(page, slug = 'test-mini') {
   await page.route(`**/tree/answers/${slug}.json`, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: ANSWER }));
 }
+/** Serve the fake knowledge-base view (tests/fixtures/answer-kb.json) as answers/test-kb.json, with its KB. */
+export async function routeKbView(page) {
+  const file = (f) => readFileSync(new URL(`../fixtures/${f}`, import.meta.url), 'utf8');
+  await page.route('**/tree/answers/test-kb.json', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: file('answer-kb.json') }));
+  await page.route('**/tree/kb/kb-mini.json', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: file('kb-mini.json') }));
+}
 /** The entries ({label, colour}) of the fake answer's colour-by facet that colour the tree by default. */
 export const SHOWN_GROUPS = ANSWER_DATA.facets.find((f) => f.key === ANSWER_DATA.colourBy).entries
   .filter((e) => ['companion+reviving+temporary', 'companion', 'companion+reviving'].includes([...e.values].sort().join('+')));
@@ -41,6 +47,21 @@ export async function pixelsNear(page, hex, tol = 40) {
     let n = 0;
     for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - R) + Math.abs(d[i + 1] - G) + Math.abs(d[i + 2] - B) < tol) n++;
     return n;
+  }, [hex, tol]);
+}
+
+/** Screen y (CSS px) of the pixels near `hex` in the canvas's middle column, top to bottom. */
+export async function columnHits(page, hex, tol = 12) {
+  return page.$eval('#tree', (c, [hex, tol]) => {
+    const [R, G, B] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    const x = Math.floor(c.width / 2), dpr = c.width / c.getBoundingClientRect().width;
+    const d = c.getContext('2d').getImageData(x, 0, 1, c.height).data;
+    const ys = [];
+    for (let y = 0; y < c.height; y++) {
+      const i = y * 4;
+      if (Math.abs(d[i] - R) + Math.abs(d[i + 1] - G) + Math.abs(d[i + 2] - B) < tol) ys.push(y / dpr);
+    }
+    return { ys, mid: c.height / 2 / dpr };
   }, [hex, tol]);
 }
 

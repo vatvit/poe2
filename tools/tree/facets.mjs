@@ -1,6 +1,7 @@
 // Answers classified along facets (docs/tools/tree-facets.md): pure functions, no DOM, no network.
 // Used by the page (app.mjs) and the CLI (cli.mjs), so both always give the same answer.
-import { cleanStat, nodeType, runQuery } from './query.mjs';
+import { cleanStat, nodeType, realNodes, runQuery } from './query.mjs';
+import { isPlaceholderNode } from './backgrounds.mjs';
 
 const TYPE_ORDER = ['keystone', 'notable', 'ascendancy', 'jewel', 'mastery', 'classStart', 'small'];
 const byTypeThenName = (a, b) => TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || a.name.localeCompare(b.name);
@@ -39,28 +40,73 @@ function problemsOf(answer, facets) {
   return out;
 }
 
+/** A stat line as a knowledge-base key: cleaned, trimmed, every number replaced by `#`. */
+export const lineTemplate = (line) => line.trim().replace(/\d+(\.\d+)?/g, '#');
+
+/**
+ * A node as the filter sees it: `lines` = one {facet: [entry keys]} per stat line (an answer
+ * that classifies whole passives has one line), `keys` = the union per facet.
+ */
+function nodeOf(id, n, lines, spec = {}) {
+  const keys = {};
+  for (const l of lines) for (const [f, ks] of Object.entries(l)) keys[f] = [...new Set([...(keys[f] || []), ...ks])];
+  return { id, name: n.name, type: nodeType(n), stats: (n.stats || []).map(cleanStat), why: spec.why || '', needs: spec.needs || '', lines, keys };
+}
+
 /**
  * Answer file -> { label, question, summary, colourBy, facets[{key,label,map,entries[{key,…}]}],
- *   nodes[{id,name,type,stats,why,needs,sets:{facet: entryKey}}], missing, problems }.
+ *   nodes[{id,name,type,stats,why,needs,lines,keys}], missing, problems }.
+ * An answer with `kb` is built from that stat-line knowledge base (pass it as `kb`) instead of `nodes`.
  */
-export function buildAnswer(tree, answer) {
+export function buildAnswer(tree, answer, kb = null) {
+  if (answer.kb) return buildFromKb(tree, answer, kb);
   const missing = [], nodes = [];
   const facets = answer.facets.map((f) => ({ key: f.key, label: f.label, map: f.map || null,
     entries: f.entries.map((e) => ({ ...e, key: setKey(e.values), show: e.show !== false })) }));
-  const nodeOf = (id, n, sets, spec = {}) => ({ id, name: n.name, type: nodeType(n), stats: (n.stats || []).map(cleanStat),
-    why: spec.why || '', needs: spec.needs || '', sets });
   for (const [id, spec] of Object.entries(answer.nodes)) {
     if (!tree.nodes[id] || id === 'root') { missing.push(id); continue; }
-    nodes.push(nodeOf(id, tree.nodes[id], Object.fromEntries(facets.map((f) => [f.key, setKey(spec[f.key] || [])])), spec));
+    nodes.push(nodeOf(id, tree.nodes[id], [Object.fromEntries(facets.map((f) => [f.key, [setKey(spec[f.key] || [])]]))], spec));
   }
   if (answer.coverage) {
     const hits = runQuery(tree, answer.coverage).tiers.flatMap((t) => t.nodes).filter((n) => !answer.nodes[n.id]);
     if (hits.length) for (const f of facets) f.entries.push({ ...UNCLASSIFIED });
-    for (const h of hits) nodes.push(nodeOf(h.id, tree.nodes[h.id], Object.fromEntries(facets.map((f) => [f.key, '?']))));
+    for (const h of hits) nodes.push(nodeOf(h.id, tree.nodes[h.id], [Object.fromEntries(facets.map((f) => [f.key, ['?']]))]));
   }
   nodes.sort(byTypeThenName);
   return { label: answer.title, question: answer.question, summary: answer.summary || [], colourBy: answer.colourBy,
     facets, nodes, missing, problems: problemsOf(answer, facets) };
+}
+
+/** A view over the whole tree from a stat-line knowledge base: every passive with stats, classified per line. */
+function buildFromKb(tree, answer, kb) {
+  const facets = kb.facets.map((f) => ({ key: f.key, label: f.label, map: null,
+    entries: f.values.map((v) => ({ ...v, key: v.id, values: [v.id], show: v.show !== false })) }));
+  const unknown = Object.fromEntries(facets.map((f) => [f.key, ['?']]));
+  const placeholder = isPlaceholderNode(tree);
+  const nodes = [];
+  let unclassified = false;
+  for (const [id, n] of realNodes(tree)) {
+    if (!n.stats?.length || placeholder(n)) continue;
+    const seen = new Set(), lines = [];
+    for (const raw of n.stats.flatMap((s) => cleanStat(s).split('\n'))) {
+      const line = kb.lines[lineTemplate(raw)];
+      const l = line ? Object.fromEntries(facets.map((f) => [f.key, line[f.key] || []])) : unknown;
+      if (!line) unclassified = true;
+      const k = JSON.stringify(l);
+      if (!seen.has(k)) { seen.add(k); lines.push(l); }
+    }
+    nodes.push(nodeOf(id, n, lines));
+  }
+  if (unclassified) for (const f of facets) f.entries.push({ ...UNCLASSIFIED, note: 'A stat line not in the knowledge base yet: new after a patch.' });
+  nodes.sort(byTypeThenName);
+  const problems = facets.some((f) => f.key === answer.colourBy) ? [] : [`colourBy "${answer.colourBy}" is not a facet`];
+  for (const [t, line] of Object.entries(kb.lines)) {
+    for (const f of kb.facets) {
+      for (const v of line[f.key] || []) if (!f.values.some((x) => x.id === v)) problems.push(`kb line "${t}": ${f.key} value "${v}" is not declared`);
+    }
+  }
+  return { label: answer.title, question: answer.question, summary: answer.summary || [], colourBy: answer.colourBy,
+    facets, nodes, missing: [], problems };
 }
 
 // A stat line whose subject is every minion ("Minions deal…", "Your Minions are…", "increased Minion Damage").
@@ -74,15 +120,15 @@ const GENERIC_MINION = /^(your )?minions (deal|have|gain|cause|recoup|regenerate
  */
 export function genericLint(r) {
   const who = r.facets.find((f) => f.key === 'who');
-  if (!who) return [];
+  if (!who || who.entries.every((e) => e.values.length <= 1)) return [];   // a KB view: values, not minion sets
   const widest = who.entries.filter((e) => e.key !== '?').reduce((a, e) => (e.values.length > a.values.length ? e : a));
-  const judged = r.nodes.filter((n) => n.sets.who !== '?');
+  const judged = r.nodes.filter((n) => n.keys.who[0] !== '?');
   return [
-    ...judged.filter((n) => n.sets.who !== widest.key)
+    ...judged.filter((n) => n.keys.who[0] !== widest.key)
       .filter((n) => n.stats.some((s) => s.split('\n').some((line) => GENERIC_MINION.test(line.trim()))))
-      .map((n) => `${n.name} (id ${n.id}) has a generic Minion line but reaches only ${n.sets.who}`),
-    ...judged.filter((n) => !n.stats.length && n.type !== 'jewel' && n.sets.who !== '-')
-      .map((n) => `${n.name} (id ${n.id}) has no stats but reaches ${n.sets.who}`),
+      .map((n) => `${n.name} (id ${n.id}) has a generic Minion line but reaches only ${n.keys.who[0]}`),
+    ...judged.filter((n) => !n.stats.length && n.type !== 'jewel' && n.keys.who[0] !== '-')
+      .map((n) => `${n.name} (id ${n.id}) has no stats but reaches ${n.keys.who[0]}`),
   ];
 }
 
@@ -113,26 +159,30 @@ export function selectionToUrl(r, sel) {
 }
 
 /**
- * What the page shows for a selection, optionally previewing one hovered entry ({facet, entry}):
- *  shown    nodes whose entry is ticked (or previewed) in every facet
- *  colours  id -> colour of its entry in the colour-by facet (one colour per node)
- *  counts   facet -> entry -> nodes in that entry that pass the OTHER facets' ticks
- *  sections the colour-by facet's ticked (or previewed) entries with their shown nodes
- *  marked   ids of the previewed entry's passives (passing the other facets)
+ * What the page shows for a selection, optionally previewing one hovered entry ({facet, entry}).
+ * A node passes when ONE of its lines has a ticked (or previewed) entry in every facet.
+ *  shown    passing nodes
+ *  colours  id -> one colour: the first ticked entry, in the colour-by facet's order, among its passing lines
+ *  counts   facet -> entry -> nodes with a line in that entry that passes the OTHER facets' ticks
+ *  sections the colour-by facet's entries with the shown nodes they colour
+ *  marked   ids of the nodes with a line in the previewed entry (passing the other facets)
  */
 export function filterView(r, sel, preview = null) {
   const on = (f, key) => sel.ticks[f]?.includes(key) || (preview?.facet === f && preview.entry === key);
-  const passes = (n, except) => r.facets.every((f) => f.key === except || on(f.key, n.sets[f.key]));
-  const shown = r.nodes.filter((n) => passes(n));
+  const lineOk = (l, except) => r.facets.every((f) => f.key === except || l[f.key].some((k) => on(f.key, k)));
+  const inEntry = (n, f, key) => n.lines.some((l) => l[f].includes(key) && lineOk(l, f));
+  const shown = r.nodes.filter((n) => n.lines.some((l) => lineOk(l)));
   const colourFacet = r.facets.find((f) => f.key === sel.colourBy) || r.facets[0];
-  const colourOf = new Map(colourFacet.entries.map((e) => [e.key, e.colour]));
-  const colours = new Map(shown.map((n) => [n.id, colourOf.get(n.sets[colourFacet.key])]));
+  const entryOf = (n) => colourFacet.entries.find((e) => on(colourFacet.key, e.key)
+    && n.lines.some((l) => lineOk(l) && l[colourFacet.key].includes(e.key)));
+  const entries = new Map(shown.map((n) => [n.id, entryOf(n)]));
+  const colours = new Map([...entries].map(([id, e]) => [id, e.colour]));
   const counts = Object.fromEntries(r.facets.map((f) => [f.key, Object.fromEntries(f.entries.map((e) =>
-    [e.key, r.nodes.filter((n) => n.sets[f.key] === e.key && passes(n, f.key)).length]))]));
-  const sections = colourFacet.entries.filter((e) => on(colourFacet.key, e.key))
-    .map((e) => ({ entry: e, nodes: shown.filter((n) => n.sets[colourFacet.key] === e.key) }))
+    [e.key, r.nodes.filter((n) => inEntry(n, f.key, e.key)).length]))]));
+  const sections = colourFacet.entries
+    .map((e) => ({ entry: e, nodes: shown.filter((n) => entries.get(n.id) === e) }))
     .filter((s) => s.nodes.length);
-  const marked = preview ? r.nodes.filter((n) => n.sets[preview.facet] === preview.entry && passes(n, preview.facet)).map((n) => n.id) : [];
+  const marked = preview ? r.nodes.filter((n) => inEntry(n, preview.facet, preview.entry)).map((n) => n.id) : [];
   return { shown, colours, counts, sections, marked, total: shown.length };
 }
 
@@ -140,7 +190,7 @@ export function filterView(r, sel, preview = null) {
 export function collapseRows(nodes) {
   const rows = new Map();
   for (const n of nodes) {
-    const key = JSON.stringify([n.name, n.stats, n.why, n.needs, n.sets]);
+    const key = JSON.stringify([n.name, n.stats, n.why, n.needs, n.lines]);
     if (rows.has(key)) rows.get(key).ids.push(n.id);
     else rows.set(key, { ...n, ids: [n.id] });
   }

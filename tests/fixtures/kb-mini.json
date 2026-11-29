@@ -1,0 +1,26 @@
+{
+ "ref": "test",
+ "facets": [
+  {"key": "who", "label": "Who gets it", "values": [
+   {"id": "you", "label": "me", "colour": "#ffd84d"},
+   {"id": "minions", "label": "minions", "colour": "#4da3ff"},
+   {"id": "totems", "label": "totems", "colour": "#ff8c42"},
+   {"id": "allies", "label": "allies", "colour": "#c77dff"}]},
+  {"key": "effect", "label": "What it improves", "values": [
+   {"id": "damage", "label": "damage (any kind)", "colour": "#ff9a8a"},
+   {"id": "physical", "label": "physical", "colour": "#c8a27a"},
+   {"id": "life", "label": "life", "colour": "#ff3b5c"},
+   {"id": "other", "label": "other", "colour": "#6f7682", "show": false}]}
+ ],
+ "lines": {
+  "Companions deal #% increased Damage": {"who": ["minions"], "effect": ["damage"]},
+  "Your Companion gains #% of Life Regeneration": {"who": ["minions"], "effect": ["life"]},
+  "Minions deal #% more Damage": {"who": ["minions"], "effect": ["damage"]},
+  "Companions have #% increased maximum Life": {"who": ["minions"], "effect": ["life"]},
+  "Minions have #% increased maximum Life": {"who": ["minions"], "effect": ["life"]},
+  "Minions gain #% of Physical Damage as Extra Damage": {"who": ["minions"], "effect": ["damage", "physical"]},
+  "Allies in your Presence deal #% increased Damage": {"who": ["minions", "totems", "allies"], "effect": ["damage"]},
+  "#% increased Damage while you have no Temporary Minions": {"who": ["you"], "effect": ["damage"]},
+  "+# to Strength": {"who": ["you"], "effect": ["other"]}
+ }
+}

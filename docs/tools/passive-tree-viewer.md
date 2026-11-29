@@ -22,6 +22,9 @@ tables per facet, one colour per node, a reason per node, and a summary.
   - `summary[]`: the key takeaways.
   - `colourBy`, `facets[]`, `nodes{}`: how passives are classified. Format and rules:
     [facets](tree-facets.md#answer-format).
+  - Or `colourBy` + `kb`: a view over the whole tree from the stat-line
+    [knowledge base](tree-facets.md#whole-tree-knowledge-base-stat-lines-poe2-011--poe2-012),
+    no `nodes`. The whole-tree answer `build` is one.
   - Optional `coverage`: a preset name. The page then adds a white **"Not classified"**
     entry: keyword hits that no node entry contains. After a patch, that's where new or
     changed nodes show up for review.
@@ -52,9 +55,12 @@ on the whole tree, dimming everything else.
 - Click a list entry to centre the tree on that node.
 - Drag to pan, scroll to zoom, and **Fit** resets the view.
 
-The first answer is the minion build, built on [Companions](../game/companions.md) and [stat targets](../game/stat-targets.md).
+The answers so far:
+- **Minion build**, built on [Companions](../game/companions.md) and [stat targets](../game/stat-targets.md):
+  <http://localhost:3038/tree/?answer=minions> (after `scripts/serve.sh`).
+- **Whole tree** ("my attack", "minions' defence", "my resistances" …), built on
+  [stat effects](../game/stat-effects.md): <http://localhost:3038/tree/?answer=build>.
 
-- Open it: `scripts/serve.sh`, then <http://localhost:3038/tree/?answer=minions>.
 - Keyword sweep from the command line (Claude's first step of an analysis):
   `scripts/tree-query.sh companions` (or any keyword).
 - More commands: [how to run](../how-to-run.md).

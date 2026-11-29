@@ -35,8 +35,9 @@ every one the user has announced, is one or more facets:
 - A passive gets a **set** of values per facet. "Minions deal 10% increased Damage" →
   `who: {companion, reviving, temporary}`, `effect: {damage}`.
 - **Facets that don't depend on the question are annotated once and reused** in a shared
-  knowledge base, one file per facet (`tools/tree/kb/<facet>.json`). Only `verdict` lives in
-  an answer. So the 5k passives are classified once per facet, not once per question.
+  knowledge base, [per stat line](#whole-tree-knowledge-base-stat-lines-poe2-011--poe2-012)
+  (`tools/tree/kb/lines.json`). Only `verdict` lives in an answer. So the passives are
+  classified once, not once per question.
 - **An answer becomes a saved view.** It names the facets it uses, adds its own `verdict`
   annotations and reasons, and sets the default filters and colour. "Minion build" = `who`
   restricted to minions, coloured by `who`, with its `verdict`.
@@ -138,6 +139,39 @@ What it does (colour by ( ))
   "show these passives".
 - **The passive list** is grouped by the colour-by facet's ticked entries. Each row has a
   swatch per facet.
+
+## Whole-tree knowledge base: stat lines (POE2-011 + POE2-012)
+
+The user asked on 2026-11-29 for filters like "my attack", "minions defence" and "my
+resistances" over **the whole tree**. Their choices: two combined tables ("Who" × "Effect"),
+and offence split by kind (melee, ranged, spell, chaos …).
+
+- **Classified per stat line, not per passive.** `tools/tree/kb/lines.json` maps each
+  stat-line *template* to its values: the cleaned line with every number replaced by `#`
+  (`Minions deal #% increased Damage`). There are 1,585 templates in export 0.5.5, covering
+  2,123 distinct passives. A passive is the list of its lines' classifications, so a new
+  passive made of known lines needs no work.
+  ```jsonc
+  { "ref": "<export sha>",
+    "facets": [ { "key": "who", "label": "Who gets it",
+                  "values": [ { "id": "you", "label": "me", "colour": "#…", "note": "…" }, … ] },
+                { "key": "effect", "label": "What it improves", "values": [ … ] } ],
+    "lines": { "Minions deal #% increased Damage": { "who": ["minions"], "effect": ["damage"] } } }
+  ```
+- **Value facets.** A KB facet has `values`, not `entries`: one legend row per value. A
+  passive passes when **one of its lines** has a ticked value in every facet, so ticking
+  "minions" + "defence" never shows a passive whose defence line is yours and whose
+  minion line is damage. A count is the number of passives with such a line. The colour is
+  the first ticked value, in the facet's order, among the matching lines.
+- **A view uses the KB** with `"kb": "lines"` instead of `nodes` and `facets`
+  (`answers/build.json`): every passive with stats is in it, except the placeholder
+  ascendancy sub-trees the game doesn't offer. A line missing from the KB (a new patch) makes its passive "Not classified"
+  (`?`, white, shown), so it surfaces for review. The view sets `colourBy` and the default
+  ticks (`show` per value).
+- **Which values and why:** [stat effects](../game/stat-effects.md) (game rules: what is
+  defence, what counts as "life" …).
+- The minion answer keeps its own `who` (Companion / reviving / Temporary) for now. Merging it
+  into the KB is later work.
 
 ## Slices (independent where possible)
 
