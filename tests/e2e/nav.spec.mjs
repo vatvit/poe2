@@ -1,6 +1,6 @@
 // POE2-006: basic navigation — Home page, clickable title, the Tree opened with no URL params.
 import { test, expect } from '@playwright/test';
-import { routeAnswer, routeOfficial } from './official.mjs';
+import { routeOfficial } from './official.mjs';
 
 /** The Tree loaded cleanly: ready, no error banner, no uncaught page errors. */
 async function expectTreeLoaded(page, errors) {
@@ -19,13 +19,12 @@ function collectErrors(page) {
 for (const path of ['/tree/', '/tree']) {
   test(`tree with no URL params (${path}): loads the whole tree, no error`, async ({ page }) => {
     await routeOfficial(page);
-    await routeAnswer(page, 'minions');
     const errors = collectErrors(page);
     const res = await page.goto(path);
     expect(res.ok()).toBe(true);
     await expectTreeLoaded(page, errors);
-    // ready for a question: the controls work from the bare page
-    await page.selectOption('#preset', 'answer:minions');
+    // the filters work from the bare page
+    await page.locator('[data-facet="who"] tr[data-entry="companion"]').click();
     await expect(page.locator('#results li').first()).toBeVisible();
   });
 }

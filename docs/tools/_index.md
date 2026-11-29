@@ -11,6 +11,6 @@ description: The helper-tools we build — what each does, its design and how to
 - _(none)_
 
 ### Documents
-- [`passive-tree-viewer.md`](passive-tree-viewer.md) — Static page and CLI that answer questions about the passive tree and highlight the answer on it.
-- [`tree-facets.md`](tree-facets.md) — One general model for every future question (minions, attack/defence, totems, character stats); one fixed visual grammar on the tree.
+- [`passive-tree-viewer.md`](passive-tree-viewer.md) — Static page and CLI that filter the whole passive tree by who a stat line helps and what it improves, and highlight the result on it.
+- [`tree-facets.md`](tree-facets.md) — One page of filter tables over every passive (who gets it × what it improves, nested values), one colour per node, and the stat-line knowledge base behind it.
 <!-- AUTO-INDEX:END -->

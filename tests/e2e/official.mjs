@@ -6,28 +6,19 @@ export const FIXTURE = readFileSync(new URL('../fixtures/tree-mini.json', import
 export const COMMIT = JSON.stringify({ sha: 'abcdef1234567890', commit: { message: '0.5.5\n\nfake commit body' } });
 const CORS = { 'access-control-allow-origin': '*' };
 
-/** The fake analysed answer (tests/fixtures/answer-mini.json), as text and parsed. */
-export const ANSWER = readFileSync(new URL('../fixtures/answer-mini.json', import.meta.url), 'utf8');
-export const ANSWER_DATA = JSON.parse(ANSWER);
-/** Serve the fake answer as tools/tree/answers/<slug>.json. */
-export async function routeAnswer(page, slug = 'test-mini') {
-  await page.route(`**/tree/answers/${slug}.json`, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: ANSWER }));
-}
-/** Serve the fake knowledge-base view (tests/fixtures/answer-kb.json) as answers/test-kb.json, with its KB. */
-export async function routeKbView(page) {
-  const file = (f) => readFileSync(new URL(`../fixtures/${f}`, import.meta.url), 'utf8');
-  await page.route('**/tree/answers/test-kb.json', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: file('answer-kb.json') }));
-  await page.route('**/tree/kb/kb-mini.json', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: file('kb-mini.json') }));
-}
-/** The entries ({label, colour}) of the fake answer's colour-by facet that colour the tree by default. */
-export const SHOWN_GROUPS = ANSWER_DATA.facets.find((f) => f.key === ANSWER_DATA.colourBy).entries
-  .filter((e) => ['companion+reviving+temporary', 'companion', 'companion+reviving'].includes([...e.values].sort().join('+')));
+/** The fake stat-line knowledge base (tests/fixtures/kb-mini.json), as text and parsed. */
+export const KB = readFileSync(new URL('../fixtures/kb-mini.json', import.meta.url), 'utf8');
+export const KB_DATA = JSON.parse(KB);
+/** A value's colour in the fake knowledge base: colourOf('effect', 'life'). */
+export const colourOf = (facet, id) => KB_DATA.facets.find((f) => f.key === facet).values.find((v) => v.id === id).colour;
 
 /**
  * Official URLs → fakes: data.json → `tree` (the fixture by default; null = 404), commits API → fake commit,
- * `assets/<file>` → `assets[file]` ({body, contentType}) or 404.
+ * `assets/<file>` → `assets[file]` ({body, contentType}) or 404. The page's knowledge base → `kb` (null = 404).
  */
-export async function routeOfficial(page, { tree = FIXTURE, assets = {} } = {}) {
+export async function routeOfficial(page, { tree = FIXTURE, assets = {}, kb = KB } = {}) {
+  await page.route('**/tree/kb/lines.json', (r) => (kb === null ? r.fulfill({ status: 404, body: 'nope' })
+    : r.fulfill({ status: 200, contentType: 'application/json', body: kb })));
   await page.route('https://raw.githubusercontent.com/**', (r) => {
     const url = r.request().url();
     if (url.endsWith('/data.json') && tree === null) return r.fulfill({ status: 404, body: 'nope', headers: CORS });

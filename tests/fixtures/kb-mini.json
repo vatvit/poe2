@@ -1,24 +1,32 @@
 {
- "ref": "test",
+ "ref": "main",
+ "classified": "2026-11-29",
+ "colourBy": "effect",
  "facets": [
   {"key": "who", "label": "Who gets it", "values": [
    {"id": "you", "label": "me", "colour": "#ffd84d"},
    {"id": "minions", "label": "minions", "colour": "#4da3ff"},
+   {"id": "companion", "parent": "minions", "label": "Companions", "colour": "#3d7bff"},
+   {"id": "reviving", "parent": "minions", "label": "other reviving minions", "colour": "#7fc4ff"},
+   {"id": "temporary", "parent": "minions", "label": "Temporary minions", "colour": "#2ad1a3"},
    {"id": "totems", "label": "totems", "colour": "#ff8c42"},
    {"id": "allies", "label": "allies", "colour": "#c77dff"}]},
   {"key": "effect", "label": "What it improves", "values": [
+   {"id": "melee", "label": "melee", "colour": "#ff5a36"},
+   {"id": "axe", "parent": "melee", "label": "axe", "colour": "#ff7b54"},
+   {"id": "mace", "parent": "melee", "label": "mace", "colour": "#e04a2a"},
    {"id": "damage", "label": "damage (any kind)", "colour": "#ff9a8a"},
-   {"id": "physical", "label": "physical", "colour": "#c8a27a"},
    {"id": "life", "label": "life", "colour": "#ff3b5c"},
-   {"id": "other", "label": "other", "colour": "#6f7682", "show": false}]}
+   {"id": "other", "label": "other", "colour": "#6f7682"},
+   {"id": "downside", "label": "downside", "colour": "#ff2020"}]}
  ],
  "lines": {
-  "Companions deal #% increased Damage": {"who": ["minions"], "effect": ["damage"]},
-  "Your Companion gains #% of Life Regeneration": {"who": ["minions"], "effect": ["life"]},
+  "Companions deal #% increased Damage": {"who": ["companion"], "effect": ["damage"]},
+  "Your Companion gains #% of Life Regeneration": {"who": ["companion"], "effect": ["life"]},
   "Minions deal #% more Damage": {"who": ["minions"], "effect": ["damage"]},
-  "Companions have #% increased maximum Life": {"who": ["minions"], "effect": ["life"]},
+  "Companions have #% increased maximum Life": {"who": ["companion"], "effect": ["life"]},
   "Minions have #% increased maximum Life": {"who": ["minions"], "effect": ["life"]},
-  "Minions gain #% of Physical Damage as Extra Damage": {"who": ["minions"], "effect": ["damage", "physical"]},
+  "Minions gain #% of Physical Damage as Extra Damage": {"who": ["minions"], "effect": ["damage"]},
   "Allies in your Presence deal #% increased Damage": {"who": ["minions", "totems", "allies"], "effect": ["damage"]},
   "#% increased Damage while you have no Temporary Minions": {"who": ["you"], "effect": ["damage"]},
   "+# to Strength": {"who": ["you"], "effect": ["other"]}

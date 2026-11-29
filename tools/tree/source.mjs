@@ -17,24 +17,8 @@ export function assetUrl(ref, file) {
 }
 export const commitApi =(ref = 'main') => `https://api.github.com/repos/${REPO}/commits/${checkRef(ref)}`;
 
-const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,59}$/;
-/** The analysed answers offered in the dropdown: slug -> label (unit tests check each file exists). */
-export const ANSWERS = {
-  build: 'Whole tree: attack, defence, life, mana, resistances — for me or my minions',
-  minions: 'Minion build: Companions, reviving, temporary minions',
-};
-
-/** Claude's analysed answers live next to the page: tools/tree/answers/<slug>.json */
-export function answerUrl(slug) {
-  if (!SLUG_RE.test(slug)) throw new Error(`invalid answer name: ${slug}`);
-  return `./answers/${slug}.json`;
-}
-
-/** The stat-line knowledge base an answer names with `kb` (docs/tools/tree-facets.md): tools/tree/kb/<name>.json */
-export function kbUrl(name) {
-  if (!SLUG_RE.test(name)) throw new Error(`invalid knowledge base name: ${name}`);
-  return `./kb/${name}.json`;
-}
+/** The stat-line knowledge base behind the filter page (docs/tools/tree-facets.md), next to the page. */
+export const KB_URL = './kb/lines.json';
 
 /** The tree, or a thrown Error naming the URL. */
 export async function loadTree(ref = 'main', fetchFn = fetch) {

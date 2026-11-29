@@ -1,156 +1,152 @@
-// Facets: answers classified along facets, one legend-filter table each (docs/tools/tree-facets.md).
+// The filter page's core: the stat-line knowledge base, nested values, filter (docs/tools/tree-facets.md).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
-import { buildAnswer, collapseRows, defaultSelection, filterView, genericLint, pickList, selectionFromUrl, selectionToUrl, setKey }
+import { readFileSync } from 'node:fs';
+import { buildView, collapseRows, emptySelection, filterView, lineTemplate, rowState, selectionFromUrl, selectionToUrl, tickRow }
   from '../../tools/tree/facets.mjs';
-import { ANSWERS, answerUrl } from '../../tools/tree/source.mjs';
+import { KB_URL } from '../../tools/tree/source.mjs';
 
-const tree = JSON.parse(readFileSync(new URL('../fixtures/tree-mini.json', import.meta.url)));
-const answer = JSON.parse(readFileSync(new URL('../fixtures/answer-mini.json', import.meta.url)));
-const r = buildAnswer(tree, answer);
+const read = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url)));
+const tree = read('../fixtures/tree-mini.json'), kb = read('../fixtures/kb-mini.json');
+const r = buildView(tree, kb);
 const ids = (nodes) => nodes.map((n) => n.id).sort();
-const node = (id) => r.nodes.find((n) => n.id === id);
+const sel = (who = [], effect = [], colourBy = 'effect') => ({ colourBy, ticks: { who, effect } });
+const shown = (s, v = r) => ids(filterView(v, s).shown);
+/** The fixture KB with some lines re-tagged: {template: {facet: values}}. */
+const retag = (changes) => {
+  const k = structuredClone(kb);
+  for (const [t, c] of Object.entries(changes)) Object.assign(k.lines[t], c);
+  return buildView(tree, k);
+};
 
-test('setKey: a value set as a stable key, order-free; the empty set is "-"', () => {
-  assert.equal(setKey(['temporary', 'companion']), 'companion+temporary');
-  assert.equal(setKey([]), '-');
+test('lineTemplate: a cleaned stat line with every number as #', () => {
+  assert.equal(lineTemplate(' Minions deal 10% more Damage '), 'Minions deal #% more Damage');
+  assert.equal(lineTemplate('+1.5% to Critical Hit Chance'), '+#% to Critical Hit Chance');
 });
 
-test('buildAnswer: nodes with their entry per facet, reasons, needs; sorted by type', () => {
-  assert.equal(r.label, answer.title);
-  assert.equal(r.colourBy, 'who');
-  assert.deepEqual(r.facets.map((f) => f.key), ['who', 'verdict']);
-  assert.deepEqual(node('40').keys, { who: ['companion+reviving'], verdict: ['buff'] });
-  assert.deepEqual(node('42').keys, { who: ['-'], verdict: ['unrelated'] });
-  assert.equal(node('11').needs, 'all your minions are Companions');
-  assert.equal(node('10').why, '15% more damage for the pet');
-  assert.equal(r.nodes[0].id, '12', 'keystone first');
-});
-
-test('buildAnswer: ids missing from the tree are reported and left out', () => {
-  assert.deepEqual(r.missing, ['99999']);
-  assert.equal(node('99999'), undefined);
-});
-
-test('buildAnswer: coverage hits get "?" in every facet, with a white Not classified entry added to each', () => {
-  assert.deepEqual(node('21').keys, { who: ['?'], verdict: ['?'] });
-  for (const f of r.facets) {
-    const e = f.entries.at(-1);
-    assert.equal(e.key, '?');
-    assert.equal(e.colour, '#ffffff');
-    assert.equal(e.show, true);
-  }
-  assert.equal(buildAnswer(tree, { ...answer, coverage: undefined }).facets[0].entries.at(-1).key, '-');
-});
-
-test('problems: a valid answer has none; each rule reports its case', () => {
+test('buildView: every passive with stats (not unreleased ascendancies), one classification per stat line', () => {
+  assert.deepEqual(ids(r.nodes), ['10', '11', '12', '20', '30', '31', '40', '42']);          // 21: unreleased Huntress1
+  assert.deepEqual(r.nodes.find((n) => n.id === '12').lines,
+    [{ who: ['minions'], effect: ['damage'] }, { who: ['companion'], effect: ['life'] }]);
+  const who = r.facets.find((f) => f.key === 'who');
+  assert.deepEqual(who.entries.map((e) => [e.key, e.leaves]), [['you', ['you']], ['minions', ['companion', 'reviving', 'temporary']],
+    ['companion', ['companion']], ['reviving', ['reviving']], ['temporary', ['temporary']], ['totems', ['totems']], ['allies', ['allies']], ['?', ['?']]]);
   assert.deepEqual(r.problems, []);
-  const bad = structuredClone(answer);
-  bad.nodes['10'].who = ['reviving'];
-  bad.nodes['12'].foo = ['x'];
-  delete bad.facets[1].entries[0].colour;
-  bad.colourBy = 'nope';
-  bad.facets[0].map.children[2].children.pop();                      // temporary off the map
-  bad.facets[0].map.children.push({ value: 'pet', label: 'Pet' });
-  assert.deepEqual(buildAnswer(tree, bad).problems.sort(), [
-    'colourBy "nope" is not a facet',
-    'map value "pet" is not a who value',
-    'node 10: who set "reviving" has no entry',
-    'node 12: unknown facet "foo"',
-    'verdict entry "buff" has no colour',
-    'who value "temporary" is not in the map',
-  ]);
+  assert.equal(r.colourBy, 'effect');
 });
 
-test('genericLint: a passive with a generic "Minions …" line must reach every minion', () => {
-  assert.deepEqual(genericLint(r), []);
-  const narrow = structuredClone(answer);
-  narrow.nodes['20'].who = ['companion', 'reviving'];                 // "Minions have 12% increased maximum Life"
-  assert.deepEqual(genericLint(buildAnswer(tree, narrow)),
-    ['Minion Life (id 20) has a generic Minion line but reaches only companion+reviving']);
+test('a line missing from the KB is Not classified (?): a row in every facet, listed for review', () => {
+  assert.deepEqual(r.unknownLines, ['#% increased Fire Damage']);
+  assert.deepEqual(r.nodes.find((n) => n.id === '42').lines, [{ who: ['?'], effect: ['?'] }]);
+  assert.ok(r.facets.every((f) => f.entries.at(-1).key === '?'));
+  assert.deepEqual(shown(sel(['?'])), ['42']);
 });
 
-test('genericLint: a passive with no stats (e.g. a mastery: cluster art) reaches no one; jewel sockets are exempt', () => {
-  const statless = structuredClone(answer);
-  statless.nodes['1'] = { who: ['companion'], verdict: ['buff'] };                 // Huntress Start: no stats
-  statless.nodes['41'] = { who: ['companion'], verdict: ['buff'] };                // Jewel Socket: the jewel brings stats
-  statless.nodes['42'] = { who: [], verdict: ['unrelated'] };
-  assert.deepEqual(genericLint(buildAnswer(tree, statless)),
-    ['Huntress Start (id 1) has no stats but reaches companion']);
+test('nothing ticked: nothing highlighted; a facet with nothing ticked does not filter', () => {
+  assert.deepEqual(shown(emptySelection(r)), []);
+  assert.deepEqual(shown(sel([], ['life'])), ['11', '12', '20']);
+  assert.deepEqual(shown(sel(['you'])), ['31', '40']);
 });
 
-test('defaultSelection: entries with show !== false, colour by the answer default', () => {
-  assert.deepEqual(defaultSelection(r), {
-    colourBy: 'who',
-    ticks: { who: ['companion+reviving+temporary', 'companion', 'companion+reviving', '?'], verdict: ['buff', 'near', 'trap', '?'] },
-  });
+test('nested who: a generic "Minions" (or Allies) line applies to every minion kind; a Companion line only to Companions', () => {
+  assert.deepEqual(shown(sel(['companion'])), ['10', '11', '12', '20', '30']);
+  assert.deepEqual(shown(sel(['temporary'])), ['12', '20', '30']);
+  assert.deepEqual(shown(sel(['temporary'], ['life'])), ['20']);
+  assert.deepEqual(shown(sel(['companion', 'reviving', 'temporary'], ['life'])), ['11', '12', '20']);
 });
 
-test('filterView: a node shows when its entry is ticked in every facet; one colour from the colour-by facet', () => {
-  const v = filterView(r, defaultSelection(r));
-  assert.deepEqual(ids(v.shown), ['10', '11', '12', '20', '21', '30', '40']);
-  assert.equal(v.colours.get('40'), '#b07cff');
-  assert.equal(v.colours.get('12'), '#ffa31a');
-  assert.equal(v.colours.get('21'), '#ffffff');
-  assert.deepEqual(v.marked, []);
-  const byVerdict = filterView(r, { ...defaultSelection(r), colourBy: 'verdict' });
-  assert.equal(byVerdict.colours.get('40'), '#ffa31a');
-  assert.equal(byVerdict.colours.get('30'), '#2ee6c5');
+test('nested effect: ticking mace shows mace lines and generic melee lines, not axe lines', () => {
+  const v = retag({ 'Companions deal #% increased Damage': { effect: ['mace'] }, 'Minions deal #% more Damage': { effect: ['melee'] },
+    'Minions gain #% of Physical Damage as Extra Damage': { effect: ['axe'] } });
+  assert.deepEqual(shown(sel([], ['mace']), v), ['10', '12']);
+  assert.deepEqual(shown(sel([], ['axe']), v), ['12']);
+  assert.deepEqual(shown(sel([], ['axe', 'mace']), v), ['10', '12']);
 });
 
-test('filterView: counts per entry follow the other facets\' ticks', () => {
-  const v = filterView(r, defaultSelection(r));
-  assert.deepEqual(v.counts.who, { 'companion+reviving+temporary': 3, companion: 2, 'companion+reviving': 1, temporary: 1, '-': 0, '?': 1 });
-  assert.deepEqual(v.counts.verdict, { buff: 4, near: 2, trap: 0, unrelated: 0, '?': 1 });
+test('the filter matches per line: a defence line for me and a damage line for minions is not "minions + life"', () => {
+  const v = retag({ 'Companions have #% increased maximum Life': { who: ['you'] } });
+  assert.ok(!shown(sel(['companion'], ['life']), v).includes('12'));
+  assert.ok(!shown(sel(['you'], ['damage']), v).includes('12'));
+  assert.ok(shown(sel(['you'], ['life']), v).includes('12'));
 });
 
-test('filterView: sections are the colour-by facet\'s ticked entries that have nodes', () => {
-  const v = filterView(r, defaultSelection(r));
-  assert.deepEqual(v.sections.map((s) => [s.entry.key, ids(s.nodes)]),
-    [['companion+reviving+temporary', ['12', '20', '30']], ['companion', ['10', '11']], ['companion+reviving', ['40']], ['?', ['21']]]);
+test('a downside line matches only the downside row', () => {
+  const v = retag({ 'Minions have #% increased maximum Life': { effect: ['downside'] } });
+  assert.ok(!shown(sel([], ['life']), v).includes('20'));
+  assert.deepEqual(shown(sel([], ['downside']), v), ['20']);
 });
 
-test('filterView preview: the hovered entry shows even when unticked, and its passives are marked', () => {
-  const sel = defaultSelection(r);
-  const t = filterView(r, sel, { facet: 'who', entry: 'temporary' });
-  assert.deepEqual(t.marked, ['31']);
-  assert.ok(ids(t.shown).includes('31'));
-  const c = filterView(r, sel, { facet: 'who', entry: 'companion' });  // ticked: same view, marked differs
-  assert.deepEqual(ids(c.shown), ids(filterView(r, sel).shown));
-  assert.deepEqual([...c.marked].sort(), ['10', '11']);
+test('tickRow / rowState: a parent row ticks all its children; some ticked = half', () => {
+  let s = tickRow(r, emptySelection(r), 'who', 'minions', true);
+  assert.deepEqual(s.ticks.who, ['companion', 'reviving', 'temporary']);
+  assert.equal(rowState(r, s, 'who', 'minions'), 'on');
+  s = tickRow(r, s, 'who', 'reviving', false);
+  assert.equal(rowState(r, s, 'who', 'minions'), 'some');
+  s = tickRow(r, tickRow(r, s, 'who', 'you', true), 'who', 'reviving', true);
+  assert.deepEqual(s.ticks.who, ['you', 'companion', 'reviving', 'temporary']);          // table order
+  assert.equal(rowState(r, tickRow(r, s, 'who', 'minions', false), 'who', 'minions'), 'off');
 });
 
-test('URL: selection round-trips; unknown entries and facets are ignored; no params = defaults', () => {
-  const sel = { colourBy: 'verdict', ticks: { who: ['companion'], verdict: ['buff', 'trap'] } };
-  const params = new URLSearchParams(selectionToUrl(r, sel));
-  assert.deepEqual(selectionFromUrl(r, params), sel);
-  assert.deepEqual(selectionFromUrl(r, new URLSearchParams('f.who=companion,evil&colour=nope')),
-    { colourBy: 'who', ticks: { who: ['companion'], verdict: defaultSelection(r).ticks.verdict } });
-  assert.deepEqual(selectionFromUrl(r, new URLSearchParams('')), defaultSelection(r));
-  assert.deepEqual(selectionFromUrl(r, new URLSearchParams('f.who=')).ticks.who, []);
+test('colour: the first value in table order among the matching lines; a generic line has its parent colour', () => {
+  const w = filterView(r, sel(['companion'], [], 'who')).colours;
+  assert.equal(w.get('10'), '#3d7bff');                                               // Companions
+  assert.equal(w.get('20'), '#4da3ff');                                               // generic minions
+  assert.equal(w.get('12'), '#4da3ff');                                               // minions comes before companion
+  const e = filterView(r, sel([], ['damage', 'life'])).colours;
+  assert.equal(e.get('12'), '#ff9a8a');                                               // damage before life
+  assert.equal(filterView(r, sel([], ['life'])).colours.get('12'), '#ff3b5c');
 });
 
-test('pickList keeps allowed ids in allowed order; null param gives the fallback', () => {
-  assert.deepEqual(pickList('temporary,companion,evil', ['companion', 'reviving', 'temporary'], ['x']), ['companion', 'temporary']);
-  assert.deepEqual(pickList('', ['a'], ['x']), []);
-  assert.deepEqual(pickList(null, ['a'], ['x']), ['x']);
+test('counts: passives with a line in that row that passes the other facets; sections by colour', () => {
+  const v = filterView(r, sel(['companion'], ['damage', 'life']));
+  assert.deepEqual(v.counts.effect, { melee: 0, axe: 0, mace: 0, damage: 3, life: 3, other: 0, downside: 0, '?': 0 });
+  assert.deepEqual(v.counts.who, { you: 1, minions: 5, companion: 5, reviving: 3, temporary: 3, totems: 1, allies: 1, '?': 0 });
+  assert.deepEqual(v.sections.map((s) => [s.entry.key, ids(s.nodes)]), [['damage', ['10', '12', '30']], ['life', ['11', '20']]]);
+});
+
+test('preview: the hovered row counts as ticked and its passives are marked', () => {
+  const v = filterView(r, sel(['companion']), { facet: 'effect', entry: 'life' });
+  assert.deepEqual(ids(v.shown), ['11', '12', '20']);
+  assert.deepEqual([...v.marked].sort(), ['11', '12', '20']);
+  assert.deepEqual(ids(filterView(r, emptySelection(r), { facet: 'who', entry: 'minions' }).shown), ['10', '11', '12', '20', '30']);
+});
+
+test('URL: a parent id stands for its children; unknown ignored; only ticked facets are written; round-trips', () => {
+  const s = selectionFromUrl(r, new URLSearchParams('f.who=minions,you,zzz&f.effect=mace&colour=nope'));
+  assert.deepEqual(s, { colourBy: 'effect', ticks: { who: ['you', 'companion', 'reviving', 'temporary'], effect: ['mace'] } });
+  assert.deepEqual(selectionToUrl(r, s), { colour: 'effect', 'f.who': 'minions,you', 'f.effect': 'mace' });
+  assert.deepEqual(selectionToUrl(r, sel(['reviving'])), { colour: 'effect', 'f.who': 'reviving' });
+  const back = selectionFromUrl(r, new URLSearchParams(selectionToUrl(r, sel(['you'], ['life', 'mace'], 'who'))));
+  assert.deepEqual(back, sel(['you'], ['mace', 'life'], 'who'));
+  assert.deepEqual(selectionFromUrl(r, new URLSearchParams('')), emptySelection(r));
+});
+
+test('problems: an undeclared value, a parent that is not a value', () => {
+  const bad = structuredClone(kb);
+  bad.lines['+# to Strength'].effect = ['strength'];
+  bad.facets[1].values[1].parent = 'nope';
+  assert.deepEqual(buildView(tree, bad).problems.sort(),
+    ['effect value "axe": parent "nope" is not a value', 'kb line "+# to Strength": effect value "strength" is not declared']);
+});
+
+test('problems: a generic "Minions …" line must reach every minion (who "minions"), not one kind', () => {
+  const bad = structuredClone(kb);
+  bad.lines['Minions have #% increased maximum Life'].who = ['companion'];
+  bad.lines['Minions Revive #% faster'] = { who: ['companion', 'reviving'], effect: ['other'] };   // revive: not generic
+  assert.deepEqual(buildView(tree, bad).problems,
+    ['kb line "Minions have #% increased maximum Life": a generic Minions line must have who "minions" (docs/game/stat-targets.md)']);
+});
+
+test('the shipped knowledge base: every value declared, parents exist, one level deep', () => {
+  const real = read(`../../tools/tree/${KB_URL.slice(2)}`);
+  assert.deepEqual(buildView(tree, real).problems, []);
+  for (const f of real.facets) {
+    for (const v of f.values) if (v.parent) assert.ok(!f.values.find((p) => p.id === v.parent).parent, `${v.id}: two levels deep`);
+  }
 });
 
 test('collapseRows merges identical nodes and keeps all their ids', () => {
-  const n = (id, name, why = '') => ({ id, name, type: 'small', stats: ['s'], why, needs: '', lines: [{ who: ['companion'] }] });
-  const rows = collapseRows([n('1', 'Minion Damage'), n('2', 'Minion Life'), n('3', 'Minion Damage'), n('4', 'Minion Damage', 'other')]);
+  const n = (id, name, l = 'x') => ({ id, name, type: 'small', stats: ['s'], lines: [{ who: [l] }] });
+  const rows = collapseRows([n('1', 'Minion Damage'), n('2', 'Minion Life'), n('3', 'Minion Damage'), n('4', 'Minion Damage', 'y')]);
   assert.deepEqual(rows.map((x) => [x.name, x.ids]), [['Minion Damage', ['1', '3']], ['Minion Life', ['2']], ['Minion Damage', ['4']]]);
-});
-
-test('answerUrl accepts slugs only', () => {
-  assert.equal(answerUrl('companions'), './answers/companions.json');
-  for (const bad of ['../x', 'a/b', '', 'x.json']) assert.throws(() => answerUrl(bad), bad);
-});
-
-test('ANSWERS: every listed answer has a file', () => {
-  assert.ok(Object.keys(ANSWERS).length > 0);
-  for (const slug of Object.keys(ANSWERS)) {
-    assert.ok(existsSync(new URL(`../../tools/tree/answers/${slug}.json`, import.meta.url)), slug);
-  }
 });

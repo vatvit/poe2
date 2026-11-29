@@ -23,12 +23,13 @@ which sources to trust.
 ## Answering game questions
 
 - **Passive tree questions: analyse, don't string-match** (user's instruction). Read the
-  candidate nodes (keyword search is only the first sweep), judge each by game mechanics
-  (`docs/game/`), then write an answer file `tools/tree/answers/<slug>.json` (format in
-  `docs/tools/passive-tree-viewer.md`). Check it with
-  `scripts/tree-query.sh --answer <slug>`: no missing ids, no `! check:` problems, nothing left
-  unclassified. Reply with the URL `http://localhost:3038/tree/?answer=<slug>` plus the
-  key findings. Make sure `scripts/serve.sh` is running.
+  candidate stat lines (keyword search is only the first sweep) and judge each by game
+  mechanics (`docs/game/`). The answer is a **filter on the one page**, never a separate
+  answer file (user's decision, 2026-11-29). If a line is misclassified or a finer filter is
+  needed, fix `tools/tree/kb/lines.json` (format in `docs/tools/tree-facets.md`) and check it
+  with `scripts/tree-query.sh --check`: no `! check:` problems, nothing unclassified. Reply
+  with the filter URL (`http://localhost:3038/tree/?f.who=…&f.effect=…`) plus the key
+  findings. Make sure `scripts/serve.sh` is running.
 - Mechanics learned during an analysis go into `docs/game/<topic>.md`.
 - Run runtimes only through the `scripts/*.sh` wrappers. A host hook blocks any command
   line that names `node`/`npm`, even inside `docker run`.

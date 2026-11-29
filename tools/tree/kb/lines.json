@@ -1,6 +1,7 @@
 {
  "ref": "bd87e6512c",
  "classified": "2026-11-29",
+ "colourBy": "effect",
  "facets": [
   {
    "key": "who",
@@ -16,7 +17,28 @@
      "id": "minions",
      "label": "minions",
      "colour": "#4da3ff",
-     "note": "Minions and Companions, incl. \"Allies in your Presence\" lines."
+     "note": "Every minion: generic \"Minions …\" lines. Tick it to tick all three kinds."
+    },
+    {
+     "id": "companion",
+     "parent": "minions",
+     "label": "Companions",
+     "colour": "#3d7bff",
+     "note": "Companions only (and generic minion lines, which reach them too)."
+    },
+    {
+     "id": "reviving",
+     "parent": "minions",
+     "label": "other reviving minions",
+     "colour": "#7fc4ff",
+     "note": "Reviving minions that are not Companions: Skeletons, Infernal Hound … Revive and Spirit lines."
+    },
+    {
+     "id": "temporary",
+     "parent": "minions",
+     "label": "Temporary minions",
+     "colour": "#2ad1a3",
+     "note": "Minions that do not revive: Temporary Minion limits, Minion Duration."
     },
     {
      "id": "totems",
@@ -40,13 +62,73 @@
      "id": "melee",
      "label": "melee",
      "colour": "#ff5a36",
-     "note": "Melee attacks, melee weapons (axe, mace, sword, dagger, flail, spear, quarterstaff), strike/slam skills; generic \"Attack\" lines too."
+     "note": "Melee attacks and weapons, Strike and Slam skills; generic \"Attack\" lines too. Tick it to tick every melee weapon."
+    },
+    {
+     "id": "axe",
+     "parent": "melee",
+     "label": "axe",
+     "colour": "#ff7b54"
+    },
+    {
+     "id": "mace",
+     "parent": "melee",
+     "label": "mace",
+     "colour": "#e04a2a"
+    },
+    {
+     "id": "sword",
+     "parent": "melee",
+     "label": "sword",
+     "colour": "#ff9466"
+    },
+    {
+     "id": "dagger",
+     "parent": "melee",
+     "label": "dagger",
+     "colour": "#c2381c"
+    },
+    {
+     "id": "flail",
+     "parent": "melee",
+     "label": "flail",
+     "colour": "#ff6f4a"
+    },
+    {
+     "id": "spear",
+     "parent": "melee",
+     "label": "spear",
+     "colour": "#d95a3a"
+    },
+    {
+     "id": "quarterstaff",
+     "parent": "melee",
+     "label": "quarterstaff",
+     "colour": "#ffa07a"
     },
     {
      "id": "ranged",
      "label": "ranged",
      "colour": "#ffb000",
-     "note": "Projectiles, bows, crossbows, grenades, ballistas; generic \"Attack\" lines too."
+     "note": "Projectiles, ranged weapons; generic \"Attack\" lines too. Tick it to tick every ranged weapon."
+    },
+    {
+     "id": "bow",
+     "parent": "ranged",
+     "label": "bow",
+     "colour": "#ffc94d"
+    },
+    {
+     "id": "crossbow",
+     "parent": "ranged",
+     "label": "crossbow",
+     "colour": "#e09a00"
+    },
+    {
+     "id": "grenade",
+     "parent": "ranged",
+     "label": "grenade",
+     "colour": "#ffd98a"
     },
     {
      "id": "spell",
@@ -124,8 +206,13 @@
      "id": "other",
      "label": "other",
      "colour": "#6f7682",
-     "note": "Attributes, charges, flasks and charms, movement, area, duration, Spirit, skills granted, …",
-     "show": false
+     "note": "Attributes, charges, flasks and charms, movement, area, duration, Spirit, skills granted, …"
+    },
+    {
+     "id": "downside",
+     "label": "downside",
+     "colour": "#ff2020",
+     "note": "Lines that make their subject weaker: reduced Attack Speed, increased Damage taken, Cannot … Never in the improvement rows."
     }
    ]
   }
@@ -160,7 +247,7 @@
     "you"
    ],
    "effect": [
-    "defence"
+    "downside"
    ]
   },
   "#% Chance to build an additional Combo on Hit": {
@@ -292,7 +379,7 @@
     "you"
    ],
    "effect": [
-    "melee"
+    "mace"
    ]
   },
   "#% chance for Projectiles to Pierce Enemies within #m distance of you": {
@@ -590,8 +677,8 @@
     "you"
    ],
    "effect": [
-    "speed",
-    "melee"
+    "axe",
+    "speed"
    ]
   },
   "#% chance to gain Volatility on Kill": {
@@ -678,7 +765,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "crossbow"
    ]
   },
   "#% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge": {
@@ -820,7 +907,7 @@
     "you"
    ],
    "effect": [
-    "ranged"
+    "bow"
    ]
   },
   "#% increased Accuracy Rating with One Handed Melee Weapons": {
@@ -836,8 +923,7 @@
     "you"
    ],
    "effect": [
-    "melee",
-    "ranged"
+    "quarterstaff"
    ]
   },
   "#% increased Accuracy Rating with Spears": {
@@ -845,7 +931,7 @@
     "you"
    ],
    "effect": [
-    "melee"
+    "spear"
    ]
   },
   "#% increased Accuracy Rating with Two Handed Melee Weapons": {
@@ -1128,7 +1214,8 @@
     "you"
    ],
    "effect": [
-    "defence"
+    "defence",
+    "quarterstaff"
    ]
   },
   "#% increased Armour, Evasion and Energy Shield while your Companion is in your Presence": {
@@ -1515,7 +1602,7 @@
     "you"
    ],
    "effect": [
-    "melee",
+    "axe",
     "speed"
    ]
   },
@@ -1524,7 +1611,7 @@
     "you"
    ],
    "effect": [
-    "ranged",
+    "bow",
     "speed"
    ]
   },
@@ -1533,7 +1620,7 @@
     "you"
    ],
    "effect": [
-    "melee",
+    "dagger",
     "speed"
    ]
   },
@@ -1542,7 +1629,7 @@
     "you"
    ],
    "effect": [
-    "melee",
+    "flail",
     "speed"
    ]
   },
@@ -1570,8 +1657,7 @@
     "you"
    ],
    "effect": [
-    "melee",
-    "ranged",
+    "quarterstaff",
     "speed"
    ]
   },
@@ -1580,7 +1666,7 @@
     "you"
    ],
    "effect": [
-    "melee",
+    "spear",
     "speed"
    ]
   },
@@ -1589,8 +1675,8 @@
     "you"
    ],
    "effect": [
-    "melee",
-    "speed"
+    "speed",
+    "sword"
    ]
   },
   "#% increased Attack and Cast Speed": {
@@ -1953,7 +2039,7 @@
     "you"
    ],
    "effect": [
-    "ranged"
+    "grenade"
    ]
   },
   "#% increased Cost Efficiency": {
@@ -2059,8 +2145,8 @@
     "you"
    ],
    "effect": [
-    "crit",
-    "ranged"
+    "bow",
+    "crit"
    ]
   },
   "#% increased Critical Damage Bonus with Crossbows": {
@@ -2069,7 +2155,7 @@
    ],
    "effect": [
     "crit",
-    "ranged"
+    "crossbow"
    ]
   },
   "#% increased Critical Damage Bonus with Daggers": {
@@ -2078,7 +2164,7 @@
    ],
    "effect": [
     "crit",
-    "melee"
+    "dagger"
    ]
   },
   "#% increased Critical Damage Bonus with Flails": {
@@ -2087,7 +2173,7 @@
    ],
    "effect": [
     "crit",
-    "melee"
+    "flail"
    ]
   },
   "#% increased Critical Damage Bonus with One Handed Melee Weapons": {
@@ -2105,7 +2191,8 @@
    ],
    "effect": [
     "crit",
-    "damage"
+    "damage",
+    "quarterstaff"
    ]
   },
   "#% increased Critical Damage Bonus with Spears": {
@@ -2114,7 +2201,7 @@
    ],
    "effect": [
     "crit",
-    "melee"
+    "spear"
    ]
   },
   "#% increased Critical Hit Chance": {
@@ -2286,7 +2373,7 @@
    ],
    "effect": [
     "crit",
-    "ranged"
+    "crossbow"
    ]
   },
   "#% increased Critical Hit Chance with Daggers": {
@@ -2295,7 +2382,7 @@
    ],
    "effect": [
     "crit",
-    "melee"
+    "dagger"
    ]
   },
   "#% increased Critical Hit Chance with Flails": {
@@ -2304,7 +2391,7 @@
    ],
    "effect": [
     "crit",
-    "melee"
+    "flail"
    ]
   },
   "#% increased Critical Hit Chance with One Handed Melee Weapons": {
@@ -2321,7 +2408,8 @@
     "you"
    ],
    "effect": [
-    "crit"
+    "crit",
+    "quarterstaff"
    ]
   },
   "#% increased Critical Hit Chance with Spears": {
@@ -2330,7 +2418,7 @@
    ],
    "effect": [
     "crit",
-    "melee"
+    "spear"
    ]
   },
   "#% increased Critical Hit Chance with Traps": {
@@ -2355,7 +2443,7 @@
     "you"
    ],
    "effect": [
-    "ranged"
+    "crossbow"
    ]
   },
   "#% increased Culling Strike Threshold": {
@@ -2563,7 +2651,7 @@
     "you"
    ],
    "effect": [
-    "defence"
+    "downside"
    ]
   },
   "#% increased Damage while Leeching": {
@@ -2627,7 +2715,7 @@
     "you"
    ],
    "effect": [
-    "melee"
+    "axe"
    ]
   },
   "#% increased Damage with Bows": {
@@ -2635,7 +2723,7 @@
     "you"
    ],
    "effect": [
-    "ranged"
+    "bow"
    ]
   },
   "#% increased Damage with Crossbows": {
@@ -2643,7 +2731,7 @@
     "you"
    ],
    "effect": [
-    "ranged"
+    "crossbow"
    ]
   },
   "#% increased Damage with Crossbows for each type of Ammunition fired in the past # seconds": {
@@ -2651,7 +2739,7 @@
     "you"
    ],
    "effect": [
-    "ranged"
+    "crossbow"
    ]
   },
   "#% increased Damage with Daggers": {
@@ -2659,7 +2747,7 @@
     "you"
    ],
    "effect": [
-    "melee"
+    "dagger"
    ]
   },
   "#% increased Damage with Flails": {
@@ -2667,7 +2755,7 @@
     "you"
    ],
    "effect": [
-    "melee"
+    "flail"
    ]
   },
   "#% increased Damage with Hits against Blinded Enemies": {
@@ -2771,7 +2859,7 @@
     "you"
    ],
    "effect": [
-    "melee"
+    "mace"
    ]
   },
   "#% increased Damage with One Handed Weapons": {
@@ -2795,7 +2883,7 @@
     "you"
    ],
    "effect": [
-    "melee"
+    "spear"
    ]
   },
   "#% increased Damage with Swords": {
@@ -2803,7 +2891,7 @@
     "you"
    ],
    "effect": [
-    "melee"
+    "sword"
    ]
   },
   "#% increased Damage with Two Handed Weapons": {
@@ -3339,7 +3427,8 @@
    ],
    "effect": [
     "ailments",
-    "elemental"
+    "elemental",
+    "quarterstaff"
    ]
   },
   "#% increased Freeze Duration on Enemies": {
@@ -3388,7 +3477,7 @@
     "you"
    ],
    "effect": [
-    "ranged"
+    "grenade"
    ]
   },
   "#% increased Grenade Damage": {
@@ -3396,7 +3485,7 @@
     "you"
    ],
    "effect": [
-    "ranged"
+    "grenade"
    ]
   },
   "#% increased Grenade Detonation Time": {
@@ -3404,7 +3493,7 @@
     "you"
    ],
    "effect": [
-    "ranged"
+    "grenade"
    ]
   },
   "#% increased Hazard Area of Effect": {
@@ -3518,7 +3607,7 @@
     "you"
    ],
    "effect": [
-    "life"
+    "downside"
    ]
   },
   "#% increased Life Flask Charges gained": {
@@ -3896,7 +3985,7 @@
     "you"
    ],
    "effect": [
-    "mana"
+    "downside"
    ]
   },
   "#% increased Mana Flask Charges gained": {
@@ -4082,7 +4171,7 @@
     "you"
    ],
    "effect": [
-    "melee"
+    "spear"
    ]
   },
   "#% increased Minion Damage while you have at least two different active Offerings": {
@@ -4095,7 +4184,7 @@
   },
   "#% increased Minion Duration": {
    "who": [
-    "minions"
+    "temporary"
    ],
    "effect": [
     "other"
@@ -4274,8 +4363,8 @@
     "you"
    ],
    "effect": [
-    "physical",
-    "ranged"
+    "bow",
+    "physical"
    ]
   },
   "#% increased Pin Buildup": {
@@ -4349,8 +4438,7 @@
     "you"
    ],
    "effect": [
-    "melee",
-    "ranged"
+    "spear"
    ]
   },
   "#% increased Projectile Speed": {
@@ -4380,7 +4468,7 @@
   },
   "#% increased Reservation Efficiency of Companion Skills": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "other"
@@ -4396,7 +4484,8 @@
   },
   "#% increased Reservation Efficiency of Minion Skills": {
    "who": [
-    "minions"
+    "companion",
+    "reviving"
    ],
    "effect": [
     "other"
@@ -4625,7 +4714,7 @@
     "you"
    ],
    "effect": [
-    "melee"
+    "mace"
    ]
   },
   "#% increased Stun Buildup with Melee Damage": {
@@ -4641,7 +4730,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "quarterstaff"
    ]
   },
   "#% increased Stun Recovery": {
@@ -5087,7 +5176,7 @@
     "you"
    ],
    "effect": [
-    "defence"
+    "downside"
    ]
   },
   "#% less Attributes": {
@@ -5095,7 +5184,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "#% less Critical Damage Bonus when on Full Life": {
@@ -5103,8 +5192,7 @@
     "you"
    ],
    "effect": [
-    "crit",
-    "damage"
+    "downside"
    ]
   },
   "#% less Damage taken of each Elemental Damage Type per matching Adaptation": {
@@ -5128,7 +5216,7 @@
     "you"
    ],
    "effect": [
-    "defence"
+    "downside"
    ]
   },
   "#% less Knockback Distance for Blocked Hits": {
@@ -5144,7 +5232,7 @@
     "you"
    ],
    "effect": [
-    "life"
+    "downside"
    ]
   },
   "#% less Magnitude of Chill you inflict": {
@@ -5152,8 +5240,7 @@
     "you"
    ],
    "effect": [
-    "ailments",
-    "elemental"
+    "downside"
    ]
   },
   "#% less Magnitude of Shock you inflict": {
@@ -5161,8 +5248,7 @@
     "you"
    ],
    "effect": [
-    "ailments",
-    "elemental"
+    "downside"
    ]
   },
   "#% less Mana Recovery Rate": {
@@ -5170,7 +5256,7 @@
     "you"
    ],
    "effect": [
-    "mana"
+    "downside"
    ]
   },
   "#% less Movement Speed Penalty from using Skills while moving": {
@@ -5186,16 +5272,15 @@
     "you"
    ],
    "effect": [
-    "ailments",
-    "chaos"
+    "downside"
    ]
   },
   "#% less Reservation Efficiency of non-Companion Skills": {
    "who": [
-    "minions"
+    "reviving"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "#% less Spirit": {
@@ -5203,7 +5288,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "#% less maximum Life": {
@@ -5211,7 +5296,7 @@
     "you"
    ],
    "effect": [
-    "life"
+    "downside"
    ]
   },
   "#% less maximum Mana": {
@@ -5219,7 +5304,7 @@
     "you"
    ],
    "effect": [
-    "mana"
+    "downside"
    ]
   },
   "#% more Armour from Equipped Body Armour": {
@@ -5277,7 +5362,8 @@
     "you"
    ],
    "effect": [
-    "damage"
+    "damage",
+    "mace"
    ]
   },
   "#% more Energy Shield Recharge Rate while on Low Energy Shield": {
@@ -5348,7 +5434,7 @@
   },
   "#% more Reservation Efficiency of Companion Skills": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "other"
@@ -5469,7 +5555,7 @@
     "you"
    ],
    "effect": [
-    "defence"
+    "downside"
    ]
   },
   "#% of Damage taken from Deflected Hits Recouped as Life": {
@@ -5671,8 +5757,7 @@
     "you"
    ],
    "effect": [
-    "melee",
-    "ranged"
+    "downside"
    ]
   },
   "#% reduced Accuracy Rating while Surrounded": {
@@ -5680,8 +5765,7 @@
     "you"
    ],
    "effect": [
-    "melee",
-    "ranged"
+    "downside"
    ]
   },
   "#% reduced Accuracy Rating while moving": {
@@ -5689,8 +5773,7 @@
     "you"
    ],
    "effect": [
-    "melee",
-    "ranged"
+    "downside"
    ]
   },
   "#% reduced Area of Effect": {
@@ -5698,7 +5781,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "#% reduced Armour": {
@@ -5706,7 +5789,7 @@
     "you"
    ],
    "effect": [
-    "defence"
+    "downside"
    ]
   },
   "#% reduced Armour Break taken": {
@@ -5722,7 +5805,7 @@
     "you"
    ],
    "effect": [
-    "defence"
+    "downside"
    ]
   },
   "#% reduced Attack Speed": {
@@ -5730,9 +5813,7 @@
     "you"
    ],
    "effect": [
-    "melee",
-    "ranged",
-    "speed"
+    "downside"
    ]
   },
   "#% reduced Attack Speed with Crossbows": {
@@ -5740,8 +5821,7 @@
     "you"
    ],
    "effect": [
-    "ranged",
-    "speed"
+    "downside"
    ]
   },
   "#% reduced Cast Speed": {
@@ -5749,8 +5829,7 @@
     "you"
    ],
    "effect": [
-    "speed",
-    "spell"
+    "downside"
    ]
   },
   "#% reduced Cast Speed when on Full Life": {
@@ -5758,8 +5837,7 @@
     "you"
    ],
    "effect": [
-    "spell",
-    "speed"
+    "downside"
    ]
   },
   "#% reduced Charm Charges used": {
@@ -5775,8 +5853,7 @@
     "you"
    ],
    "effect": [
-    "crit",
-    "damage"
+    "downside"
    ]
   },
   "#% reduced Critical Hit Chance": {
@@ -5784,7 +5861,7 @@
     "you"
    ],
    "effect": [
-    "crit"
+    "downside"
    ]
   },
   "#% reduced Curse Duration": {
@@ -5792,7 +5869,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "#% reduced Damage": {
@@ -5800,7 +5877,7 @@
     "you"
    ],
    "effect": [
-    "damage"
+    "downside"
    ]
   },
   "#% reduced Duration of Ailments on You": {
@@ -5840,7 +5917,7 @@
     "you"
    ],
    "effect": [
-    "defence"
+    "downside"
    ]
   },
   "#% reduced Evasion Rating if you have been Hit Recently": {
@@ -5848,7 +5925,7 @@
     "you"
    ],
    "effect": [
-    "defence"
+    "downside"
    ]
   },
   "#% reduced Evasion Rating if you haven't been Hit Recently": {
@@ -5856,7 +5933,7 @@
     "you"
    ],
    "effect": [
-    "defence"
+    "downside"
    ]
   },
   "#% reduced Flask Charges used": {
@@ -5880,8 +5957,7 @@
     "you"
    ],
    "effect": [
-    "ailments",
-    "elemental"
+    "downside"
    ]
   },
   "#% reduced Freeze Duration on you": {
@@ -5897,7 +5973,7 @@
     "you"
    ],
    "effect": [
-    "ranged"
+    "downside"
    ]
   },
   "#% reduced Grenade Detonation Time": {
@@ -5905,7 +5981,7 @@
     "you"
    ],
    "effect": [
-    "ranged"
+    "grenade"
    ]
   },
   "#% reduced Hazard Damage": {
@@ -5913,7 +5989,7 @@
     "you"
    ],
    "effect": [
-    "damage"
+    "downside"
    ]
   },
   "#% reduced Ice Crystal Life": {
@@ -5921,7 +5997,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "#% reduced Ignite Duration on you": {
@@ -5937,7 +6013,7 @@
     "you"
    ],
    "effect": [
-    "life"
+    "downside"
    ]
   },
   "#% reduced Light Radius": {
@@ -5945,7 +6021,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "#% reduced Magnitude of Bleeding on You": {
@@ -5969,8 +6045,7 @@
     "you"
    ],
    "effect": [
-    "ailments",
-    "chaos"
+    "downside"
    ]
   },
   "#% reduced Mana Regeneration Rate while stationary": {
@@ -5978,7 +6053,7 @@
     "you"
    ],
    "effect": [
-    "mana"
+    "downside"
    ]
   },
   "#% reduced Movement Speed Penalty from using Cold Skills while moving": {
@@ -6018,8 +6093,7 @@
     "you"
    ],
    "effect": [
-    "ailments",
-    "chaos"
+    "downside"
    ]
   },
   "#% reduced Poison Duration on you": {
@@ -6035,7 +6109,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "#% reduced Projectile Speed": {
@@ -6043,7 +6117,7 @@
     "you"
    ],
    "effect": [
-    "ranged"
+    "downside"
    ]
   },
   "#% reduced Projectile Speed for Spell Skills": {
@@ -6051,16 +6125,16 @@
     "you"
    ],
    "effect": [
-    "ranged",
-    "spell"
+    "downside"
    ]
   },
   "#% reduced Reservation Efficiency of Minion Skills": {
    "who": [
-    "minions"
+    "companion",
+    "reviving"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "#% reduced Shock duration on you": {
@@ -6076,7 +6150,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "#% reduced Skill Speed": {
@@ -6084,7 +6158,7 @@
     "you"
    ],
    "effect": [
-    "speed"
+    "downside"
    ]
   },
   "#% reduced Slowing Potency of Debuffs on You": {
@@ -6100,7 +6174,7 @@
     "you"
    ],
    "effect": [
-    "spell"
+    "downside"
    ]
   },
   "#% reduced Spell Damage": {
@@ -6108,7 +6182,7 @@
     "you"
    ],
    "effect": [
-    "spell"
+    "downside"
    ]
   },
   "#% reduced Spirit": {
@@ -6116,7 +6190,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "#% reduced Spirit Reservation Efficiency of Skills": {
@@ -6124,7 +6198,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "#% reduced Volatility Explosion delay": {
@@ -6140,7 +6214,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "#% reduced effect of Archon Buffs on you": {
@@ -6148,7 +6222,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "#% reduced effect of Curses on you": {
@@ -6180,7 +6254,7 @@
     "you"
    ],
    "effect": [
-    "defence"
+    "downside"
    ]
   },
   "#% reduced maximum Life": {
@@ -6188,7 +6262,7 @@
     "you"
    ],
    "effect": [
-    "life"
+    "downside"
    ]
   },
   "#% reduced maximum Mana": {
@@ -6196,7 +6270,7 @@
     "you"
    ],
    "effect": [
-    "mana"
+    "downside"
    ]
   },
   "#% reduced penalty to Accuracy Rating at range": {
@@ -6213,7 +6287,7 @@
     "you"
    ],
    "effect": [
-    "defence"
+    "downside"
    ]
   },
   "+# Charm Slot": {
@@ -6513,7 +6587,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "axe"
    ]
   },
   "+# to Maximum Spirit per # Maximum Life": {
@@ -6978,7 +7052,7 @@
     "you"
    ],
    "effect": [
-    "resistances"
+    "downside"
    ]
   },
   "-#% to all Elemental Resistances": {
@@ -6986,7 +7060,7 @@
     "you"
    ],
    "effect": [
-    "resistances"
+    "downside"
    ]
   },
   "-#% to all Elemental Resistances per non-Idol Augment in your Equipment": {
@@ -6994,7 +7068,7 @@
     "you"
    ],
    "effect": [
-    "resistances"
+    "downside"
    ]
   },
   "-#% to amount of Damage Prevented by Deflection": {
@@ -7002,7 +7076,7 @@
     "you"
    ],
    "effect": [
-    "defence"
+    "downside"
    ]
   },
   "Accuracy Rating is Doubled": {
@@ -7293,7 +7367,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "Area Skills have #% chance to Knock Enemies Back on Hit": {
@@ -7736,7 +7810,7 @@
     "you"
    ],
    "effect": [
-    "ranged"
+    "crossbow"
    ]
   },
   "Bow Attacks have Culling Strike": {
@@ -7744,9 +7818,8 @@
     "you"
    ],
    "effect": [
-    "damage",
-    "melee",
-    "ranged"
+    "bow",
+    "damage"
    ]
   },
   "Break #% increased Armour": {
@@ -7836,7 +7909,7 @@
     "you"
    ],
    "effect": [
-    "melee"
+    "quarterstaff"
    ]
   },
   "Can Socket a non-Unique Basic Jewel into the Phylactery": {
@@ -7849,7 +7922,7 @@
   },
   "Can have up to one Unique Tamed Beast summoned": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "other"
@@ -7884,7 +7957,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "Cannot Recover Life other than from Leech": {
@@ -7892,7 +7965,7 @@
     "you"
    ],
    "effect": [
-    "life"
+    "downside"
    ]
   },
   "Cannot be Blinded": {
@@ -7948,7 +8021,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "Cannot use Charms": {
@@ -7956,7 +8029,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "Carry a Chest which adds # Inventory Slots": {
@@ -8069,7 +8142,7 @@
   },
   "Companions deal #% increased Damage": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "damage"
@@ -8077,7 +8150,7 @@
   },
   "Companions deal #% increased damage against Immobilised enemies": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "damage"
@@ -8085,7 +8158,7 @@
   },
   "Companions deal #% increased damage per Idol in your Equipment": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "damage"
@@ -8093,7 +8166,7 @@
   },
   "Companions gain #% Damage as extra Chaos Damage": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "chaos"
@@ -8101,7 +8174,7 @@
   },
   "Companions gain #% Damage as extra Cold Damage": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "elemental"
@@ -8109,7 +8182,7 @@
   },
   "Companions gain added Attack damage equal to #% of your main hand Weapon's damage": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "melee",
@@ -8118,7 +8191,7 @@
   },
   "Companions gain your Strength": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "other"
@@ -8126,7 +8199,7 @@
   },
   "Companions have #% chance to gain Onslaught on Kill": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "speed"
@@ -8134,7 +8207,7 @@
   },
   "Companions have #% increased Area of Effect": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "other"
@@ -8142,7 +8215,7 @@
   },
   "Companions have #% increased Attack Speed": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "melee",
@@ -8152,7 +8225,7 @@
   },
   "Companions have #% increased Movement Speed": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "other"
@@ -8160,7 +8233,7 @@
   },
   "Companions have #% increased maximum Life": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "life"
@@ -8168,7 +8241,7 @@
   },
   "Companions have +#% to Chaos Resistance": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "resistances"
@@ -8176,7 +8249,7 @@
   },
   "Companions have +#% to all Elemental Resistances": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "resistances"
@@ -8184,7 +8257,7 @@
   },
   "Companions have a #% chance to Poison on Hit": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "ailments",
@@ -8193,7 +8266,7 @@
   },
   "Companions in your Presence have Onslaught while you are Shapeshifted": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "speed"
@@ -8274,7 +8347,7 @@
     "ailments",
     "chaos",
     "crit",
-    "melee"
+    "dagger"
    ]
   },
   "Culling Strike": {
@@ -8568,7 +8641,7 @@
     "you"
    ],
    "effect": [
-    "damage"
+    "downside"
    ]
   },
   "Dodge Roll cannot Avoid Damage": {
@@ -8576,7 +8649,7 @@
     "you"
    ],
    "effect": [
-    "defence"
+    "downside"
    ]
   },
   "Dodging can expend up to # Owl Feathers, granting Primal Bounty #% more": {
@@ -9223,7 +9296,7 @@
     "you"
    ],
    "effect": [
-    "melee"
+    "axe"
    ]
   },
   "Gain # Rage on Melee Hit": {
@@ -9270,7 +9343,8 @@
   },
   "Gain # Volatility when an Allied Persistent Reviving Minion is Killed": {
    "who": [
-    "minions"
+    "companion",
+    "reviving"
    ],
    "effect": [
     "other"
@@ -9854,7 +9928,8 @@
   },
   "Grant Elemental Archon to your Minions for # seconds when they Revive": {
    "who": [
-    "minions"
+    "companion",
+    "reviving"
    ],
    "effect": [
     "elemental"
@@ -10232,7 +10307,7 @@
   },
   "Grants Skill: <underline>{Summon Infernal Hound}": {
    "who": [
-    "minions"
+    "reviving"
    ],
    "effect": [
     "other"
@@ -10312,7 +10387,7 @@
   },
   "Grants Skill: <underline>{Wild Protector}": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "other"
@@ -10339,7 +10414,7 @@
     "you"
    ],
    "effect": [
-    "ranged"
+    "grenade"
    ]
   },
   "Grenade Skills have +# Cooldown Use": {
@@ -10347,7 +10422,7 @@
     "you"
    ],
    "effect": [
-    "ranged"
+    "grenade"
    ]
   },
   "Grenades have #% chance to activate a second time": {
@@ -10355,7 +10430,7 @@
     "you"
    ],
    "effect": [
-    "ranged"
+    "grenade"
    ]
   },
   "Hazards have #% chance to rearm after they are triggered": {
@@ -10651,7 +10726,7 @@
     "you"
    ],
    "effect": [
-    "ranged"
+    "bow"
    ]
   },
   "Inevitable Critical Hits": {
@@ -10765,7 +10840,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "quarterstaff"
    ]
   },
   "Leech Life #% faster": {
@@ -10781,7 +10856,7 @@
     "you"
    ],
    "effect": [
-    "life"
+    "downside"
    ]
   },
   "Leech Life #% slower": {
@@ -10789,7 +10864,7 @@
     "you"
    ],
    "effect": [
-    "life"
+    "downside"
    ]
   },
   "Leech recovers based on Chaos Damage as well as Physical Damage": {
@@ -10803,7 +10878,7 @@
   },
   "Leeching Life from your Hits causes your Companion to also Leech the same amount of Life": {
    "who": [
-    "minions",
+    "companion",
     "you"
    ],
    "effect": [
@@ -10878,7 +10953,7 @@
   },
   "Life Recovery from your Flasks also applies to your Companions": {
    "who": [
-    "minions",
+    "companion",
     "you"
    ],
    "effect": [
@@ -10890,7 +10965,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "Lose #% of maximum Mana per Second": {
@@ -10898,7 +10973,7 @@
     "you"
    ],
    "effect": [
-    "mana"
+    "downside"
    ]
   },
   "Lose Elemental Archon on reaching maximum Infernal Flame": {
@@ -10906,7 +10981,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "Lose a Mountain's Teaching when you are Hit, or when you use or Sustain an Attack that benefits from Mountain's Teachings": {
@@ -10914,7 +10989,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "Lose all Infernal Flame on reaching maximum Infernal Flame": {
@@ -10922,7 +10997,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "Lose all Tailwind when Hit": {
@@ -10930,7 +11005,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "Mana Costs are Doubled": {
@@ -11098,7 +11173,8 @@
   },
   "Minions Revive #% faster": {
    "who": [
-    "minions"
+    "companion",
+    "reviving"
    ],
    "effect": [
     "other"
@@ -11106,7 +11182,7 @@
   },
   "Minions Revive #% faster if all your Minions are Companions": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "other"
@@ -11277,9 +11353,7 @@
     "minions"
    ],
    "effect": [
-    "melee",
-    "ranged",
-    "speed"
+    "downside"
    ]
   },
   "Minions have #% reduced Cast Speed": {
@@ -11287,8 +11361,7 @@
     "minions"
    ],
    "effect": [
-    "speed",
-    "spell"
+    "downside"
    ]
   },
   "Minions have #% reduced Life Recovery rate": {
@@ -11296,7 +11369,7 @@
     "minions"
    ],
    "effect": [
-    "life"
+    "downside"
    ]
   },
   "Minions have +#% to Chaos Resistance": {
@@ -11440,7 +11513,7 @@
     "minions"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "Non-Unique Time-Lost Jewels have #% increased radius": {
@@ -11480,7 +11553,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "Offerings cannot be damaged if they have been created Recently": {
@@ -11504,7 +11577,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "On Freezing Enemies create Chilled Ground": {
@@ -11734,7 +11807,7 @@
     "you"
    ],
    "effect": [
-    "melee"
+    "quarterstaff"
    ]
   },
   "Raise Shield inflicts Parried for # seconds on Hit": {
@@ -12336,7 +12409,7 @@
     "you"
    ],
    "effect": [
-    "melee"
+    "mace"
    ]
   },
   "Strikes deal Splash Damage": {
@@ -12400,7 +12473,7 @@
     "you"
    ],
    "effect": [
-    "defence"
+    "downside"
    ]
   },
   "Take maximum Life and Energy Shield as Fire Damage when Infernal Flame reaches maximum": {
@@ -12408,7 +12481,7 @@
     "you"
    ],
    "effect": [
-    "other"
+    "downside"
    ]
   },
   "Take no Damage from Volatility": {
@@ -12421,7 +12494,7 @@
   },
   "Tame Beast can capture Unique Beasts": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "other"
@@ -12472,7 +12545,7 @@
   },
   "Temporary Minion Skills have +# to Limit of Minions summoned": {
    "who": [
-    "minions"
+    "temporary"
    ],
    "effect": [
     "other"
@@ -12641,12 +12714,12 @@
     "you"
    ],
    "effect": [
-    "melee"
+    "quarterstaff"
    ]
   },
   "Unique Tamed Beasts are Possessed by random Azmeri Spirits, changing every # seconds": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "other"
@@ -12654,7 +12727,7 @@
   },
   "Unique Tamed Beasts have #% increased movement speed": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "other"
@@ -12860,7 +12933,7 @@
   },
   "You can have two Companions of different types": {
    "who": [
-    "minions"
+    "companion"
    ],
    "effect": [
     "other"
@@ -12871,7 +12944,9 @@
     "you"
    ],
    "effect": [
-    "other"
+    "axe",
+    "mace",
+    "sword"
    ]
   },
   "You cannot Recover Energy Shield from Regeneration": {
@@ -12879,7 +12954,7 @@
     "you"
    ],
    "effect": [
-    "defence"
+    "downside"
    ]
   },
   "You cannot Recover Energy Shield to above Armour": {
@@ -12887,7 +12962,7 @@
     "you"
    ],
    "effect": [
-    "defence"
+    "downside"
    ]
   },
   "You cannot be Electrocuted": {
@@ -13011,7 +13086,7 @@
     "you"
    ],
    "effect": [
-    "life"
+    "downside"
    ]
   },
   "Your Minions are Gigantic": {
@@ -13102,7 +13177,7 @@
     "you"
    ],
    "effect": [
-    "ranged"
+    "grenade"
    ]
   },
   "expend Ammunition if you've Reloaded Recently": {

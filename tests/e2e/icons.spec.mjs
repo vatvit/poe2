@@ -1,7 +1,7 @@
 // POE2-005: passives drawn with the game's own icons from the official sprite sheets.
 // The fake sheets are solid colours, so a colour on the canvas tells which sheet was drawn.
 import { test, expect } from '@playwright/test';
-import { FIXTURE, routeAnswer, routeOfficial, pixelsNear, solidPng, SHOWN_GROUPS } from './official.mjs';
+import { FIXTURE, colourOf, routeOfficial, pixelsNear, solidPng } from './official.mjs';
 import { LOOK } from '../../tools/tree/render.mjs';
 import { iconKey, frameKey } from '../../tools/tree/sprites.mjs';
 
@@ -63,13 +63,12 @@ test('icons: drawn at atlas px / meta.scale — a 0.5 sheet draws icons twice as
 
 test('icons: a highlight keeps coloured icons with a group ring; the rest turn greyed', async ({ page }) => {
   await routeOfficial(page, fakeArt());
-  await routeAnswer(page);
-  await page.goto('/tree/index.html?answer=test-mini');
+  await page.goto('/tree/index.html?f.effect=damage,life,other');
   await expect(page.locator('body')).toHaveAttribute('data-icons', 'on');
   expect(await pixelsNear(page, ICON, 10), 'highlighted nodes: coloured icon').toBeGreaterThan(6 * 12 * 12);
   expect(await pixelsNear(page, OFF_DIMMED, 12), 'other nodes: greyed icon, dimmed').toBeGreaterThan(12 * 12);
-  for (const g of SHOWN_GROUPS) {
-    expect(await pixelsNear(page, g.colour), `ring in ${g.label} colour`).toBeGreaterThan(20);
+  for (const id of ['damage', 'life']) {
+    expect(await pixelsNear(page, colourOf('effect', id)), `ring in the ${id} colour`).toBeGreaterThan(20);
   }
 });
 

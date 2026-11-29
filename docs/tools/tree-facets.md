@@ -1,185 +1,116 @@
 ---
-title: Facets — classifying passives and highlighting them
-description: One general model for every future question (minions, attack/defence, totems, character stats); one fixed visual grammar on the tree.
+title: Facets — the filter page over the whole tree
+description: One page of filter tables over every passive (who gets it × what it improves, nested values), one colour per node, and the stat-line knowledge base behind it.
 ---
 
-# Facets: classifying passives and highlighting them
+# Facets: the filter page over the whole tree
 
-**Agreed with the user on 2026-11-29**, including every recommendation below (colour by
-`who` by default for the minion view). Slices: POE2-010 (format + panel), POE2-011 (shared
-knowledge base), POE2-012 (facet `effect`). It replaces the minion-specific `kinds` + `groups`
-model of the [passive tree viewer](passive-tree-viewer.md).
+**Decided with the user on 2026-11-29.** There are no separate answers and no question
+dropdown. `/tree/` is **one page of filter tables over the whole tree**, and the filters
+get **more and more specific** over time, through nested values and new tables. A bookmark
+(the URL) keeps a filter. Earlier slices: POE2-010 (panel), POE2-011 (knowledge base),
+POE2-012 (`effect`).
 
-## The problem
+## The model
 
-The minion answer puts two different questions into the same visual channel, a coloured ring:
-*what a passive does* (group: buff, enabler, trap) and *who gets it* (kind: Companions,
-reviving, Temporary). One node can carry four rings, and nothing says which colour means what.
-Future questions will add more dimensions: attack or defence, totems, character stats.
-Adding a colour per dimension doesn't scale.
+- A **facet** is one dimension along which stat lines are classified. Each facet is one
+  filter table on the page.
 
-## The model: facets
+  | Facet | Values |
+  |---|---|
+  | `who`: whose power it raises | me · minions › Companions, other reviving, Temporary · totems · allies |
+  | `effect`: what it improves | melee › axe, mace, sword, dagger, flail, spear, quarterstaff · ranged › bow, crossbow, grenade · spells · physical · fire/cold/lightning · chaos · ailments · crits · speed · damage (any kind) · defence · life · mana · resistances · other · **downside** |
 
-A **facet** is one dimension along which passives are classified. Every question so far, and
-every one the user has announced, is one or more facets:
+- **Classified per stat line, not per passive**, in one knowledge base,
+  `tools/tree/kb/lines.json`. A passive is the list of its lines' classifications, so a new
+  passive made of known lines needs no work. The game rules for each value are in
+  [stat effects](../game/stat-effects.md) and [stat targets](../game/stat-targets.md).
+- **Values nest** (a value has `parent`). A line is tagged at the level it applies to:
+  "Minions deal …" is `minions` (every minion), "Companions deal …" is `companion`,
+  "Damage with Maces" is `mace`, "Melee Damage" is `melee`.
+- **Downsides** ("Minions have 10% reduced Attack Speed", "10% increased Damage taken")
+  have effect `downside` only, so they never match an improvement row. Ticked, they show in
+  the warning colour.
+- The minion build's verdict (buff, enabler, trap) was dropped: the filters show what a line
+  does, not whether a build wants it.
 
-| Facet | Values (examples) | Depends on the question? |
-|---|---|---|
-| `who` (who the stat acts on) | you, Companions, other reviving minions, Temporary minions, Totems, other allies | no |
-| `effect` (what it changes) | damage › attack / spell / minion, defence › armour / evasion / ES / life / resistances, speed, resources, ailments… | no |
-| `stat` (character stat or ability) | Strength, Dexterity, Intelligence, Spirit, Presence… | no |
-| `verdict` (worth for a build) | buff, enabler, benefits you, trap, look-alike | **yes**: a trap for one build is fine for another |
+## The filter
 
-- A facet has **values**. Values may nest (damage › attack), and each value has a label, a
-  colour, the stat words that signal it, and a note.
-- A passive gets a **set** of values per facet. "Minions deal 10% increased Damage" →
-  `who: {companion, reviving, temporary}`, `effect: {damage}`.
-- **Facets that don't depend on the question are annotated once and reused** in a shared
-  knowledge base, [per stat line](#whole-tree-knowledge-base-stat-lines-poe2-011--poe2-012)
-  (`tools/tree/kb/lines.json`). Only `verdict` lives in an answer. So the passives are
-  classified once, not once per question.
-- **An answer becomes a saved view.** It names the facets it uses, adds its own `verdict`
-  annotations and reasons, and sets the default filters and colour. "Minion build" = `who`
-  restricted to minions, coloured by `who`, with its `verdict`.
+- **A row stands for its leaf values:** a leaf is itself; a parent row stands for all its
+  children. Ticking a parent ticks its children; a parent with only some children ticked
+  shows a half-tick.
+- **A line matches a facet** when its value is ticked, or is a parent of a ticked value: a
+  generic line applies to every child. Ticking "mace" shows the mace lines *and* the
+  generic melee and attack lines, because they help a mace too. Ticking "Companions" shows
+  Companion lines and the generic "Minions …" and "Allies in your Presence" lines.
+- **A facet with nothing ticked doesn't filter.** With nothing ticked anywhere, nothing is
+  highlighted (the plain tree). Tick "minions" alone: every line that reaches minions.
+  Add "life": minions' life.
+- **A passive is shown when one of its lines matches every facet.** So "minions" +
+  "defence" never shows a passive whose defence line is yours and whose minion line is
+  damage.
+- A line missing from the knowledge base (a new patch) is "Not classified" (`?`, white). It
+  appears as an extra row in every facet, so it can be reviewed.
 
-## The visual grammar (fixed, the same for every question)
+## The visual grammar
 
 Exactly one meaning per visual channel, and **never more than one colour on a node**:
 
 | Channel | Means |
 |---|---|
 | Grey and dimmed | filtered out |
-| Coloured icon and **one** ring | shown; the ring colour = the node's entry in the **colour-by** facet |
+| Coloured icon and **one** ring | shown; the colour of its first matching value in the **colour-by** facet |
 | Dashed white ring | hovered in the legend (preview) |
 | Solid white ring | the pinned node |
 
-- **Colour by** is a switch: one facet at a time colours the tree. The other facets only filter.
-- **One colour per node even when it has several values.** The legend entries are the value
-  *sets* that occur ("every minion", "Companions only", "Companions + reviving", "Temporary
-  only"). Each entry has its own colour and count. This generalises the current "which words
-  reach whom" table.
+- **Colour by** is a radio on each table header: one facet at a time colours the tree.
+- **A node's colour:** among its matching lines' values in the colour-by facet, the first in
+  table order. A generic line gets its parent's colour, a specific one the child's colour.
 
-## The panel: one legend-filter table per facet
-
-For each facet used by the view, one table. Its rows are the legend entries:
+## The panel
 
 ```
-Who gets it                 colour   #    show
-  every minion              white   217   [x]
-  Companions only           blue     79   [x]
-  Companions + reviving     violet   18   [x]
-  Temporary only            green     6   [ ]
-What it does (colour by ( ))
-  buff                      orange  223   [x]
-  trap                      red      11   [x]
+Who gets it                          colour by ( )
+  [ ] me                               3268
+  [-] minions                           200
+      [x] Companions                    120
+      [ ] other reviving minions         80
+  …
+What it improves                     colour by (•)
+  [ ] melee                             625
+      [ ] axe                            12
   …
 ```
 
-- **What you tick is what you see, and the swatch next to it is the colour on the tree**, in
-  the table that is currently colouring.
-- **A click anywhere on a row** (label, words, count) toggles its checkbox.
-- Hovering a row marks its passives with the dashed ring (preview). Counts follow the
-  other facets' filters.
-- **A tick shows at once:** after a change, the row under the mouse stops previewing until
-  the mouse leaves it. Otherwise the preview would keep an unticked row's passives on screen.
-- The radio on a facet header picks "colour by". The passive list is grouped by that facet.
-- The "Who gets what" boxes (Allies ⊃ Minions …) stay as a collapsible explanation of the
-  `who` values. They're documentation, not the filter.
-- URL: `?answer=<slug>&f.who=…&f.verdict=…&colour=who`.
+- One table per facet; child rows are indented under their parent.
+- **What you tick is what you see**, and the swatch is the colour on the tree (in the table
+  that is colouring).
+- **A click anywhere on a row** toggles its checkbox. **A tick shows at once:** after a change,
+  the row under the mouse stops previewing until the mouse leaves it.
+- Hovering a row marks its passives with the dashed ring (preview), as if it were ticked.
+- A count is the number of passives with a line in that row that also passes the other
+  facets.
+- The passive list below is grouped by the colour-by facet; each row has a swatch per value
+  it has.
+- URL: `/tree/?f.who=companion&f.effect=melee,life&colour=effect`. A parent id stands for all
+  its children, and the page writes a fully ticked parent as one id. Unknown ids are ignored.
 
-## Why this shape
-
-- **New questions are data, not code.** Attack/defence = the `effect` facet; totems = values in
-  `who`; character stats = the `stat` facet. The UI and the checker don't change.
-- **Combining questions is free.** "Defensive passives for my Companions" = `who ∋
-  companion` and `effect ∋ defence`, from annotations that already exist.
-- **The tree stays readable** however many facets exist, because only one colours it.
-
-## Answer format
+## The knowledge base format
 
 ```jsonc
-{
-  "title": "…", "question": "…", "analysed": "2026-11-29", "ref": "<export sha>",
-  "summary": ["…"], "coverage": "companions",          // see passive-tree-viewer.md
-  "colourBy": "who",                                    // the facet that colours the tree by default
+{ "ref": "<export sha the lines were classified against>", "classified": "2026-11-29",
   "facets": [
-    { "key": "who", "label": "Which minions",
-      "entries": [                                      // the legend rows, in display order
-        { "values": ["companion", "reviving", "temporary"], "label": "every minion",
-          "colour": "#ffa31a", "words": ["Minion", "Minions"], "note": "…", "show": true },
-        { "values": ["companion"], "label": "Companions only", "colour": "#4da3ff", … },
-        { "values": [], "label": "no minion", "colour": "#6f7682", "show": false }
-      ],
-      "map": { … } },                                   // optional explainer boxes (who is inside whom)
-    { "key": "verdict", "label": "What it does for the build", "entries": [ … ] }
-  ],
-  "nodes": {
-    "35560": { "who": ["companion", "reviving", "temporary"], "verdict": ["buff"],
-               "why": "all minions with a Command skill …", "needs": "a Command skill" }
-  }
-}
+    { "key": "who", "label": "Who gets it", "values": [
+        { "id": "minions", "label": "minions", "colour": "#…", "note": "…" },
+        { "id": "companion", "parent": "minions", "label": "Companions", "colour": "#…" }, … ] },
+    { "key": "effect", "label": "What it improves", "values": [ … ] } ],
+  "lines": { "Minions deal #% increased Damage": { "who": ["minions"], "effect": ["damage"] } } }
 ```
 
-- **An entry is a value set.** A node's entry in a facet is the one whose `values` equal
-  the node's set (order doesn't matter). The values a facet knows are the union of its
-  entries' values, so there's no separate list.
-- **The checker** (`tree-query.sh --answer`) reports a node set with no entry, an unknown
-  facet on a node, an entry with no colour, a `colourBy` that isn't a facet, values missing
-  from the map or map values that aren't values, ids missing from the tree, and
-  `genericLint` (a generic "Minions …" line must reach every minion). An id can't be
-  classified twice: `nodes` has one key per id.
-- **`show`** is the default tick (missing = true). URL: `f.<facet>=<entry>,<entry>`, where an
-  entry key is its values joined by `+` (`-` for the empty set), plus `colour=<facet>`.
-- **Coverage hits** (keyword matches that no node entry contains) get the set `["?"]` in
-  **every** facet. buildAnswer adds a white "Not classified" entry to each facet, ticked, so
-  they stay visible whichever facet colours the tree. White is therefore reserved.
-- **Conditions are text, not state.** The old `onlyWith` (only Lifelong Friend used it) is
-  now a `needs` badge ("all your minions are Companions"). The page no longer infers "your
-  build" from the ticks, so the hollow "broken condition" ring is gone. The ticks mean only
-  "show these passives".
-- **The passive list** is grouped by the colour-by facet's ticked entries. Each row has a
-  swatch per facet.
-
-## Whole-tree knowledge base: stat lines (POE2-011 + POE2-012)
-
-The user asked on 2026-11-29 for filters like "my attack", "minions defence" and "my
-resistances" over **the whole tree**. Their choices: two combined tables ("Who" × "Effect"),
-and offence split by kind (melee, ranged, spell, chaos …).
-
-- **Classified per stat line, not per passive.** `tools/tree/kb/lines.json` maps each
-  stat-line *template* to its values: the cleaned line with every number replaced by `#`
-  (`Minions deal #% increased Damage`). There are 1,585 templates in export 0.5.5, covering
-  2,123 distinct passives. A passive is the list of its lines' classifications, so a new
-  passive made of known lines needs no work.
-  ```jsonc
-  { "ref": "<export sha>",
-    "facets": [ { "key": "who", "label": "Who gets it",
-                  "values": [ { "id": "you", "label": "me", "colour": "#…", "note": "…" }, … ] },
-                { "key": "effect", "label": "What it improves", "values": [ … ] } ],
-    "lines": { "Minions deal #% increased Damage": { "who": ["minions"], "effect": ["damage"] } } }
-  ```
-- **Value facets.** A KB facet has `values`, not `entries`: one legend row per value. A
-  passive passes when **one of its lines** has a ticked value in every facet, so ticking
-  "minions" + "defence" never shows a passive whose defence line is yours and whose
-  minion line is damage. A count is the number of passives with such a line. The colour is
-  the first ticked value, in the facet's order, among the matching lines.
-- **A view uses the KB** with `"kb": "lines"` instead of `nodes` and `facets`
-  (`answers/build.json`): every passive with stats is in it, except the placeholder
-  ascendancy sub-trees the game doesn't offer. A line missing from the KB (a new patch) makes its passive "Not classified"
-  (`?`, white, shown), so it surfaces for review. The view sets `colourBy` and the default
-  ticks (`show` per value).
-- **Which values and why:** [stat effects](../game/stat-effects.md) (game rules: what is
-  defence, what counts as "life" …).
-- The minion answer keeps its own `who` (Companion / reviving / Temporary) for now. Merging it
-  into the KB is later work.
-
-## Slices (independent where possible)
-
-1. **Facet schema, checker and the minion answer migrated** (`who` + `verdict`), with the same
-   content as today. Everything else builds on it.
-2. **Legend-filter tables plus colour-by** on the page, replacing the kind rings, the map
-   checkboxes and the reach table. Needs 1.
-3. **Shared knowledge base**: move `who` out of the answer into `kb/who.json`, with the
-   coverage check per facet. Needs 1; can run alongside 2.
-4. **First new facet, `effect`** (attack / defence …), annotated over the whole tree. Needs 3
-   for the file format, but the analysis itself can start alongside 2.
+- A **template** is the cleaned stat line with every number replaced by `#`.
+- `values` are in table order; a child follows its parent. A parent's children are the
+  values that name it as `parent` (one level deep).
+- The page loads the tree at the knowledge base's `ref`, so the lines always match.
+- **The checker** (`scripts/tree-query.sh --check`) reports a line value that isn't
+  declared, a `parent` that isn't a value, and the lines of the current tree that aren't in
+  the knowledge base. Placeholder ascendancy sub-trees the game doesn't offer are left out.
