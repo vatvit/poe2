@@ -42,18 +42,26 @@ is `minions`, which the filter applies to every kind.
 | `chaos` | Chaos damage, poison, wither, lowering enemy chaos resistance. | Your chaos resistance. |
 | `ailments` | **Inflicting** ailments: ignite, bleed, poison, shock, chill, freeze, electrocute (chance, magnitude, duration). | Avoiding them (that's `defence`). |
 | `crit` | Your critical hit chance and damage bonus. | Crits against you (`defence`). |
-| `speed` | Attack, cast and skill speed; Onslaught. | Movement speed (`other`). |
+| `speed` | Attack, cast and skill speed; Onslaught; cooldown recovery, warcry and mark use speed, trap throwing and totem placement speed. | Movement speed (`other`). |
 | `damage` | Damage of any kind: "increased Damage", damage against certain enemies, Culling Strike. | |
-| `defence` | Armour, evasion, energy shield, block, deflection, stun and ailment threshold, damage taken, **avoiding** ailments and crits, enemy accuracy against you, blinding enemies. | |
-| `life` | Maximum life, regeneration, leech, recovery, life flasks. | Conditions such as "while on Low Life" or "on Full Life": they don't give life. |
+| `defence` | Armour, evasion, energy shield, block, deflection, stun and ailment threshold, damage taken, **avoiding** ailments, crits, blind, slows and curses, enemy accuracy against you, blinding enemies, **charms** (mostly ailment immunity), Darkness, Adaptation. | |
+| `life` | Maximum life, regeneration, leech, recovery, life flasks, **Strength** (2 Life each). Flask lines that aren't life- or mana-specific get `life` + `mana`. | Conditions such as "while on Low Life" or "on Full Life": they don't give life. |
 | `mana` | Maximum mana, regeneration, leech, **costs** and cost efficiency, mana flasks. | |
 | `resistances` | Elemental and chaos resistances and maximum resistances, of you or of the line's subject. Only `resistances`, without the element. | Penetration and enemy resistance (offence: `elemental`/`chaos`). |
-| `other` | Attributes, charges, flasks and charms (not life/mana), movement, area, duration, Spirit, skills granted, totem count, maiming enemies. | |
+| `control` | Stopping or slowing enemies: stun and stun buildup, Daze, Pin, Immobilise, Hinder, Slow, Maim (also `melee`+`ranged`: it lowers enemy evasion), knockback, Crushing Blow, Jagged Ground, enemy Concentration. | Avoiding these on you (`defence`). |
+| `other` | Charges (they give nothing by themselves; skills consume them), Glory, Remnants, movement, area, duration, Spirit and reservation, slots, totem count. Attributes keep `other` beside what they grant. | A named mechanic with a known effect: see below. |
 | `downside` | A line that makes its subject weaker: "reduced"/"less" of something good (Attack Speed, maximum Life, Spirit, Accuracy, Area, Poison duration you inflict), "increased" of something bad (Damage taken, Mana/Life Cost), negative resistances, "Lose …", "Cannot …" (Recover Life, use Charms, Dodge Roll). It has `downside` **only**, never the value it weakens. | "reduced Damage taken", "reduced Mana Cost", "reduced effect of Curses on you", "less Movement Speed Penalty", conversions of damage taken (`defence`). |
 
 - A line can have several values: "Minions gain 10% of Physical Damage as Extra Damage" is
   `damage` + `physical`.
 - **A defensive line** about an element, ailment or crit is `defence` only. It never gets the
   offensive value, so "fire" + "me" doesn't list fire-damage-taken lines.
+- **Judge the mechanic, not its name (hidden effects).** A line that grants a buff, a skill
+  or a resource is classified by what that thing does
+  ([named mechanics](named-mechanics.md)): "chance to gain Archon of Undeath" is minion
+  `damage`, "Grants Skill: Demon Form" is `spell` + `speed` + `damage`, "+10 to Strength" is
+  `life` (2 Life per Strength), "Gain Tailwind" is `speed` + `defence`. A line that only
+  makes something else of yours weaker is `downside` ("No Rage effect", "You have no
+  Spirit", "Triple Attribute requirements").
 - **Word traps found while classifying** (keyword matching gets these wrong): "Aftershock"
   is not shock; "fire an additional Projectile" is not fire damage.

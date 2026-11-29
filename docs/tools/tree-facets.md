@@ -19,7 +19,7 @@ POE2-012 (`effect`).
   | Facet | Values |
   |---|---|
   | `who`: whose power it raises | me · minions › Companions, other reviving, Temporary · totems · allies |
-  | `effect`: what it improves | melee › axe, mace, sword, dagger, flail, spear, quarterstaff · ranged › bow, crossbow, grenade · spells · physical · fire/cold/lightning · chaos · ailments · crits · speed · damage (any kind) · defence · life · mana · resistances · other · **downside** |
+  | `effect`: what it improves | melee › axe, mace, sword, dagger, flail, spear, quarterstaff · ranged › bow, crossbow, grenade · spells · physical · fire/cold/lightning · chaos · ailments · crits · speed · damage (any kind) · defence · life · mana · resistances · control · other · **downside** |
 
 - **Classified per stat line, not per passive**, in one knowledge base,
   `tools/tree/kb/lines.json`. A passive is the list of its lines' classifications, so a new

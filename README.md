@@ -14,7 +14,7 @@ what you want to see on the full official tree.
 - **Two filter tables:** *who gets it* (me; minions › Companions, other reviving,
   Temporary; totems; allies) and *what it improves* (melee › axe, mace, sword …; ranged ›
   bow, crossbow, grenade; spells, physical, fire/cold/lightning, chaos, ailments, crits,
-  speed, defence, life, mana, resistances, other, and **downsides** on their own row).
+  speed, defence, life, mana, resistances, control (stun, pin, slow …), other, and **downsides** on their own row).
 - **Per stat line:** "Companions" + "life" shows a passive only if one of its lines gives
   Companions life. Ticking "mace" also shows generic melee and attack lines, because they
   help a mace too; ticking "Companions" also shows generic "Minions …" lines.
