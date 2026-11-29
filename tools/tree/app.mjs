@@ -1,7 +1,7 @@
 // Page wiring: URL params, controls, side panel. Logic lives in query.mjs; drawing in render.mjs.
 // Two sources of a result, one display: ?answer=<slug> (Claude's analysis) or ?q= (preset/keyword search).
 import { PRESETS, buildAnswer, cleanStat, collapseRows, defaultSelection, filterAnswer, kindCounts, nodeType, onlySet, pickList, reachRows, runQuery } from './query.mjs';
-import { answerUrl, checkRef, loadTree, loadVersion } from './source.mjs';
+import { ANSWERS, answerUrl, checkRef, loadTree, loadVersion } from './source.mjs';
 import { TreeView } from './render.mjs';
 import { loadSprites } from './sprites.mjs';
 
@@ -131,8 +131,10 @@ function render() {
     : r.map ? `<div class="relmap"><div class="maptitle"><b>Who gets what</b> — tick what your build has</div>${mapBoxHtml(r.map, kindCounts(base, sel.groups))}${reachHtml()}</div>`
     : `<div class="build"><b>My build has:</b> ${r.kinds.map((k) =>
       `<label>${kindInput(k)} ${esc(k.label)} <span class="kb">${esc(k.short)}</span></label>`).join('')}</div>`;
+  const keywordNote = r.kinds?.length || r.question ? '' : `<p class="keyword-note">Plain keyword matching, not an analysis. Analysed: ${
+    Object.entries(ANSWERS).map(([k, l]) => `<a href="?answer=${esc(k)}">${esc(l)}</a>`).join(', ')}.</p>`;
   $('#results').innerHTML = `<h2>${esc(r.label)} <span class="count">${r.total}</span></h2>`
-    + (r.question ? `<p class="muted">Q: ${esc(r.question)}</p>` : '') + build + summary + missing
+    + keywordNote + (r.question ? `<p class="muted">Q: ${esc(r.question)}</p>` : '') + build + summary + missing
     + r.tiers.map((t) => `
       <section class="tier${t.shown ? '' : ' off'}" data-tier="${esc(t.key)}">
         <h4><input type="checkbox" data-group="${esc(t.key)}"${t.shown ? ' checked' : ''} aria-label="show ${esc(t.label)}">
@@ -193,8 +195,11 @@ async function main() {
   } catch (e) { showError(e.message); return; }
 
   const select = $('#preset');
-  select.innerHTML = '<option value="">— quick search —</option>'
-    + Object.entries(PRESETS).map(([k, p]) => `<option value="${k}">${esc(p.label)}</option>`).join('');
+  // two sections: analysed answers (open ?answer=) and keyword-search presets
+  select.innerHTML = '<option value="">— choose a question —</option>'
+    + `<optgroup label="Analysed answers">${Object.entries(ANSWERS).map(([k, l]) => `<option value="answer:${k}">${esc(l)}</option>`).join('')}</optgroup>`
+    + `<optgroup label="Keyword search">${Object.entries(PRESETS).map(([k, p]) => `<option value="${k}">${esc(p.label)}</option>`).join('')}</optgroup>`;
+  if (params.get('answer')) select.value = `answer:${params.get('answer')}`;
 
   const versionP = loadVersion(ref);
   try { tree = await loadTree(ref); } catch (e) { showError(e.message); return; }
@@ -214,7 +219,10 @@ async function main() {
   // the game's icons arrive later and are optional: until then (or on failure) nodes are circles
   loadSprites(ref).then((s) => { view.setSprites(s); document.body.dataset.icons = s ? 'on' : 'off'; });
 
-  select.addEventListener('change', () => { $('#keyword').value = ''; ask(select.value); });
+  select.addEventListener('change', () => {
+    if (select.value.startsWith('answer:')) { location.search = `?answer=${encodeURIComponent(select.value.slice(7))}`; return; }
+    $('#keyword').value = ''; ask(select.value);
+  });
   $('#ask').addEventListener('submit', (e) => { e.preventDefault(); select.value = ''; ask($('#keyword').value); });
   $('#results').addEventListener('click', (e) => {
     const li = e.target.closest('[data-node]');

@@ -70,7 +70,8 @@ test('resolveQuery rejects an empty query', () => {
 
 // ---- answers: Claude's analysed classification, shown by ?answer=<slug>
 import { buildAnswer, collapseRows, defaultSelection, filterAnswer, kindCounts, kindLint, mapProblems, pickList, reachRows } from '../../tools/tree/query.mjs';
-import { answerUrl } from '../../tools/tree/source.mjs';
+import { ANSWERS, answerUrl } from '../../tools/tree/source.mjs';
+import { existsSync } from 'node:fs';
 
 const answer = JSON.parse(readFileSync(new URL('../fixtures/answer-mini.json', import.meta.url)));
 
@@ -196,4 +197,11 @@ test('kindLint: a passive with a generic "Minions …" line must reach every min
 test('answerUrl accepts slugs only', () => {
   assert.equal(answerUrl('companions'), './answers/companions.json');
   for (const bad of ['../x', 'a/b', '', 'x.json']) assert.throws(() => answerUrl(bad), bad);
+});
+
+test('ANSWERS: every listed answer has a file', () => {
+  assert.ok(Object.keys(ANSWERS).length > 0);
+  for (const slug of Object.keys(ANSWERS)) {
+    assert.ok(existsSync(new URL(`../../tools/tree/answers/${slug}.json`, import.meta.url)), slug);
+  }
 });

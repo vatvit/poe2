@@ -172,6 +172,22 @@ test('group checkboxes show hidden look-alikes and the selection survives a relo
   await expect(page.locator('[data-kind="reviving"]')).not.toBeChecked();
 });
 
+test('keyword view says it is string matching and links to the analysed answer; the dropdown opens it', async ({ page }) => {
+  await routeOfficial(page);
+  const ANSWER = readFileSync(new URL('../fixtures/answer-mini.json', import.meta.url), 'utf8');
+  await page.route('**/tree/answers/minions.json', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: ANSWER }));
+  await page.goto('/tree/?q=companions');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await expect(page.locator('#results .keyword-note')).toContainText('keyword');
+  await expect(page.locator('#results .keyword-note a[href="?answer=minions"]')).toHaveCount(1);
+  await expect(page.locator('#preset optgroup')).toHaveText([/./, /./]);
+  await page.locator('#preset').selectOption('answer:minions');
+  await expect(page).toHaveURL(/\?answer=minions$/);
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await expect(page.locator('.relmap')).toBeVisible();
+  await expect(page.locator('#preset')).toHaveValue('answer:minions');
+});
+
 test('folder URL /tree/ is served as an HTML page, not a download', async ({ page, request }) => {
   const res = await request.get('/tree/?q=companions');
   expect(res.status()).toBe(200);

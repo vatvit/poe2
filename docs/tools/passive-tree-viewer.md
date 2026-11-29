@@ -68,6 +68,11 @@ colour per group, a reason per node, and a summary.
 The page shows either an **answer** (above), or a quick **preset**/keyword search, a
 plain string match useful for exploring. Either way it lists the passives grouped by tier
 or group, and highlights them on the whole tree, dimming everything else.
+- **The dropdown has two sections.** *Analysed answers* (`ANSWERS` in `source.mjs`; the
+  unit tests check each one has a file) opens `?answer=<slug>` with the "Who gets what"
+  map. *Keyword search* holds the presets. A keyword view starts with a note that it is
+  only string matching, with links to the analysed answers. That way the preset
+  "Passives affecting Companions" can't be mistaken for the analysis.
 - Hover over a node to see its stats. Click it to pin them in the side panel.
 - **Copy the pinned passive's name:** the ⧉ button next to its name, or the hotkey **C**
   (also **Ctrl/⌘+C** when no text is selected). A short "Copied" note confirms it.
