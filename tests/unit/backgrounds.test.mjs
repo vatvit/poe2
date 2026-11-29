@@ -1,7 +1,7 @@
 // POE2-009: where the background art goes (docs/game/passive-tree-data.md#background-art-and-ascendancy-sub-trees).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { releasedAscendancies, isPlaceholderNode, backgroundLayers, centreArts, loadBackgrounds } from '../../tools/tree/backgrounds.mjs';
+import { releasedAscendancies, isPlaceholderNode, backgroundLayers, centreArts, masteryGlyphs, loadBackgrounds } from '../../tools/tree/backgrounds.mjs';
 import { assetUrl } from '../../tools/tree/source.mjs';
 
 /** Two classes; Witch has a hidden (null-name) slot and an override-only ascendancy with no nodes. */
@@ -28,6 +28,8 @@ const TREE = {
     30: { ascendancyId: 'Witch3', isAscendancyStart: true, x: 5254, y: -19013 },
     40: { ascendancyId: 'Ranger1', isAscendancyStart: true, x: 15613.55, y: 5472 },
     50: { ascendancyId: 'Marauder1', isAscendancyStart: true, x: -16418, y: 7973 },
+    60: { isMastery: true, activeEffectImage: 'Art/MasteryBowPattern.png', x: -12135.7, y: -1230.15 },
+    61: { isMastery: true, x: 0, y: 0 }, // no art named: no glyph
   },
 };
 
@@ -61,6 +63,12 @@ test('centreArts: the base-class picture (Class0) at the origin, for each class 
   ]);
 });
 
+test('masteryGlyphs: the coloured glyph named by each mastery, centred on the mastery node', () => {
+  assert.deepEqual(masteryGlyphs(TREE), [
+    { sheet: 'mastery-effect-active', key: 'masteryEffectActive:Art/MasteryBowPattern.png', x: -12136, y: -1230 },
+  ]);
+});
+
 const rect = { x: 0, y: 0, w: 10, h: 10 };
 const atlas = (keys) => ({ frames: Object.fromEntries(keys.map((k) => [k, { frame: rect }])), meta: { scale: '0.5' } });
 /** Fake fetch serving `files` (url -> json), 404 otherwise. */
@@ -74,6 +82,7 @@ const ALL = {
   [assetUrl('main', 'group-background.json')]: atlas(['startNode:MainCircle']),
   [assetUrl('main', 'background-witch.json')]: atlas(['classWitch:Class0', 'classWitch:Class1', 'classWitch:Class3']),
   [assetUrl('main', 'background-ranger.json')]: atlas(['classRanger:Class1']),
+  [assetUrl('main', 'mastery-effect-active.json')]: atlas(['masteryEffectActive:Art/MasteryBowPattern.png']),
 };
 
 test('loadBackgrounds: tile + every layer, each with its image, rect, scale and place', async () => {
@@ -83,6 +92,7 @@ test('loadBackgrounds: tile + every layer, each with its image, rect, scale and 
   assert.deepEqual(bg.layers[1], { image: { bitmap: assetUrl('main', 'background-witch.webp') }, rect, scale: 0.5, x: -309, y: -17607 });
   assert.deepEqual(bg.centre, [{ image: { bitmap: assetUrl('main', 'background-witch.webp') }, rect, scale: 0.5, x: 0, y: 0 }],
     'Ranger has no Class0 in the fake sheet, so only Witch takes part');
+  assert.deepEqual(bg.glyphs, [{ image: { bitmap: assetUrl('main', 'mastery-effect-active.webp') }, rect, scale: 0.5, x: -12136, y: -1230 }]);
 });
 
 test('loadBackgrounds: a failing sheet drops only its own layers; nothing at all gives null', async () => {
@@ -91,6 +101,7 @@ test('loadBackgrounds: a failing sheet drops only its own layers; nothing at all
   const bg = await loadBackgrounds(TREE, 'main', fakeFetch(noWitch), decode);
   assert.equal(bg.layers.length, 2, 'ring + Ranger disc');
   assert.deepEqual(bg.centre, []);
+  assert.equal(bg.glyphs.length, 1, 'glyphs are a sheet of their own');
   assert.ok(bg.tile);
   assert.equal(await loadBackgrounds(TREE, 'main', fakeFetch({}), decode), null);
   assert.equal(await loadBackgrounds(TREE, 'main', async () => { throw new Error('offline'); }, decode), null);

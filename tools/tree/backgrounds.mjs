@@ -1,9 +1,15 @@
-// The tree's background art: canvas tile, centre ring, one disc per ascendancy (overview layout).
+// The tree's background art: canvas tile, centre ring, one disc per ascendancy (overview layout),
+// and the mastery glyphs behind the node clusters.
 // Placement rules: docs/game/passive-tree-data.md#background-art-and-ascendancy-sub-trees. Pure, plus one loader.
 import { loadSheet, part } from './sprites.mjs';
 
 const TILE = { sheet: 'background', key: 'background:Background2' };
 const RING = { sheet: 'group-background', key: 'startNode:MainCircle', x: 0, y: 0 };
+/**
+ * The mastery glyphs: the coloured sheet, faded (the game shows them coloured with no points
+ * spent; POE2-015). `alpha` is how strongly they show over the tile.
+ */
+export const GLYPH = { sheet: 'mastery-effect-active', prefix: 'masteryEffectActive:', alpha: 0.5 };
 
 /**
  * The ascendancies the game offers, each with its art and its disc centre (tree units):
@@ -41,18 +47,25 @@ export function centreArts(tree) {
     .map((c) => ({ sheet: `background-${c.name.toLowerCase()}`, key: `class${c.name}:Class0`, x: 0, y: 0 }));
 }
 
+/** One glyph per mastery that names its art, centred on the mastery node: `[{sheet, key, x, y}]`. */
+export function masteryGlyphs(tree) {
+  return Object.values(tree.nodes || {})
+    .filter((n) => n.isMastery && n.activeEffectImage)
+    .map((n) => ({ sheet: GLYPH.sheet, key: GLYPH.prefix + n.activeEffectImage, x: Math.round(n.x), y: Math.round(n.y) }));
+}
+
 /** What to draw behind the tree, back to front: `[{sheet, key, x, y}]` (centres, tree units). */
 export function backgroundLayers(tree) {
   return [RING, ...releasedAscendancies(tree).map(({ sheet, key, x, y }) => ({ sheet, key, x, y }))];
 }
 
 /**
- * `{tile, layers, centre}` at `ref` (layers and centre: `[{image, rect, scale, x, y}]`), or null
- * if no sheet loads. Each sheet
- * is optional on its own: a failing one drops only its layers (the art is never fatal).
+ * `{tile, layers, centre, glyphs}` at `ref` (all but the tile: `[{image, rect, scale, x, y}]`),
+ * or null if no sheet loads. Each sheet is optional on its own: a failing one drops only its
+ * parts (the art is never fatal).
  */
 export async function loadBackgrounds(tree, ref = 'main', fetchFn = fetch, decode = (b) => createImageBitmap(b)) {
-  const wanted = [TILE, ...backgroundLayers(tree)];
+  const wanted = [TILE, ...backgroundLayers(tree), ...masteryGlyphs(tree)];
   const names = [...new Set(wanted.map((l) => l.sheet))];
   const settled = await Promise.allSettled(names.map((name) => loadSheet(ref, name, fetchFn, decode)));
   const sheets = new Map();
@@ -67,5 +80,6 @@ export async function loadBackgrounds(tree, ref = 'main', fetchFn = fetch, decod
   const tile = place(TILE);
   const layers = backgroundLayers(tree).map(place).filter(Boolean);
   const centre = centreArts(tree).map(place).filter(Boolean);
-  return tile || layers.length ? { tile, layers, centre } : null;
+  const glyphs = masteryGlyphs(tree).map(place).filter(Boolean);
+  return tile || layers.length || glyphs.length ? { tile, layers, centre, glyphs } : null;
 }

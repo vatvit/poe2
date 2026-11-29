@@ -63,9 +63,9 @@ Checked 2026-11-29 on export `main` (0.5.5). Used by the tree viewer since POE2-
 - **Size on the tree:** atlas px / `meta.scale` (0.5), so a frame is drawn at twice its pixel
   size: a small frame is 102 units. See the [size rule](#background-art-and-ascendancy-sub-trees).
   (Before POE2-008 the viewer drew 1 px = 1 unit, which is half size.)
-- Not used yet: `group-background`, `background-<class>`, `jewel`, `jewel-radius`,
-  `mastery-effect-*`, `line`. The background sheets are covered in
-  [background art](#background-art-and-ascendancy-sub-trees).
+- Not used for node art: `group-background`, `background-<class>` and `mastery-effect-*`
+  (drawn as [background art](#background-art-and-ascendancy-sub-trees)); `jewel`,
+  `jewel-radius` and `line` are not used yet.
 
 ## Background art and ascendancy sub-trees
 
@@ -87,11 +87,11 @@ frame is drawn at **twice** its pixel size. Three separate fits confirm this:
 
 | Piece | Sheet : key | Size (units) | Where |
 |---|---|---|---|
-| Canvas fill | `background` : `background:Background2` | 256 tile | Tiled over the whole canvas. |
+| Canvas fill | `background` : `background:Background2` | 256 tile | Tiled over the whole canvas. A 106-byte file: one flat colour, no texture. |
 | Centre ring | `group-background` : `startNode:MainCircle` (inactive), `startNode:MainCircleActive` (the chosen start highlighted in gold) | 4000 | Centred at (0, 0). Its 6 sockets are the 6 class-start nodes (groups 746, 747, 818, 825, 911, 912). |
 | Class art | `background-<class>` : `class<Class>:Class0` | 3000 disc | Inside the centre ring, centred at (0, 0), before an ascendancy is chosen. |
 | Ascendancy art | `background-<class>` : `class<Class>:Class<N>` | 3000 disc | Behind the ascendancy sub-tree, at its anchor (below). |
-| Mastery pattern | `mastery-effect-active` / `-disabled` : `masteryEffectActive:<activeEffectImage>` | ≈ 488 | Behind the mastery's group (not checked further). |
+| Mastery glyph | `mastery-effect-active` : `masteryEffectActive:<activeEffectImage>`, `mastery-effect-disabled` : `masteryEffectInactive:<…>` | 488 | Centred on the mastery node, behind its cluster. See [mastery glyphs](#mastery-glyphs-the-art-under-the-whole-tree). |
 
 - **The class index `N`** is the ascendancy's position in `classes[].ascendancies[]` + 1.
   Class0 is the base class. Example: Witch Class1 = Infernalist, … Class3 = Lich and Class4 =
@@ -99,6 +99,22 @@ frame is drawn at **twice** its pixel size. Three separate fits confirm this:
 - `classes[].image` / `image_offset_*` and `ascendancies[].image` point to
   `Art/2DArt/BaseClassIllustrations/*.png`, which are **not in the export**. Use the disc
   sheets.
+
+### Mastery glyphs (the art under the whole tree)
+
+Checked 2026-11-29 (POE2-015). The canvas tile is flat, so the art the game shows under the
+whole tree is the mastery glyphs: soft emblems (a paw, a web, crossed blades, a sun …) behind
+the node clusters.
+
+- 56 designs, 244 px (488 units) each, in two sheets: `mastery-effect-disabled` (grey,
+  key prefix `masteryEffectInactive:`) and `mastery-effect-active` (coloured,
+  `masteryEffectActive:`). The rest of the key is the node's `activeEffectImage`.
+- One per mastery node (368, in 367 groups); every `activeEffectImage` is in both sheets.
+  269 masteries sit at their group's centre (orbit 0), the rest on an orbit up to 839 out.
+  The glyph is centred on the mastery node. No mastery belongs to an ascendancy.
+- With no points spent, the game shows them **coloured** (user's screenshot, 2026-11-29), so
+  the viewer draws the `active` sheet, faded. (Inferred: the grey sheet may be the look of a
+  locked cluster; not checked.)
 
 ### Ascendancy sub-trees ("outside the tree")
 

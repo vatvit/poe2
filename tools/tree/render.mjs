@@ -1,7 +1,7 @@
 // Canvas view of the whole passive tree: draw, highlight, pan/zoom, hit-test.
 import { nodeType, realNodes } from './query.mjs';
 import { spriteOf, drawSize } from './sprites.mjs';
-import { isPlaceholderNode } from './backgrounds.mjs';
+import { GLYPH, isPlaceholderNode } from './backgrounds.mjs';
 
 // tree units; about the size of the node's art (px / meta.scale), which a circle stands in for.
 // Masteries and class starts have no art: they keep small markers (the ring's sockets show class starts).
@@ -166,28 +166,37 @@ export class TreeView {
     }
   }
 
-  /** Tile (anchored to the tree origin), then the ring and ascendancy discs, culled to the view. */
+  /** Tile (anchored to the tree origin), mastery glyphs (faded), then the ring and ascendancy discs. */
   #drawBackground(alpha) {
     const { ctx } = this;
-    const { tile, layers } = this.background;
-    const w = this.canvas.width / this.dpr, h = this.canvas.height / this.dpr;
+    const { tile, layers, glyphs = [] } = this.background;
     ctx.globalAlpha = alpha;
     if (tile) {
       this.pattern ??= ctx.createPattern(tile.image, 'repeat');
       const k = this.scale / tile.scale; // the tile's whole sheet is one frame
       this.pattern.setTransform(new DOMMatrix([k, 0, 0, k, this.ox, this.oy]));
       ctx.fillStyle = this.pattern;
-      ctx.fillRect(0, 0, w, h);
+      ctx.fillRect(0, 0, this.canvas.width / this.dpr, this.canvas.height / this.dpr);
     }
+    ctx.globalAlpha = alpha * GLYPH.alpha;
+    this.#drawPlaced(glyphs);
+    ctx.globalAlpha = alpha;
     const centre = this.background.centre?.[this.centreIndex];
-    for (const l of centre ? [centre, ...layers] : layers) {
+    this.#drawPlaced(centre ? [centre, ...layers] : layers);
+    ctx.globalAlpha = 1;
+  }
+
+  /** Placed art (`{image, rect, scale, x, y}`, centred at x, y), skipping what is off screen. */
+  #drawPlaced(parts) {
+    const { ctx } = this;
+    const w = this.canvas.width / this.dpr, h = this.canvas.height / this.dpr;
+    for (const l of parts) {
       const { w: tw, h: th } = drawSize(l);
       const lw = tw * this.scale, lh = th * this.scale;
       const [x, y] = this.toScreen(l);
       if (x + lw / 2 < 0 || y + lh / 2 < 0 || x - lw / 2 > w || y - lh / 2 > h) continue;
       ctx.drawImage(l.image, l.rect.x, l.rect.y, l.rect.w, l.rect.h, x - lw / 2, y - lh / 2, lw, lh);
     }
-    ctx.globalAlpha = 1;
   }
 
   /** Radius of a node as drawn: its art (with frame) or its circle. */
