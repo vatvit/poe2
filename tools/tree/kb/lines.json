@@ -666,10 +666,10 @@
   },
   "#% chance to gain Archon of Undeath when you use a Command skill": {
    "who": [
-    "you"
+    "minions"
    ],
    "effect": [
-    "other"
+    "damage"
    ]
   },
   "#% chance to gain Onslaught on Killing Blow with Axes": {

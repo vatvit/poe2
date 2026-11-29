@@ -11,6 +11,7 @@ description: PoE2 game facts — mechanics and data, each sourced and versioned.
 - _(none)_
 
 ### Documents
+- [`archon-buffs.md`](archon-buffs.md) — What Archon buffs are, what Archon of Undeath gives, and the tree lines that change Archon buffs.
 - [`companions.md`](companions.md) — How Companions work and an analysed map of which passives really help them, which help you, and which are traps.
 - [`passive-tree-data.md`](passive-tree-data.md) — Where the PoE2 passive tree data comes from, how tools load it, and the fields we rely on.
 - [`stat-effects.md`](stat-effects.md) — The rules used to classify every passive stat line by "who gets it" and "what it improves" (the whole-tree view's knowledge base).
