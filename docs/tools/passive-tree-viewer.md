@@ -80,7 +80,7 @@ entry per tool).
   | `query.mjs` | **Pure shared core**: presets, tier matching, stat cleaning, node types. Used by both the page and the CLI, so their answers always agree. |
   | `facets.mjs` | **Pure answer core** ([facets](tree-facets.md)): builds an answer, checks it, filters a selection, colours, counts, URL state. Page and CLI. |
   | `source.mjs` | Official URLs, live loading of data + version (see [passive tree data](../game/passive-tree-data.md#source-and-loading)). |
-  | `render.mjs` | Canvas drawing (straight lines between nodes), highlight/dim, pan/zoom, hit-testing, viewport culling. |
+  | `render.mjs` | Canvas drawing (arcs and straight lines between nodes, [connections](../game/passive-tree-data.md#connections-arcs-and-lines)), highlight/dim, pan/zoom, hit-testing, viewport culling. |
   | `sprites.mjs` | The game's node art (POE2-005): pure icon/frame atlas lookups, the draw size (`drawSize`: px / `meta.scale`) and the live sheet loader. |
   | `backgrounds.mjs` | The background art (POE2-009): where the ascendancy discs go, which parked sub-trees are placeholders, and the loader. |
   | `app.mjs`, `index.html` | Page wiring: URL params, controls, side panel. |

@@ -32,10 +32,24 @@ description: Where the PoE2 passive tree data comes from, how tools load it, and
   - `icon`: an art path, e.g. `Art/2DArt/SkillIcons/passives/damage.png`, empty for some
     ascendancy nodes. See [node art](#node-art-sprite-sheets);
   - `group`, `orbit`, `orbitIndex`: the node's place on its group's orbits.
-- `edges`: `[{from, to}]`. There are orbit indices but no orbit-radius constants, so
-  connections drawn between nodes are straight lines (POE2-004).
+- `edges`: `[{from, to}]`, some with arc data. How each one is drawn: see
+  [connections](#connections-arcs-and-lines).
 - `classes[]`: `name`, `base_str/dex/int`, `ascendancies[]`. Four classes (Marauder,
   Duelist, Shadow, Templar) have no ascendancies (inferred: not playable in PoE2 yet).
+
+## Connections: arcs and lines
+
+Checked 2026-11-29 on export `main` (0.5.5), POE2-004. 6076 edges (from `root` excluded):
+- **1735 carry `orbit`, `orbitX`, `orbitY`: an arc** centred at (`orbitX`, `orbitY`). Both
+  nodes are exactly the same distance from it, and that radius is fixed per `orbit` index:
+  82, 164, 334, 488, 657, 839, 250, 1076, 1320 for 0–8 (the same radii as the `line` sheet's
+  orbit arcs). Only 40 of these centres are a group centre: most are the long curves *between*
+  clusters. The arc goes the short way round (all but 3 span under 170°; the widest is 180°).
+- **143 carry only `orbit: 0`, and about 4200 carry nothing.** Among them, edges between two
+  nodes of the **same group on the same orbit (not 0)** are drawn in the game as an arc around
+  the group centre (the cluster rings), as Path of Building does. Every other edge is a straight line.
+- So the orbit radii above are the `orbitRadii` constants the export doesn't list; PoB's 0.5
+  constants (82, 162, 335, 493, 662, 846, 251, 1080, 1322) differ by a few units.
 
 ## Node art (sprite sheets)
 
