@@ -85,6 +85,81 @@ test('"My build has" chips filter by minion kind, mark broken conditions, and go
   await expect(page.locator('[data-node="11"]')).not.toHaveClass(/unmet/);
 });
 
+test('relations map: nested boxes with stat words, per-kind counts, tick on the map, hover previews', async ({ page }) => {
+  await openAnswer(page);
+  const map = page.locator('.relmap');
+  await expect(map).toContainText('Allies');
+  await expect(map).toContainText('Totems');
+  await expect(map.locator('.mbox .mbox .mbox')).toHaveCount(3);                  // the 3 kinds are siblings under Minions
+  const boxes = await map.locator('[data-map-kind]').evaluateAll((els) =>
+    els.map((e) => { const r = e.getBoundingClientRect(); return { kind: e.dataset.mapKind, left: r.left, top: r.top, bottom: r.bottom }; }));
+  expect(boxes.map((b) => b.kind)).toEqual(['companion', 'reviving', 'temporary']);   // one after another, map order
+  for (let i = 1; i < boxes.length; i++) {
+    expect(boxes[i].left).toBe(boxes[0].left);
+    expect(boxes[i].top).toBeGreaterThanOrEqual(boxes[i - 1].bottom);
+  }
+  for (const b of boxes) expect(b.bottom - b.top).toBeLessThan(90);                  // sized to content, no empty space
+  await expect(page.locator('[data-map-kind="companion"]')).toContainText('"Companion"');
+  await expect(page.locator('[data-map-kind] .n')).toHaveText(['6', '4', '5']);
+
+  await page.locator('[data-map-kind="temporary"]').click();                      // the box itself toggles the kind
+  await expect(page.locator('[data-kind="temporary"]')).toBeChecked();
+  await expect(page.locator('[data-node="31"]')).toBeVisible();
+  await page.locator('[data-map-kind="temporary"]').click();
+  await expect(page.locator('[data-kind="temporary"]')).not.toBeChecked();
+
+  await page.locator('#results h2').hover();
+  await expect.poll(() => pixelsNear(page, '#ff3b3b', 30)).toBe(0);
+  await page.locator('[data-map-kind="temporary"]').hover();                      // preview: selection + Temporary
+  await expect.poll(() => pixelsNear(page, '#ff3b3b', 30)).toBeGreaterThan(20);
+  await page.locator('#results h2').hover();
+  await expect.poll(() => pixelsNear(page, '#ff3b3b', 30)).toBe(0);
+});
+
+test('"which words reach whom" table: a row per kind set with ticks and counts; hover shows only that set', async ({ page }) => {
+  await openAnswer(page);
+  const rows = page.locator('.reach tr[data-reach]');
+  await expect(rows).toHaveCount(3);
+  await expect(rows.nth(1)).toContainText('"Companion"');
+  await expect(page.locator('.reach tr[data-reach] .n')).toHaveText(['3', '2', '1']);
+  await expect(rows.nth(1).locator('td.tick')).toHaveText(['✓', '', '']);
+  await page.locator('#results h2').hover();
+  expect(await pixelsNear(page, '#2ee6c5')).toBeGreaterThan(20);                 // "near" passives reach all kinds
+  await rows.nth(1).hover();                                                      // Companion-only row
+  await expect.poll(() => pixelsNear(page, '#2ee6c5')).toBe(0);
+  expect(await pixelsNear(page, '#ffa31a')).toBeGreaterThan(20);
+});
+
+test.describe('copy the pinned passive name', () => {
+  test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
+  const clipboard = (page) => page.evaluate(() => navigator.clipboard.readText());
+
+  test('by the button and by the C / Ctrl+C hotkeys', async ({ page }) => {
+    await openAnswer(page);
+    await page.locator('[data-node="12"]').click();
+    await page.locator('#details [data-copy]').click();
+    await expect.poll(() => clipboard(page)).toBe('Pack Leader');
+    await expect(page.locator('#toast')).toContainText('Copied: Pack Leader');
+
+    await page.locator('[data-node="10"]').click();
+    await page.keyboard.press('c');
+    await expect.poll(() => clipboard(page)).toBe('Companion Damage');
+
+    await page.locator('[data-node="30"]').click();
+    await page.keyboard.press('ControlOrMeta+c');
+    await expect.poll(() => clipboard(page)).toBe('Rallying Presence');
+  });
+
+  test('typing c in the keyword box does not copy', async ({ page }) => {
+    await openAnswer(page);
+    await page.locator('[data-node="12"]').click();
+    await page.evaluate(() => navigator.clipboard.writeText('before'));
+    await page.locator('#keyword').press('c');
+    await expect(page.locator('#keyword')).toHaveValue('c');
+    expect(await clipboard(page)).toBe('before');
+  });
+});
+
 test('group checkboxes show hidden look-alikes and the selection survives a reload', async ({ page }) => {
   await openAnswer(page, '&for=companion');
   await expect(page.locator('[data-node="42"]')).toHaveCount(0);

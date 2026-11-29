@@ -1,8 +1,9 @@
 // Page wiring: URL params, controls, side panel. Logic lives in query.mjs; drawing in render.mjs.
 // Two sources of a result, one display: ?answer=<slug> (Claude's analysis) or ?q= (preset/keyword search).
-import { PRESETS, buildAnswer, cleanStat, collapseRows, defaultSelection, filterAnswer, nodeType, pickList, runQuery } from './query.mjs';
+import { PRESETS, buildAnswer, cleanStat, collapseRows, defaultSelection, filterAnswer, kindCounts, nodeType, onlySet, pickList, reachRows, runQuery } from './query.mjs';
 import { answerUrl, checkRef, loadTree, loadVersion } from './source.mjs';
 import { TreeView } from './render.mjs';
+import { loadSprites } from './sprites.mjs';
 
 const $ = (sel) => document.querySelector(sel);
 const params = new URLSearchParams(location.search);
@@ -26,7 +27,41 @@ function nodeHtml(id) {
     + (w ? `<div class="why"><b>${esc(w.group)}</b>${w.why ? `: ${esc(w.why)}` : ''}</div>` : '');
 }
 
-function showDetails(id) { $('#details').innerHTML = id ? nodeHtml(id) : ''; }
+// The pinned passive (side panel). Its name can be copied: ⧉ button, or C / Ctrl+C (docs/tools/passive-tree-viewer.md).
+let pinned = null;
+
+function showDetails(id) {
+  pinned = id || null;
+  $('#details').innerHTML = id
+    ? `<button type="button" class="copy" data-copy title="Copy the name (C)">⧉ Copy name</button>${nodeHtml(id)}` : '';
+}
+
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => { el.hidden = true; }, 1500);
+}
+
+async function copyPinnedName() {
+  if (!pinned) return;
+  const name = tree.nodes[pinned].name;
+  try {
+    await navigator.clipboard.writeText(name);
+    toast(`Copied: ${name}`);
+  } catch (e) {
+    toast(`Cannot copy: ${e.message}`);
+  }
+}
+
+$('#details').addEventListener('click', (e) => { if (e.target.closest('[data-copy]')) copyPinnedName(); });
+document.addEventListener('keydown', (e) => {
+  if (e.target.closest('input, textarea, select, [contenteditable]')) return;   // typing stays typing
+  const plainC = e.key.toLowerCase() === 'c' && !e.ctrlKey && !e.metaKey && !e.altKey;
+  const copyKey = e.key.toLowerCase() === 'c' && (e.ctrlKey || e.metaKey) && !String(getSelection());
+  if (pinned && (plainC || copyKey)) { e.preventDefault(); copyPinnedName(); }
+});
 
 // What is on screen: the unfiltered result plus the selection (kinds = "my build has", groups = shown).
 let base = null;
@@ -44,21 +79,58 @@ function rowHtml(n) {
     + (n.why ? `<span class="why-inline"> — ${esc(n.why)}</span>` : '') + unmet + '</li>';
 }
 
+/** Tree highlight for a filtered result: shown groups only; a broken condition = hollow ring. */
+function highlightOf(r) {
+  const map = new Map();
+  for (const t of r.tiers) for (const n of t.nodes) {
+    if (t.shown && !map.has(n.id)) map.set(n.id, { colour: t.colour, ring: n.status === 'unmet' });
+  }
+  return map;
+}
+
+const kindInput = (k) => `<input type="checkbox" data-kind="${esc(k.id)}"${sel.kinds.includes(k.id) ? ' checked' : ''}>`;
+
+/** Relations map: nested boxes; a box with `kind` is a selectable leaf showing how many passives reach it. */
+function mapBoxHtml(box, counts) {
+  const words = box.words?.length ? `<div class="words">${box.words.map((w) => `"${esc(w)}"`).join(' · ')}</div>` : '';
+  const note = box.note ? `<div class="mnote">${esc(box.note)}</div>` : '';
+  if (box.kind) {
+    const k = base.kinds.find((x) => x.id === box.kind);
+    return `<label class="mbox leaf${sel.kinds.includes(k.id) ? ' on' : ''}" data-map-kind="${esc(k.id)}"
+      title="Tick if your build has these. Hover to preview what adding them would show.">
+      <span class="mhead">${kindInput(k)} <b>${esc(box.label || k.label)}</b> <span class="kb">${esc(k.short)}</span>
+      <span class="n" title="passives that reach them">${counts[k.id]}</span></span>${words}${note}</label>`;
+  }
+  const kids = (box.children || []).map((c) => mapBoxHtml(c, counts)).join('');
+  return `<div class="mbox"><div class="mhead"><b>${esc(box.label)}</b></div>${words}${note}${kids ? `<div class="mkids">${kids}</div>` : ''}</div>`;
+}
+
+/** "Which words reach whom": one row per kind set, a tick per kind, passives with exactly that set. */
+function reachHtml() {
+  if (!base.reach?.length) return '';
+  const rows = reachRows(base, sel.groups);
+  return `<table class="reach"><tr><th>Words in passive text</th>${base.kinds.map((k) => `<th title="${esc(k.label)}">${esc(k.short)}</th>`).join('')}<th>#</th></tr>`
+    + rows.map((row) => `<tr data-reach="${esc(row.key)}" title="Hover: show only these passives on the tree">`
+      + `<td>${row.words.map((w) => `"${esc(w)}"`).join(' · ')}${row.note ? `<div class="mnote">${esc(row.note)}</div>` : ''}</td>`
+      + base.kinds.map((k) => `<td class="tick">${row.kinds.includes(k.id) ? '✓' : ''}</td>`).join('')
+      + `<td class="n">${row.n}</td></tr>`).join('') + '</table>';
+}
+
 /** Re-render the panel and the tree from `base` + `sel`. */
 function render() {
   const r = filterAnswer(base, sel);
-  const map = new Map();
   why = new Map();
   for (const t of r.tiers) for (const n of t.nodes) {
     why.set(n.id, { group: t.label, why: [n.why, n.needs && `needs ${n.needs}`].filter(Boolean).join('; ') });
-    if (t.shown && !map.has(n.id)) map.set(n.id, { colour: t.colour, ring: n.status === 'unmet' });
   }
-  view.setHighlight(map);
+  view.setHighlight(highlightOf(r));
   const missing = r.missing?.length
     ? `<p class="warn">${r.missing.length} id${r.missing.length > 1 ? 's' : ''} not in this tree version: ${esc(r.missing.join(', '))}</p>` : '';
   const summary = r.summary?.length ? `<ul class="summary">${r.summary.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : '';
-  const build = r.kinds?.length ? `<div class="build"><b>My build has:</b> ${r.kinds.map((k) =>
-    `<label><input type="checkbox" data-kind="${esc(k.id)}"${sel.kinds.includes(k.id) ? ' checked' : ''}> ${esc(k.label)} <span class="kb">${esc(k.short)}</span></label>`).join('')}</div>` : '';
+  const build = !r.kinds?.length ? ''
+    : r.map ? `<div class="relmap"><div class="maptitle"><b>Who gets what</b> — tick what your build has</div>${mapBoxHtml(r.map, kindCounts(base, sel.groups))}${reachHtml()}</div>`
+    : `<div class="build"><b>My build has:</b> ${r.kinds.map((k) =>
+      `<label>${kindInput(k)} ${esc(k.label)} <span class="kb">${esc(k.short)}</span></label>`).join('')}</div>`;
   $('#results').innerHTML = `<h2>${esc(r.label)} <span class="count">${r.total}</span></h2>`
     + (r.question ? `<p class="muted">Q: ${esc(r.question)}</p>` : '') + build + summary + missing
     + r.tiers.map((t) => `
@@ -139,6 +211,8 @@ async function main() {
     },
     onSelect: showDetails,
   });
+  // the game's icons arrive later and are optional: until then (or on failure) nodes are circles
+  loadSprites(ref).then((s) => { view.setSprites(s); document.body.dataset.icons = s ? 'on' : 'off'; });
 
   select.addEventListener('change', () => { $('#keyword').value = ''; ask(select.value); });
   $('#ask').addEventListener('submit', (e) => { e.preventDefault(); select.value = ''; ask($('#keyword').value); });
@@ -160,6 +234,26 @@ async function main() {
     if (slug) syncUrl({ answer: slug, ref: undefined, for: sel.kinds.join(','), groups: sel.groups.join(',') });
   });
   $('#reset').addEventListener('click', () => view.fit());
+  // Hover previews on the tree; leaving restores the selection.
+  //  - a kind box on the map: what adding that kind would show
+  //  - a "which words reach whom" row: only the passives with exactly that kind set
+  const PREVIEW = '[data-map-kind], [data-reach]';
+  $('#results').addEventListener('mouseover', (e) => {
+    const box = e.target.closest(PREVIEW);
+    if (!base || !box || box.dataset.preview) return;
+    box.dataset.preview = '1';
+    const all = base.kinds.map((k) => k.id);
+    const r = box.dataset.reach
+      ? onlySet(filterAnswer(base, { kinds: all, groups: sel.groups }), box.dataset.reach)
+      : filterAnswer(base, { kinds: [...new Set([...sel.kinds, box.dataset.mapKind])], groups: sel.groups });
+    view.setHighlight(highlightOf(r));
+  });
+  $('#results').addEventListener('mouseout', (e) => {
+    const box = e.target.closest(PREVIEW);
+    if (!base || !box || box.contains(e.relatedTarget)) return;
+    delete box.dataset.preview;
+    view.setHighlight(highlightOf(filterAnswer(base, sel)));
+  });
 
   if (answer) {
     show(buildAnswer(tree, answer), true);

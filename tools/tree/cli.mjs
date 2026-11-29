@@ -4,7 +4,7 @@
 //          check an analysed answer against its export; --for = "my build has" (default: every kind, every group)
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { buildAnswer, collapseRows, filterAnswer, pickList, runQuery } from './query.mjs';
+import { buildAnswer, collapseRows, filterAnswer, kindLint, pickList, runQuery } from './query.mjs';
 import { answerUrl, loadTree, loadVersion } from './source.mjs';
 
 const args = process.argv.slice(2);
@@ -18,6 +18,7 @@ function print(r, header) {
   console.log(`# ${r.label} — ${r.total} nodes — ${header}`);
   if (r.missing?.length) console.log(`! ids not in this tree: ${r.missing.join(', ')}`);
   if (r.duplicates?.length) console.log(`! ids in more than one group: ${r.duplicates.join(', ')}`);
+  for (const p of r.problems || []) console.log(`! check: ${p}`);
   for (const t of r.tiers) {
     console.log(`\n## ${t.label} [${t.confidence}]: ${t.nodes.length}`);
     if (countsOnly) continue;
@@ -36,10 +37,11 @@ try {
     const ref = answer.ref || 'main';
     const [tree, v] = await Promise.all([loadTree(ref), loadVersion(ref)]);
     const full = buildAnswer(tree, answer);
+    full.problems.push(...kindLint(full));
     const kinds = full.kinds.map((k) => k.id);
     const r = filterAnswer(full, { kinds: pickList(forList, kinds, kinds) });
     print(r, `answer ${rest[1]} @ export ${v ? `${v.label} (${v.sha})` : ref}${forList !== null ? ` — build has: ${forList}` : ''}`);
-    if (r.missing.length || r.duplicates.length) process.exit(1);
+    if (r.missing.length || r.duplicates.length || r.problems.length) process.exit(1);
   } else {
     const [q, ref = 'main'] = rest;
     if (!q) { console.error('usage: cli.mjs <preset|keyword> [ref] [--counts] | --answer <slug> [--counts]'); process.exit(2); }

@@ -24,7 +24,7 @@ applies to. PoE2 changes with every patch, so a fact without a version can't be 
 
 | Source | Kind | Access | What it's good for | Checked |
 |---|---|---|---|---|
-| [grindinggear/poe2-skilltree-export](https://github.com/grindinggear/poe2-skilltree-export) — `data.json` | official | `api` (plain HTTPS, CORS `*`, `max-age=300`) | The full passive tree: nodes, stats, coordinates, edges, classes, ascendancies | 2026-11-28, export 0.5.5 = game 0.5.5h |
+| [grindinggear/poe2-skilltree-export](https://github.com/grindinggear/poe2-skilltree-export) — `data.json` | official | `api` (plain HTTPS, CORS `*`, `max-age=300`) | The full passive tree: nodes, stats, coordinates, edges, classes, ascendancies. `assets/*.webp` + `*.json`: node icons, frames and backgrounds, with the same access and CORS | 2026-11-28, export 0.5.5 = game 0.5.5h |
 | [PoE2 patch notes forum](https://www.pathofexile.com/forum/view-forum/2212) | official | `html` (thread titles sit a few lines above `post_date`) | Current game version | 2026-11-28, newest 0.5.5h |
 | [poe2db.tw](https://poe2db.tw/us/) | community DB | `html` | Data extracted from the game client: gem tags, mods | 2026-11-28 |
 | [poe2wiki.net](https://www.poe2wiki.net/) | community wiki | `browser` (Anubis anti-bot page, needs JS) | Mechanics explanations | 2026-11-28 |

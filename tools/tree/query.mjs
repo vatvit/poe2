@@ -120,8 +120,73 @@ export function buildAnswer(tree, answer) {
       hidden: false, nodes: hits.map((n) => ({ ...n, why: '', for: null, onlyWith: null, needs: '' })) });
   }
   for (const t of tiers) t.nodes.sort(byTypeThenName);
-  return { label: answer.title, question: answer.question, summary: answer.summary || [], kinds: answer.kinds || [], tiers,
+  return { label: answer.title, question: answer.question, summary: answer.summary || [], kinds: answer.kinds || [],
+    map: answer.map || null, reach: answer.reach || [], problems: mapProblems(answer), tiers,
     total: tiers.reduce((s, t) => s + t.nodes.length, 0), missing, duplicates };
+}
+
+/** Kind ids used as leaves of the relations map (depth-first order). */
+function mapKinds(box) {
+  return box ? [...(box.kind ? [box.kind] : []), ...(box.children || []).flatMap(mapKinds)] : [];
+}
+
+/** A set of kind ids as a stable key, in the answer's kinds order: "companion+reviving". */
+const setKey = (ids, kinds) => kinds.map((k) => k.id).filter((id) => ids.includes(id)).join('+');
+
+/**
+ * The relations map, `reach` and `kinds` must agree: every kind on the map, no unknown kind
+ * on it, and a reach row for every kind set a node uses.
+ */
+export function mapProblems(answer) {
+  const kinds = answer.kinds || [], ids = kinds.map((k) => k.id), problems = [];
+  if (answer.map) {
+    const onMap = mapKinds(answer.map);
+    problems.push(...ids.filter((k) => !onMap.includes(k)).map((k) => `kind "${k}" is not in the map`),
+      ...onMap.filter((k) => !ids.includes(k)).map((k) => `map kind "${k}" is not in kinds`));
+  }
+  if (answer.reach) {
+    const rows = new Set(answer.reach.map((r) => setKey(r.kinds, kinds)));
+    const used = new Set(answer.groups.flatMap((g) => Object.values(g.nodes)
+      .map((v) => (typeof v === 'object' && v.for) || g.for || []).filter((f) => f.length).map((f) => setKey(f, kinds))));
+    problems.push(...[...used].filter((k) => !rows.has(k)).map((k) => `no "reach" row for: ${k}`));
+  }
+  return problems;
+}
+
+// A stat line whose subject is every minion ("Minions deal…", "Your Minions are…", "increased Minion Damage").
+// "Minions Revive…" is not here: it reaches only reviving minions. See docs/game/stat-targets.md.
+const GENERIC_MINION = /^(your )?minions (deal|have|gain|cause|recoup|regenerate|break|are)\b|\bincreased minion (damage|attack speed)\b/i;
+
+/** Passives with a generic Minion line that do not reach every kind: a misclassification. */
+export function kindLint(r) {
+  const all = r.kinds.map((k) => k.id), out = [];
+  for (const t of r.tiers) for (const n of t.nodes) {
+    if (!n.for?.length || all.every((k) => n.for.includes(k))) continue;
+    if (n.stats.some((s) => s.split('\n').some((line) => GENERIC_MINION.test(line.trim())))) {
+      out.push(`${n.name} (id ${n.id}) has a generic Minion line but reaches only ${setKey(n.for, r.kinds)}`);
+    }
+  }
+  return out;
+}
+
+/** `reach` rows with key and n = passives (in shown groups) reaching exactly that kind set. */
+export function reachRows(r, groups) {
+  const f = filterAnswer(r, { kinds: r.kinds.map((k) => k.id), groups });
+  const n = {};
+  for (const t of f.tiers) if (t.shown) for (const x of t.nodes) {
+    if (x.for?.length) { const k = setKey(x.for, r.kinds); n[k] = (n[k] || 0) + 1; }
+  }
+  return (r.reach || []).map((row) => { const key = setKey(row.kinds, r.kinds); return { ...row, key, n: n[key] || 0 }; });
+}
+
+/** Keep only nodes whose kind set is exactly `key` (for previewing one reach row). */
+export function onlySet(r, key) {
+  return { ...r, tiers: r.tiers.map((t) => ({ ...t, nodes: t.nodes.filter((x) => x.for?.length && setKey(x.for, r.kinds) === key) })) };
+}
+
+/** How many passives (in the given shown groups) reach each kind on its own. */
+export function kindCounts(r, groups) {
+  return Object.fromEntries(r.kinds.map((k) => [k.id, filterAnswer(r, { kinds: [k.id], groups }).total]));
 }
 
 /** Default selection of a result: kinds marked default, groups not hidden. */

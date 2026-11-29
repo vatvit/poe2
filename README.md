@@ -18,8 +18,10 @@ your build.
   you, enables them (Spirit, reservation, extra Companions, Presence size), rewards *you*
   for having them, or is a **trap** for a minion build. Look-alikes (totems, shapeshift,
   enemy Beasts) are listed but hidden.
-- **"My build has":** Companions / other reviving minions / Temporary minions. The tree and
-  the list follow your choice, e.g. Known by All (+2 Temporary minions) only shows when you
+- **"Who gets what" map:** Allies ⊃ Minions ⊃ Companions / other reviving minions /
+  Temporary minions, plus a "which words reach whom" table (e.g. Revive/Spirit passives reach
+  Companions and reviving minions, not Temporary ones). Tick the kinds your build has (hover
+  to preview); the tree and the list follow your choice, e.g. Known by All (+2 Temporary minions) only shows when you
   have Temporary minions.
 - **Conditions are checked against your build.** Lifelong Friend ("revive faster if all
   your minions are Companions") is crossed out when you also run other minions.

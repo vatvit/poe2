@@ -28,11 +28,39 @@ description: Where the PoE2 passive tree data comes from, how tools load it, and
   lists the class start nodes. Every other node has:
   - absolute `x`/`y`, `name`, `stats[]`, and `in[]`/`out[]` (node ids);
   - flags: `isKeystone`, `isNotable`, `isMastery`, `isJewelSocket`, `ascendancyId`,
-    `isAscendancyStart`, `classStartIndex`.
-- `edges`: `[{from, to}]`. There are no orbit-radius constants, so connections drawn
-  between nodes are straight lines.
+    `isAscendancyStart`, `classStartIndex`;
+  - `icon`: an art path, e.g. `Art/2DArt/SkillIcons/passives/damage.png`, empty for some
+    ascendancy nodes. See [node art](#node-art-sprite-sheets);
+  - `group`, `orbit`, `orbitIndex`: the node's place on its group's orbits.
+- `edges`: `[{from, to}]`. There are orbit indices but no orbit-radius constants, so
+  connections drawn between nodes are straight lines (POE2-004).
 - `classes[]`: `name`, `base_str/dex/int`, `ascendancies[]`. Four classes (Marauder,
   Duelist, Shadow, Templar) have no ascendancies (inferred: not playable in PoE2 yet).
+
+## Node art (sprite sheets)
+
+Checked 2026-11-29 on export `main` (0.5.5). Used by the tree viewer since POE2-005.
+
+- The export repo's `assets/` folder holds sprite sheets: `<name>.webp` plus an atlas
+  `<name>.json` = `{frames: {"<key>": {frame: {x, y, w, h}}}, meta: {image, scale, size}}`.
+  They load live from the same commit as `data.json`, with the same CORS `*`, so there's no
+  local copy.
+- **Icons:** `skills` (coloured) and `skills-disabled` (greyed). The key is
+  `<size><State>:<icon>`. `<size>` is `keystone` / `notable` / `normal` (everything else,
+  jewel sockets and class starts included), and `<State>` is `Active` in `skills` and
+  `Inactive` in `skills-disabled`. Icon sizes: normal 34, notable 49, keystone 68 px.
+- **No icon** (drawn as a plain circle): all 368 masteries (their `icon` isn't in any
+  sheet; `activeEffectImage` points to the large `mastery-effect-*` background art), and the
+  241 nodes with an empty `icon` (ascendancy smalls and starts, 1 jewel socket).
+- **Frames:** `frame`, key `frame:<name>`. Unallocated / allocated:
+  `PSSkillFrame` / `PSSkillFrameActive` (small, 51 px), `NotableFrame{Unallocated,Allocated}`
+  (76), `KeystoneFrame…` (109×111), `JewelFrame…` (76), `AscendancyFrameNormal…` (80),
+  `AscendancyFrameNotable…` (103×102), `AscendancyStartNode` (45). Class starts have no frame.
+- **Size on the tree (inferred):** atlas pixels ≈ tree units. The sheets are pre-scaled
+  (`meta.scale` 0.5), and the frame sizes match node spacing (the closest nodes on an orbit
+  are 85 units apart) and the circle radii the viewer already used.
+- Not used yet: `group-background`, `background-<class>`, `jewel`, `jewel-radius`,
+  `mastery-effect-*`, `line`.
 
 ## Keyword tags in stats
 

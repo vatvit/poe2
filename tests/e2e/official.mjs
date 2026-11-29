@@ -1,0 +1,52 @@
+// Shared E2E helpers: fake the official export (tests never touch the network) and read canvas pixels.
+// TODO(POE2-007): tests/e2e/tree.spec.mjs still has its own copy of routeOfficial / pixelsNear.
+import { readFileSync } from 'node:fs';
+import { deflateSync } from 'node:zlib';
+
+export const FIXTURE = readFileSync(new URL('../fixtures/tree-mini.json', import.meta.url), 'utf8');
+export const COMMIT = JSON.stringify({ sha: 'abcdef1234567890', commit: { message: '0.5.5\n\nfake commit body' } });
+const CORS = { 'access-control-allow-origin': '*' };
+
+/**
+ * Official URLs → fakes: data.json → `tree` (the fixture by default), commits API → fake commit,
+ * `assets/<file>` → `assets[file]` ({body, contentType}) or 404.
+ */
+export async function routeOfficial(page, { tree = FIXTURE, assets = {} } = {}) {
+  await page.route('https://raw.githubusercontent.com/**', (r) => {
+    const url = r.request().url();
+    if (url.endsWith('/data.json')) return r.fulfill({ status: 200, contentType: 'application/json', body: tree, headers: CORS });
+    const a = assets[url.split('/assets/')[1]];
+    return a ? r.fulfill({ status: 200, ...a, headers: CORS }) : r.fulfill({ status: 404, body: 'nope', headers: CORS });
+  });
+  await page.route('https://api.github.com/**', (r) =>
+    r.fulfill({ status: 200, contentType: 'application/json', body: COMMIT, headers: CORS }));
+}
+
+/** Count canvas pixels close to an RGB hex colour. */
+export async function pixelsNear(page, hex, tol = 40) {
+  return page.$eval('#tree', (c, [hex, tol]) => {
+    const [R, G, B] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    let n = 0;
+    for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - R) + Math.abs(d[i + 1] - G) + Math.abs(d[i + 2] - B) < tol) n++;
+    return n;
+  }, [hex, tol]);
+}
+
+const CRC = new Int32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c; });
+const crc32 = (buf) => { let c = -1; for (const b of buf) c = CRC[(c ^ b) & 0xff] ^ (c >>> 8); return (c ^ -1) >>> 0; };
+function chunk(type, data) {
+  const len = Buffer.alloc(4); len.writeUInt32BE(data.length);
+  const td = Buffer.concat([Buffer.from(type, 'ascii'), data]);
+  const crc = Buffer.alloc(4); crc.writeUInt32BE(crc32(td));
+  return Buffer.concat([len, td, crc]);
+}
+/** A w×h PNG filled with one RGBA colour, e.g. [255, 0, 255, 255]. Stands in for a sprite sheet. */
+export function solidPng(w, h, rgba) {
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4);
+  ihdr[8] = 8; ihdr[9] = 6; // 8-bit RGBA
+  const row = Buffer.concat([Buffer.from([0]), Buffer.from(Array.from({ length: w }, () => rgba).flat())]);
+  const raw = Buffer.concat(Array.from({ length: h }, () => row));
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
+}

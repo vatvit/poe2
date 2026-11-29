@@ -9,7 +9,13 @@ export function checkRef(ref) {
 }
 
 export const dataUrl = (ref = 'main') => `https://raw.githubusercontent.com/${REPO}/${checkRef(ref)}/data.json`;
-export const commitApi = (ref = 'main') => `https://api.github.com/repos/${REPO}/commits/${checkRef(ref)}`;
+const ASSET_RE = /^[a-z][a-z-]{0,40}\.(json|webp)$/;
+/** A sprite sheet or its atlas in the export's assets/ folder (docs/game/passive-tree-data.md#node-art-sprite-sheets). */
+export function assetUrl(ref, file) {
+  if (!ASSET_RE.test(file)) throw new Error(`invalid asset: ${file}`);
+  return `https://raw.githubusercontent.com/${REPO}/${checkRef(ref)}/assets/${file}`;
+}
+export const commitApi =(ref = 'main') => `https://api.github.com/repos/${REPO}/commits/${checkRef(ref)}`;
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,59}$/;
 /** Claude's analysed answers live next to the page: tools/tree/answers/<slug>.json */

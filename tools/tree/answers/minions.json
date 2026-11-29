@@ -5,7 +5,7 @@
  "analysed": "2026-11-29",
  "exportVersion": "0.5.5",
  "summary": [
-  "Tick what your build has under \"My build has\"; the tree and the list follow. ⚠ marks a passive your build breaks.",
+  "Tick what your build has on the \"Who gets what\" map (hover a box to preview it); the tree and the list follow. ⚠ marks a passive your build breaks.",
   "Companion core: Trusted Kinship (two Companions) + Wild Protector (an extra Bear outside the limit) + The Catha's Balance (weapon damage to Companions).",
   "Inspiring Ally makes Companion-damage increases apply to you too: key for a hybrid build.",
   "Generic \"Minion\" passives reach all three kinds; revive passives only Companions and reviving minions; Known by All, Expendable Army and Minion Duration only Temporary minions.",
@@ -31,6 +31,106 @@
    "label": "Temporary minions",
    "short": "T",
    "default": true
+  }
+ ],
+ "map": {
+  "label": "Allies",
+  "words": [
+   "Allies",
+   "Ally",
+   "Allied"
+  ],
+  "note": "anything fighting alongside you with its own stats; ally passives reach them only while they are in your Presence",
+  "children": [
+   {
+    "label": "Other players",
+    "note": "in a party"
+   },
+   {
+    "label": "Totems",
+    "words": [
+     "Totem"
+    ],
+    "note": "NOT minions: Minion and Companion passives never reach them"
+   },
+   {
+    "label": "Minions",
+    "words": [
+     "Minion",
+     "Minions"
+    ],
+    "note": "everything you summon",
+    "children": [
+     {
+      "kind": "companion",
+      "words": [
+       "Companion",
+       "Companions"
+      ],
+      "note": "your special pet: usually one (two with Trusted Kinship). Wolf, Raven, Hyenas, Rhoa, Bear Spirit, tamed Beast, Mercenary… Revives and costs Spirit."
+     },
+     {
+      "kind": "reviving",
+      "note": "summons that revive and reserve Spirit, e.g. Skeletal Warriors"
+     },
+     {
+      "kind": "temporary",
+      "words": [
+       "Temporary Minion"
+      ],
+      "note": "short-lived: no revive, cost Mana or Ward instead of Spirit, have a duration. E.g. Raise Zombie, Wardbound Minions"
+     }
+    ]
+   }
+  ]
+ },
+ "reach": [
+  {
+   "kinds": [
+    "companion",
+    "reviving",
+    "temporary"
+   ],
+   "words": [
+    "Minion",
+    "Minions",
+    "Allies in your Presence"
+   ],
+   "note": "generic minion passives: every minion gets them"
+  },
+  {
+   "kinds": [
+    "companion"
+   ],
+   "words": [
+    "Companion",
+    "Companions"
+   ],
+   "note": "only your pet"
+  },
+  {
+   "kinds": [
+    "companion",
+    "reviving"
+   ],
+   "words": [
+    "Revive",
+    "Reviving",
+    "Persistent",
+    "Spirit",
+    "reservation"
+   ],
+   "note": "minions that revive and cost Spirit"
+  },
+  {
+   "kinds": [
+    "temporary"
+   ],
+   "words": [
+    "Temporary Minion",
+    "Minion Duration"
+   ],
+   "note": "only short-lived minions"
   }
  ],
  "groups": [
@@ -504,11 +604,7 @@
     "61992": "mastery: effects not in the official export, check in game",
     "20558": "",
     "35560": {
-     "why": "scales with different persistent minion types: 2 Companions via Trusted Kinship count",
-     "for": [
-      "companion",
-      "reviving"
-     ],
+     "why": "all minions with a Command skill; the bonus grows per Persistent minion type near you",
      "needs": "a Command skill"
     },
     "48565": "+20% minion damage (and yours)",
@@ -522,11 +618,7 @@
     "21164": "",
     "53910": "minions recoup and gain chaos, but YOU lose life and resistances",
     "64139": {
-     "why": "scales with different persistent minion types: 2 Companions via Trusted Kinship count",
-     "for": [
-      "companion",
-      "reviving"
-     ],
+     "why": "all minions with a Command skill; the bonus grows per Persistent minion type near you",
      "needs": "a Command skill"
     },
     "41905": {
@@ -571,11 +663,7 @@
     "20388": "",
     "55180": "",
     "21251": {
-     "why": "Command skill use can revive a permanent minion",
-     "for": [
-      "companion",
-      "reviving"
-     ],
+     "why": "Puppet Master stacks buff every minion's Command skills; the revive part only helps reviving minions",
      "needs": "a Command skill"
     },
     "38972": {
@@ -710,13 +798,7 @@
     "10055": "",
     "56956": "",
     "54632": "",
-    "15358": {
-     "why": "faster revive: only minions that revive",
-     "for": [
-      "companion",
-      "reviving"
-     ]
-    },
+    "15358": "life: every minion; the revive part only helps reviving minions",
     "18245": "",
     "14575": "",
     "63926": "",
@@ -1010,7 +1092,14 @@
       "temporary"
      ]
     },
-    "54814": "more Spirit: room for Companions and reviving minions",
+    "54814": {
+     "why": "Presence size helps every minion; the Spirit part only helps reviving minions",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
     "16204": "more Spirit: room for Companions and reviving minions",
     "48734": {
      "why": "larger Presence keeps minions inside it, so \"near you\" buffs stay up",
@@ -1323,7 +1412,14 @@
      ]
     },
     "41076": "you have NO Spirit, so no Companion",
-    "46365": "gigantic minions, but 25% reduced minion reservation efficiency",
+    "46365": {
+     "why": "Gigantic: every minion; −25% minion reservation hurts only Spirit-reserving minions",
+     "for": [
+      "companion",
+      "reviving",
+      "temporary"
+     ]
+    },
     "12964": {
      "why": "your auras stop affecting allies, so your Companion loses them",
      "for": [

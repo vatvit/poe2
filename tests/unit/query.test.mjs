@@ -69,7 +69,7 @@ test('resolveQuery rejects an empty query', () => {
 });
 
 // ---- answers: Claude's analysed classification, shown by ?answer=<slug>
-import { buildAnswer, collapseRows, defaultSelection, filterAnswer, pickList } from '../../tools/tree/query.mjs';
+import { buildAnswer, collapseRows, defaultSelection, filterAnswer, kindCounts, kindLint, mapProblems, pickList, reachRows } from '../../tools/tree/query.mjs';
 import { answerUrl } from '../../tools/tree/source.mjs';
 
 const answer = JSON.parse(readFileSync(new URL('../fixtures/answer-mini.json', import.meta.url)));
@@ -147,6 +147,50 @@ test('collapseRows merges identical nodes and keeps all their ids', () => {
   const n = (id, name, why = '') => ({ id, name, type: 'small', stats: ['s'], why, for: null, needs: '', status: 'on' });
   const rows = collapseRows([n('1', 'Minion Damage'), n('2', 'Minion Life'), n('3', 'Minion Damage'), n('4', 'Minion Damage', 'other')]);
   assert.deepEqual(rows.map((r) => [r.name, r.ids]), [['Minion Damage', ['1', '3']], ['Minion Life', ['2']], ['Minion Damage', ['4']]]);
+});
+
+test('mapProblems: the relations map and the kinds must agree', () => {
+  assert.deepEqual(mapProblems(answer), []);
+  const noTemp = structuredClone(answer);
+  noTemp.map.children.find((c) => c.label === 'Minions').children.pop();
+  assert.deepEqual(mapProblems(noTemp), ['kind "temporary" is not in the map']);
+  const extra = structuredClone(answer);
+  extra.map.children.push({ kind: 'pet' });
+  assert.deepEqual(mapProblems(extra), ['map kind "pet" is not in kinds']);
+  assert.deepEqual(mapProblems({ ...answer, map: undefined }), [], 'no map, nothing to check');
+});
+
+test('buildAnswer carries the map and its problems', () => {
+  const a = buildAnswer(tree, answer);
+  assert.equal(a.map.label, 'Allies');
+  assert.deepEqual(a.problems, []);
+});
+
+test('kindCounts: passives reaching each kind, in the shown groups', () => {
+  const a = buildAnswer(tree, answer);
+  assert.deepEqual(kindCounts(a, defaultSelection(a).groups), { companion: 6, reviving: 4, temporary: 5 });
+  assert.deepEqual(kindCounts(a, ['trap']), { companion: 0, reviving: 0, temporary: 1 });
+});
+
+test('mapProblems: every kind set used by a node needs a reach row', () => {
+  const noRow = structuredClone(answer);
+  noRow.reach = noRow.reach.filter((r) => r.kinds.join() !== 'temporary');
+  assert.deepEqual(mapProblems(noRow), ['no "reach" row for: temporary']);
+});
+
+test('reachRows: passives with exactly each kind set, in the shown groups', () => {
+  const a = buildAnswer(tree, answer);
+  assert.deepEqual(reachRows(a, defaultSelection(a).groups).map((r) => [r.key, r.n]),
+    [['companion+reviving+temporary', 3], ['companion', 2], ['temporary', 1]]);
+  assert.deepEqual(reachRows(a, ['buff']).map((r) => r.n), [1, 2, 0]);
+});
+
+test('kindLint: a passive with a generic "Minions …" line must reach every minion kind', () => {
+  assert.deepEqual(kindLint(buildAnswer(tree, answer)), []);
+  const narrow = structuredClone(answer);
+  narrow.groups[1].nodes['20'] = { why: '', for: ['companion', 'reviving'] };   // "Minions have 12% increased maximum Life"
+  assert.deepEqual(kindLint(buildAnswer(tree, narrow)),
+    ['Minion Life (id 20) has a generic Minion line but reaches only companion+reviving']);
 });
 
 test('answerUrl accepts slugs only', () => {
