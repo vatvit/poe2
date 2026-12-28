@@ -150,3 +150,12 @@ test('collapseRows merges identical nodes and keeps all their ids', () => {
   const rows = collapseRows([n('1', 'Minion Damage'), n('2', 'Minion Life'), n('3', 'Minion Damage'), n('4', 'Minion Damage', 'y')]);
   assert.deepEqual(rows.map((x) => [x.name, x.ids]), [['Minion Damage', ['1', '3']], ['Minion Life', ['2']], ['Minion Damage', ['4']]]);
 });
+
+test('buildView: a node whose stats are only in its options is classified; blank lines are not stat lines', () => {
+  const t = structuredClone(tree);
+  t.nodes['41'] = { ...t.nodes['41'], stats: [], variantEffects: [{ effect: 900 }] };
+  t.skillOverrides = { 900: { name: 'Pick', stats: ['+5 to [Strength]\n\n[Minion|Minions] deal 10% more Damage'] } };
+  const v = buildView(t, kb);
+  assert.deepEqual(v.nodes.find((n) => n.id === '41').keys.who, ['you', 'minions']);
+  assert.ok(!v.unknownLines.includes(''));
+});

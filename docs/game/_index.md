@@ -14,8 +14,9 @@ description: PoE2 game facts — mechanics and data, each sourced and versioned.
 - [`archon-buffs.md`](archon-buffs.md) — What Archon buffs are, what Archon of Undeath gives, and the tree lines that change Archon buffs.
 - [`bleeding.md`](bleeding.md) — How Bleeding is inflicted and how strong it is, which hits can cause it (spells too), and why your "on Hit" chance does not reach your minions.
 - [`companions.md`](companions.md) — How Companions work and an analysed map of which passives really help them, which help you, and which are traps.
+- [`desecration.md`](desecration.md) — Desecrated modifiers of the three Abyssal lords (Amanamu, Kurgal, Ulaman) — each lord has his own mod pool; which of them raise skill levels for minions.
 - [`named-mechanics.md`](named-mechanics.md) — The real effect behind the named mechanics on the passive tree (charges, Rage, Tailwind, Intimidate …), checked on poe2db, and how each is classified.
 - [`passive-tree-data.md`](passive-tree-data.md) — Where the PoE2 passive tree data comes from, how tools load it, and the fields we rely on.
 - [`stat-effects.md`](stat-effects.md) — The rules used to classify every passive stat line by "who gets it" and "what it improves" (the whole-tree view's knowledge base).
-- [`stat-targets.md`](stat-targets.md) — The terms the passive tree uses for whom a stat affects (Minion, Companion, Reviving, Temporary, Allies, Offering, Totem), how they nest, and the tag counts in export 0.5.5.
+- [`stat-targets.md`](stat-targets.md) — The terms the passive tree uses for whom a stat affects (Minion, Companion, Reviving, Temporary, Allies, Offering, Totem), how they nest, and the tag counts in export 1.0.1.
 <!-- AUTO-INDEX:END -->

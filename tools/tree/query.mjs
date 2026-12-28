@@ -38,11 +38,22 @@ export function cleanStat(s) {
   return s.replace(/\[([^\]|]+)\|([^\]]+)\]/g, '$2').replace(/\[([^\]|]+)\]/g, '$1');
 }
 
+/** The options of a node that offers a choice: `[{name, stats}]`; the export keeps them in `skillOverrides`. */
+export function nodeOptions(n, tree) {
+  return (n.variantEffects || []).map((v) => {
+    const o = tree.skillOverrides?.[v.effect];
+    return { name: o?.name || '', stats: (o?.stats || v.stats || []).filter((s) => !n.stats?.includes(s)) };
+  });
+}
+
+/** Every raw stat of a node: its own, then those of its options, each once. */
+export const nodeStats = (n, tree) => [...new Set([...(n.stats || []), ...nodeOptions(n, tree).flatMap((o) => o.stats)])];
+
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-function matches(node, rule) {
-  if (rule.any) return rule.any.some((r) => matches(node, r));
-  const stats = node.stats || [];
+function matches(node, rule, tree) {
+  if (rule.any) return rule.any.some((r) => matches(node, r, tree));
+  const stats = nodeStats(node, tree);
   if (rule.tag) {
     // exact tag name: [Minion] or [Minion|…], but not [TemporaryMinion…] or [MinionDeath…]
     const re = new RegExp(`\\[${escapeRe(rule.tag)}(\\||\\])`, 'i');
@@ -76,8 +87,8 @@ export function runQuery(tree, q) {
   const preset = typeof q === 'string' ? resolveQuery(q) : q;
   const tiers = preset.tiers.map((t, i) => ({ key: String(i), ...t, nodes: [] }));
   for (const [id, n] of realNodes(tree)) {
-    const tier = tiers.find((t) => matches(n, t.rule));
-    if (tier) tier.nodes.push({ id, name: n.name, type: nodeType(n), stats: (n.stats || []).map(cleanStat) });
+    const tier = tiers.find((t) => matches(n, t.rule, tree));
+    if (tier) tier.nodes.push({ id, name: n.name, type: nodeType(n), stats: nodeStats(n, tree).map(cleanStat) });
   }
   for (const t of tiers) t.nodes.sort(byTypeThenName);
   return { label: preset.label, tiers, total: tiers.reduce((s, t) => s + t.nodes.length, 0) };

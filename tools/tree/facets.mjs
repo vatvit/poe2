@@ -1,7 +1,7 @@
 // The filter page's core (docs/tools/tree-facets.md): the stat-line knowledge base over the
 // whole tree, nested values, filter, colours, counts, URL state. Pure functions, no DOM, no
 // network; used by the page (app.mjs) and the CLI (cli.mjs), so both always agree.
-import { byTypeThenName, cleanStat, nodeType, realNodes } from './query.mjs';
+import { byTypeThenName, cleanStat, nodeStats, nodeType, realNodes } from './query.mjs';
 import { isPlaceholderNode } from './backgrounds.mjs';
 
 /** A line the knowledge base doesn't know (a new patch): the "?" row, white (reserved), added to every facet. */
@@ -49,9 +49,10 @@ export function buildView(tree, kb) {
   const placeholder = isPlaceholderNode(tree);
   const nodes = [], unknownLines = new Set();
   for (const [id, n] of realNodes(tree)) {
-    if (!n.stats?.length || placeholder(n)) continue;
+    const stats = nodeStats(n, tree).map(cleanStat);
+    if (!stats.length || placeholder(n)) continue;
     const seen = new Set(), lines = [];
-    for (const raw of n.stats.flatMap((s) => cleanStat(s).split('\n'))) {
+    for (const raw of stats.flatMap((s) => s.split('\n')).filter((s) => s.trim())) {
       const t = lineTemplate(raw), line = kb.lines[t];
       if (!line) unknownLines.add(t);
       const l = line ? Object.fromEntries(facets.map((f) => [f.key, line[f.key] || []])) : unknown;
@@ -59,7 +60,7 @@ export function buildView(tree, kb) {
       if (!seen.has(k)) { seen.add(k); lines.push(l); }
     }
     const keys = Object.fromEntries(facets.map((f) => [f.key, [...new Set(lines.flatMap((l) => l[f.key]))]]));
-    nodes.push({ id, name: n.name, type: nodeType(n), stats: n.stats.map(cleanStat), lines, keys });
+    nodes.push({ id, name: n.name, type: nodeType(n), stats, lines, keys });
   }
   if (unknownLines.size) for (const f of facets) f.entries.push({ ...UNCLASSIFIED, leaves: ['?'] });
   nodes.sort(byTypeThenName);

@@ -1,6 +1,6 @@
 // Page wiring: URL params, filter tables, side panel. Logic lives in facets.mjs / query.mjs; drawing in render.mjs.
 // One filter page over the whole tree (docs/tools/tree-facets.md). No keyword search on the page: docs/tools/passive-tree-viewer.md.
-import { cleanStat, nodeType } from './query.mjs';
+import { cleanStat, nodeOptions, nodeType } from './query.mjs';
 import { buildView, collapseRows, emptySelection, filterView, rowState, selectionFromUrl, selectionToUrl, tickRow } from './facets.mjs';
 import { KB_URL, checkRef, loadTree, loadVersion } from './source.mjs';
 import { TreeView } from './render.mjs';
@@ -22,10 +22,12 @@ function showError(msg) {
 
 function nodeHtml(id) {
   const n = tree.nodes[id];
-  const stats = (n.stats || []).map((s) => `<li>${esc(cleanStat(s))}</li>`).join('');
+  const items = (list) => list.map((s) => `<li>${esc(cleanStat(s))}</li>`).join('');
+  const stats = items(n.stats || []);
+  const options = nodeOptions(n, tree).map((o) => `<p class="muted">Choice: ${esc(o.name)}</p><ul>${items(o.stats)}</ul>`).join('');
   const w = why.get(id);
   return `<h3>${esc(n.name)}</h3><div class="type">${esc(nodeType(n))}${n.ascendancyId ? ` · ${esc(n.ascendancyId)}` : ''}</div>`
-    + (stats ? `<ul>${stats}</ul>` : '<p class="muted">no stats</p>')
+    + (stats ? `<ul>${stats}</ul>` : options ? '' : '<p class="muted">no stats</p>') + options
     + (w ? `<div class="why">${esc(w.group)}</div>` : '');
 }
 

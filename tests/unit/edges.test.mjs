@@ -1,7 +1,7 @@
 // POE2-004: which connections are arcs, and how (docs/game/passive-tree-data.md#connections-arcs-and-lines).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { edgeArc } from '../../tools/tree/edges.mjs';
+import { edgeArc, treeEdges } from '../../tools/tree/edges.mjs';
 
 const GROUPS = { 7: { x: 0, y: 500 } };
 const A = { x: -500, y: 0, group: 7, orbit: 2 };
@@ -38,4 +38,19 @@ test('edgeArc: straight line (null) otherwise', () => {
   assert.equal(edgeArc({}, A, { ...B, group: 8 }, GROUPS), null, 'different groups');
   assert.equal(edgeArc({}, A, { ...B, orbit: 3 }, GROUPS), null, 'different orbits');
   assert.equal(edgeArc({}, A, B, {}), null, 'unknown group');
+});
+
+test('treeEdges: since 1.0.0 the links are each node\'s `out`, their arc data in its `connections`', () => {
+  const nodes = {
+    root: { out: ['1'] },
+    1: { out: ['2', '3'], connections: [{ to: '3', orbit: 8, orbitX: 5, orbitY: 6 }] },
+    2: { out: [] }, 3: { out: [] },
+  };
+  assert.deepEqual(treeEdges({ nodes }), [
+    { from: '1', to: '2' }, { from: '1', to: '3', orbit: 8, orbitX: 5, orbitY: 6 }, { from: 'root', to: '1' }]);
+});
+
+test('treeEdges: an older export (?ref=) still carries the list itself', () => {
+  const edges = [{ from: 1, to: 2 }];
+  assert.equal(treeEdges({ nodes: { 1: { out: ['9'] } }, edges }), edges);
 });

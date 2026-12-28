@@ -1,6 +1,18 @@
 // How a connection is drawn: an arc where the game curves it, else a straight line. Pure.
 // Rules: docs/game/passive-tree-data.md#connections-arcs-and-lines (POE2-004).
 
+/**
+ * Every connection as `{from, to, orbit?, orbitX?, orbitY?}`. Since export 1.0.0 the links are each
+ * node's `out` and their arc data its `connections`; older exports (?ref=) carry the list as `edges`.
+ */
+export function treeEdges(tree) {
+  if (tree.edges) return tree.edges;
+  return Object.entries(tree.nodes).flatMap(([from, n]) => {
+    const arcs = new Map((n.connections || []).map((c) => [c.to, c]));
+    return (n.out || []).map((to) => ({ from, to, ...arcs.get(to) }));
+  });
+}
+
 /** The arc's centre: the edge's own (orbitX, orbitY), or the group centre for two nodes on one orbit. */
 function arcCentre(edge, a, b, groups) {
   if (edge.orbitX !== undefined && edge.orbitY !== undefined) return { x: edge.orbitX, y: edge.orbitY };

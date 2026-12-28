@@ -35,7 +35,7 @@ effects.md).
 The tree comes **live** from Grinding Gear Games' official export,
 [grindinggear/poe2-skilltree-export](https://github.com/grindinggear/poe2-skilltree-export).
 Nothing is copied into this repo. The stat-line knowledge base pins the export version it
-was classified against (currently 0.5.5). Mechanics are cross-checked with
+was classified against (currently 1.0.1). Mechanics are cross-checked with
 [poe2db.tw](https://poe2db.tw) and [poe2wiki.net](https://www.poe2wiki.net); see
 [docs/sources.md](docs/sources.md).
 

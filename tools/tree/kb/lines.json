@@ -1,6 +1,6 @@
 {
- "ref": "bd87e6512c",
- "classified": "2026-11-29",
+ "ref": "1a72b08b75",
+ "classified": "2026-12-28",
  "colourBy": "effect",
  "facets": [
   {
@@ -209,6 +209,12 @@
      "note": "Stopping or slowing enemies: stun, daze, pin, immobilise, slow, hinder, maim, knockback."
     },
     {
+     "id": "rage",
+     "label": "Rage",
+     "colour": "#ff4dd2",
+     "note": "Gaining Rage, maximum Rage, slower Rage loss, and bonuses per Rage."
+    },
+    {
      "id": "other",
      "label": "other",
      "colour": "#6f7682",
@@ -274,6 +280,38 @@
     "other"
    ]
   },
+  "#% Increased Blind Effect per Darkness spent in the last # seconds up to #%": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "#% Increased Chaos Damage per Darkness spent in the last # seconds up to #%": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "chaos"
+   ]
+  },
+  "#% Surpassing Chance for Fissures to Branch an additional time": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee"
+   ]
+  },
+  "#% Surpassing Chance to create an additional Fissure": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee"
+   ]
+  },
   "#% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill": {
    "who": [
     "you",
@@ -282,6 +320,38 @@
    "effect": [
     "speed",
     "damage"
+   ]
+  },
+  "#% Surpassing chance for Mace Slam Skills you use yourself to cause an Aftershock": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "mace"
+   ]
+  },
+  "#% Surpassing chance for Shapeshift Slam Skills you use yourself to cause an Aftershock": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee"
+   ]
+  },
+  "#% Surpassing chance for Slam Skills to cause an Aftershock": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee"
+   ]
+  },
+  "#% Surpassing chance for Slam Skills you use yourself to cause an Aftershock": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee"
    ]
   },
   "#% Surpassing chance per enemy Power to gain Mountain's Teachings on Immobilising an enemy, up to a maximum of #": {
@@ -295,22 +365,33 @@
     "defence"
    ]
   },
-  "#% chance for Attack Hits to apply Incision": {
+  "#% Surpassing chance per monster Power for Freeze you inflict to be Consumable +# time before being removed": {
    "who": [
     "you"
    ],
    "effect": [
+    "ailments",
+    "elemental"
+   ]
+  },
+  "#% Surpassing chance to extract an additional Impale": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "physical",
     "melee",
     "ranged"
    ]
   },
-  "#% chance for Attack Hits to apply ten Incision": {
+  "#% chance for Attacks to Maim on Hit against Bleeding Enemies": {
    "who": [
     "you"
    ],
    "effect": [
     "melee",
-    "ranged"
+    "ranged",
+    "control"
    ]
   },
   "#% chance for Attacks to Maim on Hit against Poisoned Enemies": {
@@ -390,14 +471,6 @@
     "ranged"
    ]
   },
-  "#% chance for Mace Slam Skills you use yourself to cause an additional Aftershock": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "mace"
-   ]
-  },
   "#% chance for Projectiles to Pierce Enemies within #m distance of you": {
    "who": [
     "you"
@@ -412,30 +485,6 @@
    ],
    "effect": [
     "other"
-   ]
-  },
-  "#% chance for Shapeshift Slam Skills you use yourself to cause an additional Aftershock": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "melee"
-   ]
-  },
-  "#% chance for Slam Skills to cause an additional Aftershock": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "melee"
-   ]
-  },
-  "#% chance for Slam Skills you use yourself to cause an additional Aftershock": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "melee"
    ]
   },
   "#% chance for Spell Skills to fire # additional Projectiles": {
@@ -473,6 +522,14 @@
     "elemental"
    ]
   },
+  "#% chance per Ailment on Enemies you kill to gain a Cooldown use of your Traps": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
   "#% chance that if you would gain Endurance Charges, you instead gain up to maximum Endurance Charges": {
    "who": [
     "you"
@@ -504,43 +561,11 @@
    "effect": [
     "melee",
     "ranged",
-    "damage"
-   ]
-  },
-  "#% chance that when Volatility on you explodes, you regain an equivalent amount of Volatility": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "chaos",
-    "physical",
-    "damage"
-   ]
-  },
-  "#% chance to Aggravate Bleeding on targets you Critically Hit with Attacks": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "ailments",
-    "crit",
-    "melee",
-    "physical",
-    "ranged"
+    "damage",
+    "rage"
    ]
   },
   "#% chance to Aggravate Bleeding on targets you Hit with Attacks": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "ailments",
-    "melee",
-    "physical",
-    "ranged"
-   ]
-  },
-  "#% chance to Aggravate Bleeding on targets you Hit with Empowered Attacks": {
    "who": [
     "you"
    ],
@@ -559,36 +584,12 @@
     "defence"
    ]
   },
-  "#% chance to Blind Enemies on Hit": {
+  "#% chance to Avoid being Stunned while Channelling": {
    "who": [
     "you"
    ],
    "effect": [
     "defence"
-   ]
-  },
-  "#% chance to Blind Enemies on Hit with Attacks": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "defence"
-   ]
-  },
-  "#% chance to Daze Enemies whose Hits you Block with a raised Shield": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "defence"
-   ]
-  },
-  "#% chance to Daze on Hit": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "control"
    ]
   },
   "#% chance to Defend with #% of Armour": {
@@ -616,15 +617,6 @@
     "spell"
    ]
   },
-  "#% chance to Impale on Spell Hit": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "physical",
-    "spell"
-   ]
-  },
   "#% chance to Knock Back Bleeding Enemies with Hits": {
    "who": [
     "you"
@@ -632,31 +624,6 @@
    "effect": [
     "ailments",
     "physical"
-   ]
-  },
-  "#% chance to Knock Enemies Back with Hits at Close Range": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "control"
-   ]
-  },
-  "#% chance to Pierce an Enemy": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "ranged"
-   ]
-  },
-  "#% chance to Poison on Hit": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "ailments",
-    "chaos"
    ]
   },
   "#% chance to Poison on Hit against Enemies that are not Poisoned": {
@@ -676,6 +643,25 @@
     "life"
    ]
   },
+  "#% chance to Wither on Hit for # seconds per Necrotic Poison on targets": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "chaos",
+    "damage"
+   ]
+  },
+  "#% chance to Wither on Hit for # seconds with Ambushing Dagger Skills": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "dagger",
+    "chaos",
+    "damage"
+   ]
+  },
   "#% chance to create an additional Remnant": {
    "who": [
     "you"
@@ -686,7 +672,8 @@
   },
   "#% chance to gain Archon of Undeath when you use a Command skill": {
    "who": [
-    "minions"
+    "reviving",
+    "temporary"
    ],
    "effect": [
     "damage"
@@ -701,66 +688,23 @@
     "speed"
    ]
   },
-  "#% chance to gain Volatility on Kill": {
+  "#% chance to gain a Power Charge when your Shades die": {
    "who": [
     "you"
    ],
    "effect": [
-    "chaos",
-    "physical",
-    "damage"
+    "other"
    ]
   },
-  "#% chance to gain Volatility when you are Stunned": {
+  "#% chance to gain a random Elemental Infusion when you use a Mana Flask": {
    "who": [
     "you"
    ],
    "effect": [
-    "chaos",
-    "physical",
-    "damage"
+    "elemental"
    ]
   },
-  "#% chance to inflict Bleeding on Critical Hit": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "ailments",
-    "crit",
-    "physical"
-   ]
-  },
-  "#% chance to inflict Bleeding on Critical Hit with Attacks": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "ailments",
-    "crit",
-    "melee",
-    "physical",
-    "ranged"
-   ]
-  },
-  "#% chance to inflict Bleeding on Hit": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "ailments",
-    "physical"
-   ]
-  },
-  "#% chance to inflict Daze with Hits against Enemies further than #m": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "control"
-   ]
-  },
-  "#% chance to not destroy Corpses when Consuming Corpses": {
+  "#% chance to not destroy Corpses when Consuming them": {
    "who": [
     "you"
    ],
@@ -872,7 +816,8 @@
    "effect": [
     "melee",
     "ranged",
-    "damage"
+    "damage",
+    "rage"
    ]
   },
   "#% increased Accuracy Rating": {
@@ -884,16 +829,7 @@
     "ranged"
    ]
   },
-  "#% increased Accuracy Rating against Rare or Unique Enemies": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "melee",
-    "ranged"
-   ]
-  },
-  "#% increased Accuracy Rating at Close Range": {
+  "#% increased Accuracy Rating if you've used a Life Flask in the past # seconds": {
    "who": [
     "you"
    ],
@@ -935,6 +871,14 @@
    ],
    "effect": [
     "bow"
+   ]
+  },
+  "#% increased Accuracy Rating with Melee Weapons": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee"
    ]
   },
   "#% increased Accuracy Rating with One Handed Melee Weapons": {
@@ -1010,7 +954,7 @@
     "ranged"
    ]
   },
-  "#% increased Area of Effect for Attacks per Enemy you've Ignited in the last # seconds, up to #%": {
+  "#% increased Area of Effect for Attacks per Enemy you've Ignited in the past # seconds, up to #%": {
    "who": [
     "you"
    ],
@@ -1067,6 +1011,14 @@
    "effect": [
     "damage",
     "defence"
+   ]
+  },
+  "#% increased Area of Effect while wielding a Two Handed Melee Weapon": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee"
    ]
   },
   "#% increased Area of Effect while you have Arcane Surge": {
@@ -1165,7 +1117,7 @@
     "defence"
    ]
   },
-  "#% increased Armour if you've consumed an Endurance Charge Recently": {
+  "#% increased Armour if you've consumed an Endurance Charge in the past # seconds": {
    "who": [
     "you"
    ],
@@ -1263,22 +1215,20 @@
     "ranged"
    ]
   },
+  "#% increased Attack Area of Effect while wielding a Quarterstaff": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "quarterstaff"
+   ]
+  },
   "#% increased Attack Cold Damage": {
    "who": [
     "you"
    ],
    "effect": [
     "elemental",
-    "melee",
-    "ranged"
-   ]
-  },
-  "#% increased Attack Critical Hit Chance while Dual Wielding": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit",
     "melee",
     "ranged"
    ]
@@ -1465,37 +1415,7 @@
     "speed"
    ]
   },
-  "#% increased Attack Speed during any Flask Effect": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "melee",
-    "ranged",
-    "speed"
-   ]
-  },
-  "#% increased Attack Speed if you haven't Attacked Recently": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "melee",
-    "ranged",
-    "speed"
-   ]
-  },
   "#% increased Attack Speed if you've been Hit Recently": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "melee",
-    "ranged",
-    "speed"
-   ]
-  },
-  "#% increased Attack Speed if you've dealt a Critical Hit Recently": {
    "who": [
     "you"
    ],
@@ -1525,7 +1445,7 @@
     "speed"
    ]
   },
-  "#% increased Attack Speed per # Accuracy Rating, up to #%": {
+  "#% increased Attack Speed if you've used a Flask in the past # seconds": {
    "who": [
     "you"
    ],
@@ -1535,7 +1455,7 @@
     "speed"
    ]
   },
-  "#% increased Attack Speed per # Dexterity": {
+  "#% increased Attack Speed per # Dexterity, up to a maximum of #%": {
    "who": [
     "you"
    ],
@@ -1545,7 +1465,7 @@
     "speed"
    ]
   },
-  "#% increased Attack Speed per Enemy in Close Range": {
+  "#% increased Attack Speed per Enemy within # metres": {
    "who": [
     "you"
    ],
@@ -1606,6 +1526,16 @@
    ]
   },
   "#% increased Attack Speed while not on Low Mana": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "ranged",
+    "speed"
+   ]
+  },
+  "#% increased Attack Speed while you have a Totem": {
    "who": [
     "you"
    ],
@@ -1707,26 +1637,13 @@
     "sword"
    ]
   },
-  "#% increased Attack and Cast Speed": {
+  "#% increased Attack Speed with Swords per Enemy killed Recently, up to a maximum of #%": {
    "who": [
     "you"
    ],
    "effect": [
-    "melee",
-    "ranged",
-    "speed",
-    "spell"
-   ]
-  },
-  "#% increased Attack and Cast Speed during Effect of any Mana Flask": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "melee",
-    "ranged",
-    "speed",
-    "spell"
+    "sword",
+    "speed"
    ]
   },
   "#% increased Attack and Cast Speed if you've summoned a Totem Recently": {
@@ -1785,15 +1702,6 @@
     "ranged"
    ]
   },
-  "#% increased Ballista Critical Hit Chance": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit",
-    "ranged"
-   ]
-  },
   "#% increased Ballista Immobilisation buildup": {
    "who": [
     "you"
@@ -1819,7 +1727,7 @@
     "physical"
    ]
   },
-  "#% increased Blind Effect": {
+  "#% increased Blind Duration": {
    "who": [
     "you"
    ],
@@ -1827,7 +1735,7 @@
     "defence"
    ]
   },
-  "#% increased Blind duration": {
+  "#% increased Blind Effect": {
    "who": [
     "you"
    ],
@@ -1903,13 +1811,13 @@
     "spell"
    ]
   },
-  "#% increased Cast Speed if you've used a Mana Flask Recently": {
+  "#% increased Cast Speed if you've used a Mana Flask in the past # seconds": {
    "who": [
     "you"
    ],
    "effect": [
-    "speed",
-    "spell"
+    "spell",
+    "speed"
    ]
   },
   "#% increased Cast Speed per Spell Echoed Recently, up to #%": {
@@ -1976,7 +1884,7 @@
     "spell"
    ]
   },
-  "#% increased Chance to Block if you've Blocked with a raised Shield Recently": {
+  "#% increased Chance to Block if you've Blocked a Hit with a Blocking Skill Recently": {
    "who": [
     "you"
    ],
@@ -1992,7 +1900,7 @@
     "chaos"
    ]
   },
-  "#% increased Chaos Damage over Time per Volatility": {
+  "#% increased Chaos Damage over Time per #% Capped Chaos Resistance": {
    "who": [
     "you"
    ],
@@ -2074,6 +1982,14 @@
     "grenade"
    ]
   },
+  "#% increased Cooldown Recovery Rate for throwing Traps": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "speed"
+   ]
+  },
   "#% increased Cost Efficiency": {
    "who": [
     "you"
@@ -2090,6 +2006,14 @@
     "mana"
    ]
   },
+  "#% increased Cost Efficiency of Skills used by Totems": {
+   "who": [
+    "totems"
+   ],
+   "effect": [
+    "mana"
+   ]
+  },
   "#% increased Critical Damage Bonus": {
    "who": [
     "you"
@@ -2099,13 +2023,29 @@
     "damage"
    ]
   },
-  "#% increased Critical Damage Bonus against Enemies that are on Full Life": {
+  "#% increased Critical Damage Bonus after # metres": {
    "who": [
     "you"
    ],
    "effect": [
     "crit",
-    "damage"
+    "ranged"
+   ]
+  },
+  "#% increased Critical Damage Bonus against Bleeding Enemies": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "crit"
+   ]
+  },
+  "#% increased Critical Damage Bonus against Enemies that are on Low Life": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "crit"
    ]
   },
   "#% increased Critical Damage Bonus against Enemies that have exited your Presence Recently": {
@@ -2115,6 +2055,38 @@
    "effect": [
     "crit",
     "damage"
+   ]
+  },
+  "#% increased Critical Damage Bonus against Enemies with Fully Broken Armour": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "crit"
+   ]
+  },
+  "#% increased Critical Damage Bonus against High Alert Enemies": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "crit"
+   ]
+  },
+  "#% increased Critical Damage Bonus against Stunned Enemies": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "crit"
+   ]
+  },
+  "#% increased Critical Damage Bonus against Unique Enemies": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "crit"
    ]
   },
   "#% increased Critical Damage Bonus for Attack Damage": {
@@ -2127,6 +2099,14 @@
     "ranged"
    ]
   },
+  "#% increased Critical Damage Bonus for each Enemy you've Pinned in the past # seconds, up to #%": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "crit"
+   ]
+  },
   "#% increased Critical Damage Bonus if you haven't dealt a Critical Hit Recently": {
    "who": [
     "you"
@@ -2136,22 +2116,12 @@
     "damage"
    ]
   },
-  "#% increased Critical Damage Bonus if you've consumed a Power Charge Recently": {
+  "#% increased Critical Damage Bonus if you've consumed a Power Charge in the past # seconds": {
    "who": [
     "you"
    ],
    "effect": [
-    "crit",
-    "damage"
-   ]
-  },
-  "#% increased Critical Damage Bonus if you've dealt a Non-Critical Hit Recently": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit",
-    "damage"
+    "crit"
    ]
   },
   "#% increased Critical Damage Bonus if you've gained a Power Charge Recently": {
@@ -2163,13 +2133,14 @@
     "damage"
    ]
   },
-  "#% increased Critical Damage Bonus per # current Life": {
+  "#% increased Critical Damage Bonus with Ambushing Skills": {
    "who": [
     "you"
    ],
    "effect": [
     "crit",
-    "damage"
+    "melee",
+    "ranged"
    ]
   },
   "#% increased Critical Damage Bonus with Bows": {
@@ -2197,15 +2168,6 @@
    "effect": [
     "crit",
     "dagger"
-   ]
-  },
-  "#% increased Critical Damage Bonus with Flails": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit",
-    "flail"
    ]
   },
   "#% increased Critical Damage Bonus with One Handed Melee Weapons": {
@@ -2236,6 +2198,14 @@
     "spear"
    ]
   },
+  "#% increased Critical Damage Bonus with Traps": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "crit"
+   ]
+  },
   "#% increased Critical Hit Chance": {
    "who": [
     "you"
@@ -2244,110 +2214,12 @@
     "crit"
    ]
   },
-  "#% increased Critical Hit Chance after # metres": {
+  "#% increased Critical Hit Chance against targets that are on Low Life": {
    "who": [
     "you"
    ],
    "effect": [
     "crit"
-   ]
-  },
-  "#% increased Critical Hit Chance against Bleeding Enemies": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit"
-   ]
-  },
-  "#% increased Critical Hit Chance against Blinded Enemies": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit"
-   ]
-  },
-  "#% increased Critical Hit Chance against Dazed Enemies": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit"
-   ]
-  },
-  "#% increased Critical Hit Chance against Enemies that are affected": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit"
-   ]
-  },
-  "#% increased Critical Hit Chance against Enemies that are on Full Life": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit"
-   ]
-  },
-  "#% increased Critical Hit Chance against Enemies that have entered your Presence Recently": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit"
-   ]
-  },
-  "#% increased Critical Hit Chance against Humanoids": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit"
-   ]
-  },
-  "#% increased Critical Hit Chance against Immobilised enemies": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit"
-   ]
-  },
-  "#% increased Critical Hit Chance against Marked Enemies": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit"
-   ]
-  },
-  "#% increased Critical Hit Chance against Shocked Enemies": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit"
-   ]
-  },
-  "#% increased Critical Hit Chance against enemies with Exposure": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit"
-   ]
-  },
-  "#% increased Critical Hit Chance for Attacks": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit",
-    "melee",
-    "ranged"
    ]
   },
   "#% increased Critical Hit Chance for Spells": {
@@ -2359,73 +2231,6 @@
     "spell"
    ]
   },
-  "#% increased Critical Hit Chance if you have Killed Recently": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit"
-   ]
-  },
-  "#% increased Critical Hit Chance if you have Shapeshifted to an Animal form Recently": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit"
-   ]
-  },
-  "#% increased Critical Hit Chance if you haven't dealt a Critical Hit Recently": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit"
-   ]
-  },
-  "#% increased Critical Hit Chance if you've Triggered a Skill Recently": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit"
-   ]
-  },
-  "#% increased Critical Hit Chance while Shapeshifted": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit"
-   ]
-  },
-  "#% increased Critical Hit Chance with Crossbows": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit",
-    "crossbow"
-   ]
-  },
-  "#% increased Critical Hit Chance with Daggers": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit",
-    "dagger"
-   ]
-  },
-  "#% increased Critical Hit Chance with Flails": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit",
-    "flail"
-   ]
-  },
   "#% increased Critical Hit Chance with One Handed Melee Weapons": {
    "who": [
     "you"
@@ -2433,32 +2238,6 @@
    "effect": [
     "crit",
     "melee"
-   ]
-  },
-  "#% increased Critical Hit Chance with Quarterstaves": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit",
-    "quarterstaff"
-   ]
-  },
-  "#% increased Critical Hit Chance with Spears": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit",
-    "spear"
-   ]
-  },
-  "#% increased Critical Hit Chance with Traps": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit"
    ]
   },
   "#% increased Critical Spell Damage Bonus": {
@@ -2470,12 +2249,13 @@
     "spell"
    ]
   },
-  "#% increased Crossbow Reload Speed": {
+  "#% increased Crossbow Reload speed": {
    "who": [
     "you"
    ],
    "effect": [
-    "crossbow"
+    "crossbow",
+    "speed"
    ]
   },
   "#% increased Culling Strike Threshold": {
@@ -2536,7 +2316,7 @@
     "damage"
    ]
   },
-  "#% increased Damage against Demons": {
+  "#% increased Damage against Enemies with Fully Broken Armour": {
    "who": [
     "you"
    ],
@@ -2544,7 +2324,7 @@
     "damage"
    ]
   },
-  "#% increased Damage against Enemies with Fully Broken Armour": {
+  "#% increased Damage against High Alert Enemies": {
    "who": [
     "you"
    ],
@@ -2568,15 +2348,7 @@
     "damage"
    ]
   },
-  "#% increased Damage during any Flask Effect": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "damage"
-   ]
-  },
-  "#% increased Damage for each Hazard triggered Recently, up to #%": {
+  "#% increased Damage for each Hazard triggered in the last # seconds, up to #%": {
    "who": [
     "you"
    ],
@@ -2616,6 +2388,22 @@
     "damage"
    ]
   },
+  "#% increased Damage if you have used a skill from Ready Stance Recently": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
+  "#% increased Damage if you've Killed Recently": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
   "#% increased Damage if you've Triggered a Skill Recently": {
    "who": [
     "you"
@@ -2624,15 +2412,7 @@
     "damage"
    ]
   },
-  "#% increased Damage if you've consumed a Frenzy Charge Recently": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "damage"
-   ]
-  },
-  "#% increased Damage if you've dealt a Critical Hit Recently": {
+  "#% increased Damage if you've consumed a Frenzy Charge in the past # seconds": {
    "who": [
     "you"
    ],
@@ -2641,6 +2421,38 @@
    ]
   },
   "#% increased Damage if you've dealt a Critical Hit in the past # seconds": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
+  "#% increased Damage if you've inflicted a Damaging Ailment in the past # seconds": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
+  "#% increased Damage if you've killed a Bleeding Enemy Recently": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
+  "#% increased Damage if you've used a Life Flask in the past # seconds": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
+  "#% increased Damage if your Hits have Extracted Impale in the past # seconds": {
    "who": [
     "you"
    ],
@@ -2680,14 +2492,6 @@
     "damage"
    ]
   },
-  "#% increased Damage taken while on Low Life": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "downside"
-   ]
-  },
   "#% increased Damage while Leeching": {
    "who": [
     "you"
@@ -2712,6 +2516,14 @@
     "damage"
    ]
   },
+  "#% increased Damage while a Buried Blade is in your Presence": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
   "#% increased Damage while affected by a Herald": {
    "who": [
     "you"
@@ -2720,7 +2532,7 @@
     "damage"
    ]
   },
-  "#% increased Damage while you have a Totem": {
+  "#% increased Damage while at least # Buried Blades are in your Presence": {
    "who": [
     "you"
    ],
@@ -2742,6 +2554,15 @@
    ],
    "effect": [
     "damage"
+   ]
+  },
+  "#% increased Damage with Ambushing Skills": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "ranged"
    ]
   },
   "#% increased Damage with Axes": {
@@ -2832,14 +2653,6 @@
     "damage"
    ]
   },
-  "#% increased Damage with Hits against Enemies that are on Full Life": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "damage"
-   ]
-  },
   "#% increased Damage with Hits against Enemies that are on Low Life": {
    "who": [
     "you"
@@ -2872,6 +2685,14 @@
     "damage"
    ]
   },
+  "#% increased Damage with Hits against Pinned Enemies": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
   "#% increased Damage with Hits against Rare and Unique Enemies": {
    "who": [
     "you"
@@ -2888,12 +2709,12 @@
     "damage"
    ]
   },
-  "#% increased Damage with Maces": {
+  "#% increased Damage with One Handed Melee Weapons": {
    "who": [
     "you"
    ],
    "effect": [
-    "mace"
+    "melee"
    ]
   },
   "#% increased Damage with One Handed Weapons": {
@@ -2912,6 +2733,22 @@
     "damage"
    ]
   },
+  "#% increased Damage with Shield Skills": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee"
+   ]
+  },
+  "#% increased Damage with Shield Skills per #% Chance to Block Attack Damage": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee"
+   ]
+  },
   "#% increased Damage with Spears": {
    "who": [
     "you"
@@ -2926,6 +2763,14 @@
    ],
    "effect": [
     "sword"
+   ]
+  },
+  "#% increased Damage with Two Handed Melee Weapons": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee"
    ]
   },
   "#% increased Damage with Two Handed Weapons": {
@@ -2952,7 +2797,23 @@
     "control"
    ]
   },
+  "#% increased Decay inflicted": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "chaos"
+   ]
+  },
   "#% increased Deflection Rating": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "#% increased Deflection Rating if you've used a Life Flask in the past # seconds": {
    "who": [
     "you"
    ],
@@ -2984,22 +2845,6 @@
     "melee",
     "ranged",
     "other"
-   ]
-  },
-  "#% increased Duration of Ailments against Enemies with Exposure": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "ailments"
-   ]
-  },
-  "#% increased Duration of Ailments on Beasts": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "ailments"
    ]
   },
   "#% increased Duration of Damaging Ailments on Enemies": {
@@ -3100,6 +2945,16 @@
     "elemental"
    ]
   },
+  "#% increased Electrocution Duration": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "ailments",
+    "control"
+   ]
+  },
   "#% increased Elemental Ailment Application if you have Shapeshifted to an Animal form Recently": {
    "who": [
     "you"
@@ -3157,7 +3012,7 @@
     "elemental"
    ]
   },
-  "#% increased Elemental Damage with Attack Skills during any Flask Effect": {
+  "#% increased Elemental Damage with Attack Skills if you've used a Flask in the past # seconds": {
    "who": [
     "you"
    ],
@@ -3265,6 +3120,14 @@
     "defence"
    ]
   },
+  "#% increased Evasion Rating if Stealth has broken Recently": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
   "#% increased Evasion Rating if you have Hit an Enemy Recently": {
    "who": [
     "you"
@@ -3297,7 +3160,7 @@
     "defence"
    ]
   },
-  "#% increased Evasion Rating if you've consumed a Frenzy Charge Recently": {
+  "#% increased Evasion Rating if you've used a Life Flask in the past # seconds": {
    "who": [
     "you"
    ],
@@ -3377,7 +3240,7 @@
     "elemental"
    ]
   },
-  "#% increased Fire Damage per Endurance Charge consumed Recently": {
+  "#% increased Fire Damage if you've consumed an Endurance Charge in the past # seconds": {
    "who": [
     "you"
    ],
@@ -3411,6 +3274,15 @@
    ]
   },
   "#% increased Flask Charges gained": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "life",
+    "mana"
+   ]
+  },
+  "#% increased Flask Charges gained on kill from High Alert Enemies": {
    "who": [
     "you"
    ],
@@ -3606,12 +3478,22 @@
     "elemental"
    ]
   },
-  "#% increased Immobilisation buildup": {
+  "#% increased Immobilisation Buildup": {
    "who": [
     "you"
    ],
    "effect": [
     "control"
+   ]
+  },
+  "#% increased Immobilisation Buildup with Ambushing Skills": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "control",
+    "melee",
+    "ranged"
    ]
   },
   "#% increased Immobilisation buildup against Constructs": {
@@ -3620,6 +3502,36 @@
    ],
    "effect": [
     "control"
+   ]
+  },
+  "#% increased Impale Magnitude": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "physical",
+    "melee",
+    "ranged"
+   ]
+  },
+  "#% increased Impale Magnitude per Impale you have extracted in the past # seconds, up to #%": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "physical",
+    "melee",
+    "ranged"
+   ]
+  },
+  "#% increased Impale Magnitude per Necrotic Poison on target, up to a maximum of #%": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "physical",
+    "melee",
+    "ranged"
    ]
   },
   "#% increased Intelligence": {
@@ -3735,7 +3647,15 @@
     "life"
    ]
   },
-  "#% increased Life Regeneration rate during Effect of any Life Flask": {
+  "#% increased Life Regeneration rate if you've used a Life Flask in the past # seconds": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "life"
+   ]
+  },
+  "#% increased Life Regeneration rate per Hazard Triggered in the past # seconds, up to #%": {
    "who": [
     "you"
    ],
@@ -3810,6 +3730,14 @@
     "elemental"
    ]
   },
+  "#% increased Lightning Damage while at least # Buried Blades are in your Presence": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental"
+   ]
+  },
   "#% increased Magnitude of Ailments you inflict": {
    "who": [
     "you"
@@ -3826,6 +3754,15 @@
     "ailments"
    ]
   },
+  "#% increased Magnitude of Bleeding for each time you have Hit an Enemy Recently, up to #%": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "physical",
+    "ailments"
+   ]
+  },
   "#% increased Magnitude of Bleeding you inflict": {
    "who": [
     "you"
@@ -3835,22 +3772,13 @@
     "physical"
    ]
   },
-  "#% increased Magnitude of Bleeding you inflict against Enemies affected by Incision": {
+  "#% increased Magnitude of Bleeding you inflict if you have consumed Bleeding Recently": {
    "who": [
     "you"
    ],
    "effect": [
-    "ailments",
-    "physical"
-   ]
-  },
-  "#% increased Magnitude of Bleeding you inflict against Pinned Enemies": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "ailments",
-    "physical"
+    "physical",
+    "ailments"
    ]
   },
   "#% increased Magnitude of Bleeding you inflict with Critical Hits": {
@@ -3872,21 +3800,21 @@
     "elemental"
    ]
   },
+  "#% increased Magnitude of Curses you inflict on targets per Impale on them up to #%": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage",
+    "defence"
+   ]
+  },
   "#% increased Magnitude of Damaging Ailments you inflict": {
    "who": [
     "you"
    ],
    "effect": [
     "ailments"
-   ]
-  },
-  "#% increased Magnitude of Damaging Ailments you inflict with Critical Hits": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "ailments",
-    "crit"
    ]
   },
   "#% increased Magnitude of Daze": {
@@ -3958,6 +3886,15 @@
     "chaos"
    ]
   },
+  "#% increased Magnitude of Poison you inflict per Impale on target": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "chaos",
+    "ailments"
+   ]
+  },
   "#% increased Magnitude of Shock you inflict": {
    "who": [
     "you"
@@ -3965,6 +3902,15 @@
    "effect": [
     "ailments",
     "elemental"
+   ]
+  },
+  "#% increased Magnitude of Shock you inflict per Buried Blade in your Presence": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "ailments"
    ]
   },
   "#% increased Magnitude of Shock you inflict with Critical Hits": {
@@ -3997,7 +3943,15 @@
     "mana"
    ]
   },
-  "#% increased Mana Cost Efficiency of Attacks during any Mana Flask Effect": {
+  "#% increased Mana Cost Efficiency of Attacks if you've": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "mana"
+   ]
+  },
+  "#% increased Mana Cost Efficiency of Channelling Skills": {
    "who": [
     "you"
    ],
@@ -4016,6 +3970,14 @@
   "#% increased Mana Cost Efficiency of Marks": {
    "who": [
     "you"
+   ],
+   "effect": [
+    "mana"
+   ]
+  },
+  "#% increased Mana Cost Efficiency of Skills used by Totems": {
+   "who": [
+    "totems"
    ],
    "effect": [
     "mana"
@@ -4045,7 +4007,7 @@
     "mana"
    ]
   },
-  "#% increased Mana Recovery Rate during Effect of any Mana Flask": {
+  "#% increased Mana Recovery Rate if you've used a Mana Flask in the past # seconds": {
    "who": [
     "you"
    ],
@@ -4133,6 +4095,22 @@
     "mana"
    ]
   },
+  "#% increased Mana Regeneration rate per Hazard Triggered in the past # seconds, up to #%": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "mana"
+   ]
+  },
+  "#% increased Mana Regeneration rate while in Stealth": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "mana"
+   ]
+  },
   "#% increased Maximum Life if you have at least # Red Support Gems Socketed": {
    "who": [
     "you"
@@ -4156,15 +4134,6 @@
    "effect": [
     "melee",
     "speed"
-   ]
-  },
-  "#% increased Melee Critical Hit Chance": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit",
-    "melee"
    ]
   },
   "#% increased Melee Damage": {
@@ -4199,15 +4168,7 @@
     "melee"
    ]
   },
-  "#% increased Melee Damage when on Full Life": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "melee"
-   ]
-  },
-  "#% increased Melee Damage with Hits at Close Range": {
+  "#% increased Melee Damage with Hits on targets within # metres": {
    "who": [
     "you"
    ],
@@ -4245,6 +4206,14 @@
    ],
    "effect": [
     "other"
+   ]
+  },
+  "#% increased Movement Speed Penalty from using Skills while moving": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "downside"
    ]
   },
   "#% increased Movement Speed for each time you've Blocked in the past # seconds": {
@@ -4327,6 +4296,14 @@
     "other"
    ]
   },
+  "#% increased Movement Speed while in Stealth": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
   "#% increased Movement Speed while you have Energy Shield": {
    "who": [
     "you"
@@ -4395,6 +4372,14 @@
     "physical"
    ]
   },
+  "#% increased Physical Damage per Blinded Enemy in your Presence": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "physical"
+   ]
+  },
   "#% increased Physical Damage while Shapeshifted": {
    "who": [
     "you"
@@ -4428,7 +4413,7 @@
     "control"
    ]
   },
-  "#% increased Pin duration": {
+  "#% increased Pin Duration": {
    "who": [
     "you"
    ],
@@ -4511,12 +4496,32 @@
     "spell"
    ]
   },
+  "#% increased Projectile Speed while wielding a Dagger": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "dagger",
+    "other"
+   ]
+  },
   "#% increased Projectile Stun Buildup": {
    "who": [
     "you"
    ],
    "effect": [
     "ranged"
+   ]
+  },
+  "#% increased Rage effect per Buried Blade in your Presence": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "ranged",
+    "damage",
+    "rage"
    ]
   },
   "#% increased Reservation Efficiency of Companion Skills": {
@@ -4552,6 +4557,30 @@
     "other"
    ]
   },
+  "#% increased Reservation Efficiency of non-Minion Skills": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "#% increased Sand Disk Travel Distance": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee"
+   ]
+  },
+  "#% increased Shade duration": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
   "#% increased Shock Chance against Electrocuted Enemies": {
    "who": [
     "you"
@@ -4578,7 +4607,15 @@
     "other"
    ]
   },
-  "#% increased Skill Effect Duration per Enemy you've Frozen in the last # seconds, up to #%": {
+  "#% increased Skill Effect Duration for Plant Skills": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "#% increased Skill Effect Duration per Enemy you've Frozen in the past # seconds, up to #%": {
    "who": [
     "you"
    ],
@@ -4594,7 +4631,7 @@
     "speed"
    ]
   },
-  "#% increased Skill Speed if you've consumed a Frenzy Charge Recently": {
+  "#% increased Skill Speed if you've consumed a Frenzy Charge in the past # seconds": {
    "who": [
     "you"
    ],
@@ -4650,7 +4687,7 @@
     "spell"
    ]
   },
-  "#% increased Spell Damage if one of your Minions has died Recently": {
+  "#% increased Spell Damage if a Minion has been killed Recently": {
    "who": [
     "you"
    ],
@@ -4667,6 +4704,22 @@
    ]
   },
   "#% increased Spell Damage if you have consumed an Elemental Infusion Recently": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "spell"
+   ]
+  },
+  "#% increased Spell Damage if you've dealt a Critical Hit Recently": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "spell"
+   ]
+  },
+  "#% increased Spell Damage if you've used a Mana Flask in the past # seconds": {
    "who": [
     "you"
    ],
@@ -4698,7 +4751,7 @@
     "spell"
    ]
   },
-  "#% increased Spell Damage while wielding a Melee Weapon": {
+  "#% increased Spell Damage while wielding a Martial Weapon": {
    "who": [
     "you"
    ],
@@ -4730,6 +4783,14 @@
     "other"
    ]
   },
+  "#% increased Spirit Reservation Efficiency of Skills": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
   "#% increased Strength": {
    "who": [
     "you"
@@ -4740,14 +4801,6 @@
    ]
   },
   "#% increased Stun Buildup": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "control"
-   ]
-  },
-  "#% increased Stun Buildup against Enemies that are on Low Life": {
    "who": [
     "you"
    ],
@@ -4828,6 +4881,14 @@
    ]
   },
   "#% increased Stun Threshold if you haven't been Stunned Recently": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "#% increased Stun Threshold if you've been Stunned Recently": {
    "who": [
     "you"
    ],
@@ -4964,28 +5025,20 @@
     "damage"
    ]
   },
-  "#% increased Trap Throwing Speed": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "speed"
-   ]
-  },
-  "#% increased Volatility Explosion delay": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "other"
-   ]
-  },
   "#% increased Warcry Cooldown Recovery Rate": {
    "who": [
     "you"
    ],
    "effect": [
     "speed"
+   ]
+  },
+  "#% increased Warcry Duration": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
    ]
   },
   "#% increased Warcry Speed": {
@@ -5001,10 +5054,19 @@
     "you"
    ],
    "effect": [
-    "chaos"
+    "chaos",
+    "damage"
    ]
   },
   "#% increased amount of Life Leeched": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "life"
+   ]
+  },
+  "#% increased amount of Life Leeched if you've used a Life Flask in the past # seconds": {
    "who": [
     "you"
    ],
@@ -5086,7 +5148,7 @@
     "ranged"
    ]
   },
-  "#% increased damage against Undead Enemies": {
+  "#% increased damage against Demons": {
    "who": [
     "you"
    ],
@@ -5094,7 +5156,47 @@
     "damage"
    ]
   },
-  "#% increased duration of Ailments you inflict against Cursed Enemies": {
+  "#% increased damage against Undead enemies": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
+  "#% increased damage with Hits against Unique enemies": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
+  "#% increased damage with Shades": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee"
+   ]
+  },
+  "#% increased duration of Ailments against enemies with Exposure": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "ailments"
+   ]
+  },
+  "#% increased duration of Ailments on Beasts": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "ailments"
+   ]
+  },
+  "#% increased duration of Ailments you inflict against Cursed enemies": {
    "who": [
     "you"
    ],
@@ -5126,13 +5228,22 @@
     "physical"
    ]
   },
-  "#% increased effect of Incision": {
+  "#% increased effect of Intimidate": {
    "who": [
     "you"
    ],
    "effect": [
-    "physical",
-    "ailments"
+    "damage",
+    "defence"
+   ]
+  },
+  "#% increased effect of Intimidate inflicted by Boosted Skills": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage",
+    "defence"
    ]
   },
   "#% increased effect of Small Passive Skills": {
@@ -5141,22 +5252,6 @@
    ],
    "effect": [
     "other"
-   ]
-  },
-  "#% increased maximum Darkness": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "defence"
-   ]
-  },
-  "#% increased maximum Darkness per #% Chaos Resistance": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "defence"
    ]
   },
   "#% increased maximum Energy Shield": {
@@ -5201,6 +5296,14 @@
     "mana"
    ]
   },
+  "#% increased maximum Runic Ward": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
   "#% increased penalty to Accuracy Rating at range": {
    "who": [
     "you"
@@ -5242,15 +5345,23 @@
     "downside"
    ]
   },
-  "#% less Critical Damage Bonus when on Full Life": {
+  "#% less Damage taken of each Elemental Damage Type per matching Adaptation": {
    "who": [
     "you"
    ],
    "effect": [
-    "downside"
+    "defence"
    ]
   },
-  "#% less Damage taken of each Elemental Damage Type per matching Adaptation": {
+  "#% less Damage taken while Surrounded": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "#% less Damage taken while a single Rare or Unique enemy is in your Presence": {
    "who": [
     "you"
    ],
@@ -5346,6 +5457,38 @@
     "downside"
    ]
   },
+  "#% less amount of Life Leeched while on Full Life": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "downside"
+   ]
+  },
+  "#% less bonuses gained from Equipped Wand": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "downside"
+   ]
+  },
+  "#% less effect of Archon Buffs on you": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "downside"
+   ]
+  },
+  "#% less effects of Rage": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "downside"
+   ]
+  },
   "#% less maximum Life": {
    "who": [
     "you"
@@ -5362,7 +5505,23 @@
     "downside"
    ]
   },
+  "#% more Area of Effect of Ground Surfaces you create": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
   "#% more Armour from Equipped Body Armour": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "#% more Armour from Equipped Boots while you have a Totem": {
    "who": [
     "you"
    ],
@@ -5376,24 +5535,6 @@
    ],
    "effect": [
     "defence"
-   ]
-  },
-  "#% more Critical Damage Bonus": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit",
-    "damage"
-   ]
-  },
-  "#% more Critical Damage Bonus when on Low Life": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit",
-    "damage"
    ]
   },
   "#% more Damage against Enemies affected by Blood Boils": {
@@ -5421,12 +5562,45 @@
     "mace"
    ]
   },
+  "#% more Damage against Rare and Unique enemies": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
+  "#% more Damage while Surrounded": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
+  "#% more Damage while a single Rare or Unique enemy is in your Presence": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
   "#% more Energy Shield Recharge Rate while on Low Energy Shield": {
    "who": [
     "you"
    ],
    "effect": [
     "defence"
+   ]
+  },
+  "#% more Ignite duration": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "ailments"
    ]
   },
   "#% more Immobilisation buildup": {
@@ -5477,7 +5651,8 @@
    "effect": [
     "melee",
     "ranged",
-    "damage"
+    "damage",
+    "rage"
    ]
   },
   "#% more Recovery from Flasks": {
@@ -5495,14 +5670,6 @@
    ],
    "effect": [
     "other"
-   ]
-  },
-  "#% more Skill Speed while Off Hand is empty and you have": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "speed"
    ]
   },
   "#% more Stun Buildup with Critical Hits": {
@@ -5527,6 +5694,22 @@
    ],
    "effect": [
     "damage"
+   ]
+  },
+  "#% of Armour also applies to Elemental Damage while you have a Totem": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "#% of Blood Loss on enemies Leeched as Life on Killing Blow": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "life"
    ]
   },
   "#% of Cold Damage taken as Fire Damage": {
@@ -5563,6 +5746,14 @@
     "defence"
    ]
   },
+  "#% of Damage from Hits is taken from your nearest Shade's Life before you": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
   "#% of Damage from Hits is taken from your nearest Totem's Life before you": {
    "who": [
     "you"
@@ -5572,6 +5763,15 @@
    ]
   },
   "#% of Damage is taken from Mana before Life": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence",
+    "mana"
+   ]
+  },
+  "#% of Damage is taken from Mana before Life if you've": {
    "who": [
     "you"
    ],
@@ -5658,12 +5858,12 @@
     "defence"
    ]
   },
-  "#% of Infernal Flame lost per second if none was gained in the past # seconds": {
+  "#% of Life Flask Recovery applied Instantly when on Low Life": {
    "who": [
     "you"
    ],
    "effect": [
-    "other"
+    "life"
    ]
   },
   "#% of Life Loss from Hits is prevented, then that much Life is lost over # seconds instead": {
@@ -5674,12 +5874,28 @@
     "life"
    ]
   },
+  "#% of Life Recovery from Flasks also applies to Mana": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "mana"
+   ]
+  },
   "#% of Lightning Damage taken as Fire Damage": {
    "who": [
     "you"
    ],
    "effect": [
     "defence"
+   ]
+  },
+  "#% of Mana Recovery from Flasks also applies to Life": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "life"
    ]
   },
   "#% of Maximum Life Converted to Energy Shield": {
@@ -5699,7 +5915,7 @@
     "defence"
    ]
   },
-  "#% of Physical Damage prevented Recouped as Energy Shield per enemy Power": {
+  "#% of Physical Damage prevented Recouped as Energy Shield per monster Power": {
    "who": [
     "you"
    ],
@@ -5766,13 +5982,12 @@
     "mana"
    ]
   },
-  "#% of Skill Mana costs Converted to Life Costs during any Life Flask Effect": {
+  "#% of Skill Mana costs Converted to Life Costs if you've used a Life Flask in the past # seconds": {
    "who": [
     "you"
    ],
    "effect": [
-    "life",
-    "mana"
+    "other"
    ]
   },
   "#% of Spell Damage Leeched as Life": {
@@ -5881,14 +6096,6 @@
     "downside"
    ]
   },
-  "#% reduced Cast Speed": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "downside"
-   ]
-  },
   "#% reduced Cast Speed when on Full Life": {
    "who": [
     "you"
@@ -5903,14 +6110,6 @@
    ],
    "effect": [
     "defence"
-   ]
-  },
-  "#% reduced Critical Damage Bonus": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "downside"
    ]
   },
   "#% reduced Critical Hit Chance": {
@@ -5935,22 +6134,6 @@
    ],
    "effect": [
     "downside"
-   ]
-  },
-  "#% reduced Duration of Ailments on You": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "defence"
-   ]
-  },
-  "#% reduced Duration of Bleeding on You": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "defence"
    ]
   },
   "#% reduced Effect of Chill on you": {
@@ -6042,14 +6225,6 @@
     "grenade"
    ]
   },
-  "#% reduced Hazard Damage": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "downside"
-   ]
-  },
   "#% reduced Ice Crystal Life": {
    "who": [
     "you"
@@ -6066,15 +6241,15 @@
     "defence"
    ]
   },
-  "#% reduced Life Regeneration rate": {
+  "#% reduced Life Regeneration Rate of targets per Impale you have Extracted from them in the past # seconds": {
    "who": [
     "you"
    ],
    "effect": [
-    "downside"
+    "control"
    ]
   },
-  "#% reduced Light Radius": {
+  "#% reduced Life Regeneration rate": {
    "who": [
     "you"
    ],
@@ -6114,6 +6289,14 @@
     "downside"
    ]
   },
+  "#% reduced Movement Speed": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "downside"
+   ]
+  },
   "#% reduced Movement Speed Penalty from using Cold Skills while moving": {
    "who": [
     "you"
@@ -6130,6 +6313,14 @@
     "other"
    ]
   },
+  "#% reduced Movement Speed Penalty from using Lightning Skills while moving": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
   "#% reduced Movement Speed Penalty from using Skills while moving": {
    "who": [
     "you"
@@ -6138,7 +6329,15 @@
     "other"
    ]
   },
-  "#% reduced Movement Speed Penalty while Actively Blocking": {
+  "#% reduced Movement Speed Penalty while Blocking": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "#% reduced Movement Speed Penalty while Readied": {
    "who": [
     "you"
    ],
@@ -6152,14 +6351,6 @@
    ],
    "effect": [
     "downside"
-   ]
-  },
-  "#% reduced Poison Duration on you": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "defence"
    ]
   },
   "#% reduced Presence Area of Effect": {
@@ -6195,6 +6386,14 @@
     "downside"
    ]
   },
+  "#% reduced Sand Disk Travel Distance": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "downside"
+   ]
+  },
   "#% reduced Shock duration on you": {
    "who": [
     "you"
@@ -6220,6 +6419,14 @@
    ]
   },
   "#% reduced Slowing Potency of Debuffs on You": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "#% reduced Slowing Potency of Debuffs on You while you have a Totem": {
    "who": [
     "you"
    ],
@@ -6259,12 +6466,20 @@
     "downside"
    ]
   },
-  "#% reduced Volatility Explosion delay": {
+  "#% reduced Trap Detonation Time": {
    "who": [
     "you"
    ],
    "effect": [
-    "other"
+    "speed"
+   ]
+  },
+  "#% reduced additional Life Loss from Corrupted Blood": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
    ]
   },
   "#% reduced bonuses gained from Equipped Focus": {
@@ -6275,12 +6490,36 @@
     "downside"
    ]
   },
-  "#% reduced effect of Archon Buffs on you": {
+  "#% reduced duration of Ailments on you": {
    "who": [
     "you"
    ],
    "effect": [
-    "downside"
+    "defence"
+   ]
+  },
+  "#% reduced duration of Chill inflicted on you while you have a Totem": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "#% reduced duration of Ignites inflicted on you while you have a Totem": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "#% reduced duration of Shock inflicted on you while you have a Totem": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
    ]
   },
   "#% reduced effect of Curses on you": {
@@ -6379,7 +6618,8 @@
    "effect": [
     "melee",
     "ranged",
-    "damage"
+    "damage",
+    "rage"
    ]
   },
   "+# maximum stacks of Puppet Master": {
@@ -6416,16 +6656,39 @@
     "melee"
    ]
   },
-  "+# to Accuracy Rating": {
+  "+# metres to Melee Strike Range with Daggers": {
    "who": [
     "you"
    ],
    "effect": [
-    "melee",
-    "ranged"
+    "dagger"
    ]
   },
-  "+# to Accuracy against Bleeding Enemies": {
+  "+# metres to Melee Strike Range with One Handed Weapons": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee"
+   ]
+  },
+  "+# metres to Melee Strike Range with Swords": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "sword"
+   ]
+  },
+  "+# metres to Melee Strike Range with Two Handed Weapons": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee"
+   ]
+  },
+  "+# to Accuracy Rating": {
    "who": [
     "you"
    ],
@@ -6472,6 +6735,23 @@
    ],
    "effect": [
     "defence"
+   ]
+  },
+  "+# to Ballista Totem Limit": {
+   "who": [
+    "totems"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "+# to Buried Blade Limit": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "damage"
    ]
   },
   "+# to Dexterity": {
@@ -6544,6 +6824,14 @@
     "elemental"
    ]
   },
+  "+# to Level of all Fire Skills": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental"
+   ]
+  },
   "+# to Level of all Skills with a Dexterity requirement": {
    "who": [
     "you"
@@ -6568,6 +6856,14 @@
     "damage"
    ]
   },
+  "+# to Level of all Trap Skills": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
   "+# to Limit for Elemental Skills": {
    "who": [
     "you"
@@ -6576,12 +6872,14 @@
     "elemental"
    ]
   },
-  "+# to Maximum Darkness per Level": {
+  "+# to Maximum Darkness": {
    "who": [
     "you"
    ],
    "effect": [
-    "defence"
+    "melee",
+    "ranged",
+    "damage"
    ]
   },
   "+# to Maximum Endurance Charges": {
@@ -6634,6 +6932,14 @@
     "mana"
    ]
   },
+  "+# to Maximum Nightguard per Level": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
   "+# to Maximum Power Charges": {
    "who": [
     "you"
@@ -6649,7 +6955,8 @@
    "effect": [
     "melee",
     "ranged",
-    "damage"
+    "damage",
+    "rage"
    ]
   },
   "+# to Maximum Rage while wielding an Axe": {
@@ -6657,7 +6964,8 @@
     "you"
    ],
    "effect": [
-    "axe"
+    "axe",
+    "rage"
    ]
   },
   "+# to Maximum Spirit per # Maximum Life": {
@@ -6666,6 +6974,15 @@
    ],
    "effect": [
     "life"
+   ]
+  },
+  "+# to Shade Limit": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "defence"
    ]
   },
   "+# to Spirit": {
@@ -6744,6 +7061,14 @@
    ],
    "effect": [
     "defence"
+   ]
+  },
+  "+# to Trap Limit": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
    ]
   },
   "+# to all Attributes": {
@@ -6825,7 +7150,8 @@
    "effect": [
     "melee",
     "ranged",
-    "damage"
+    "damage",
+    "rage"
    ]
   },
   "+# to maximum number of Elemental Infusions": {
@@ -6844,19 +7170,15 @@
     "other"
    ]
   },
-  "+# to maximum number of placed Banners": {
+  "+# to maximum number of Summoned Totems which use Melee Attacks": {
    "who": [
-    "you",
-    "minions",
-    "totems",
-    "allies"
+    "totems"
    ],
    "effect": [
-    "damage",
-    "defence"
+    "other"
    ]
   },
-  "+#% Surpassing chance to fire an additional Arrow": {
+  "+#% Surpassing chance to Pierce a target": {
    "who": [
     "you"
    ],
@@ -6920,7 +7242,23 @@
     "defence"
    ]
   },
+  "+#% to Block chance": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
   "+#% to Chaos Resistance": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "resistances"
+   ]
+  },
+  "+#% to Chaos Resistance while you have a Totem": {
    "who": [
     "you"
    ],
@@ -6936,13 +7274,21 @@
     "resistances"
    ]
   },
-  "+#% to Critical Damage Bonus against Stunned Enemies": {
+  "+#% to Cold Resistance while you have a Totem": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "resistances"
+   ]
+  },
+  "+#% to Critical Damage Bonus with Two Handed Melee Weapons": {
    "who": [
     "you"
    ],
    "effect": [
     "crit",
-    "damage"
+    "melee"
    ]
   },
   "+#% to Critical Hit Chance of Herald Skills": {
@@ -6961,7 +7307,23 @@
     "resistances"
    ]
   },
+  "+#% to Fire Resistance while you have a Totem": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "resistances"
+   ]
+  },
   "+#% to Lightning Resistance": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "resistances"
+   ]
+  },
+  "+#% to Lightning Resistance while you have a Totem": {
    "who": [
     "you"
    ],
@@ -7002,6 +7364,14 @@
    ]
   },
   "+#% to Maximum Cold Resistance while Shapeshifted": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "resistances"
+   ]
+  },
+  "+#% to Maximum Elemental Resistances while you have a Totem": {
    "who": [
     "you"
    ],
@@ -7105,6 +7475,14 @@
     "resistances"
    ]
   },
+  "+#% to all Maximum Elemental Resistances": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "resistances"
+   ]
+  },
   "+#% to all Maximum Elemental Resistances if you have at": {
    "who": [
     "you"
@@ -7114,6 +7492,14 @@
    ]
   },
   "+#% to maximum Block chance": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "-# second to Energy Shield Recharge Delay when you enter Stealth": {
    "who": [
     "you"
    ],
@@ -7194,6 +7580,30 @@
     "defence"
    ]
   },
+  "Add #% of maximum Energy Shield to your Ailment Threshold": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "Add #% of maximum Energy Shield to your Freeze Threshold": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "Add #% of maximum Energy Shield to your Stun Threshold": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
   "Adds # to # Lightning damage to Attacks": {
    "who": [
     "you"
@@ -7220,17 +7630,6 @@
    "effect": [
     "ailments",
     "elemental"
-   ]
-  },
-  "All Damage from you and Allies in your Presence": {
-   "who": [
-    "allies",
-    "minions",
-    "totems",
-    "you"
-   ],
-   "effect": [
-    "damage"
    ]
   },
   "All Damage is taken from Mana before Life": {
@@ -7285,7 +7684,8 @@
    "effect": [
     "melee",
     "ranged",
-    "damage"
+    "damage",
+    "rage"
    ]
   },
   "Allies in your Presence Regenerate #% of your Maximum Life per second": {
@@ -7342,16 +7742,6 @@
     "spell"
    ]
   },
-  "Allies in your Presence have #% increased Critical Hit Chance": {
-   "who": [
-    "allies",
-    "minions",
-    "totems"
-   ],
-   "effect": [
-    "crit"
-   ]
-  },
   "Allies in your Presence have #% increased Glory generation": {
    "who": [
     "allies",
@@ -7373,6 +7763,16 @@
     "ranged"
    ]
   },
+  "Ambushing Hits inflict Corrupted Blood equal to #% of Damage": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "ranged",
+    "physical"
+   ]
+  },
   "Ancestrally Boosted Attacks deal #% increased Damage": {
    "who": [
     "you"
@@ -7388,14 +7788,6 @@
    ],
    "effect": [
     "crit"
-   ]
-  },
-  "Apply Debilitate to Enemies # Metres in front of you while your Shield is raised": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "defence"
    ]
   },
   "Arcane Surge grants more Life Regeneration Rate instead of Mana Regeneration Rate": {
@@ -7414,14 +7806,6 @@
    "effect": [
     "crit",
     "damage"
-   ]
-  },
-  "Archon Buffs also grant #% increased Critical Hit Chance": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit"
    ]
   },
   "Archon Buffs also grant #% increased Movement Speed": {
@@ -7480,12 +7864,13 @@
     "ranged"
    ]
   },
-  "Arrows gain Critical Hit Chance as they travel farther, up to": {
+  "Arrows gain Critical Damage Bonus as they travel farther, up to": {
    "who": [
     "you"
    ],
    "effect": [
-    "crit"
+    "crit",
+    "ranged"
    ]
   },
   "Attack Damage Penetrates #% of Enemy Elemental Resistances": {
@@ -7518,14 +7903,6 @@
     "ranged"
    ]
   },
-  "Attack Skills have +# to maximum number of Summoned Ballista Totems": {
-   "who": [
-    "totems"
-   ],
-   "effect": [
-    "other"
-   ]
-  },
   "Attacks Gain #% of Damage as extra Chaos Damage": {
    "who": [
     "you"
@@ -7536,14 +7913,14 @@
     "ranged"
    ]
   },
-  "Attacks gain increased Accuracy Rating equal to their Critical Hit Chance": {
+  "Attacks gain added Physical damage equal to #% of their Life Cost": {
    "who": [
     "you"
    ],
    "effect": [
-    "crit",
     "melee",
-    "ranged"
+    "ranged",
+    "physical"
    ]
   },
   "Attacks have #% chance to Maim on Hit": {
@@ -7556,16 +7933,6 @@
     "control"
    ]
   },
-  "Attacks have +#% to Critical Hit Chance": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit",
-    "melee",
-    "ranged"
-   ]
-  },
   "Attacks used by Ballistas have #% increased Attack Speed": {
    "who": [
     "you"
@@ -7576,16 +7943,6 @@
    ]
   },
   "Attacks used by Totems have #% increased Attack Speed": {
-   "who": [
-    "totems"
-   ],
-   "effect": [
-    "melee",
-    "ranged",
-    "speed"
-   ]
-  },
-  "Attacks used by Totems have #% increased Attack Speed per Summoned Totem": {
    "who": [
     "totems"
    ],
@@ -7703,9 +8060,12 @@
     "defence"
    ]
   },
-  "Banners also grant +#% to all Elemental Resistances affected targets": {
+  "Banners also grant +#% to all Elemental Resistances for affected targets": {
    "who": [
-    "you"
+    "you",
+    "minions",
+    "totems",
+    "allies"
    ],
    "effect": [
     "resistances"
@@ -7737,7 +8097,7 @@
     "spell"
    ]
   },
-  "Base Maximum Darkness is #": {
+  "Base Maximum Nightguard is #": {
    "who": [
     "you"
    ],
@@ -7753,14 +8113,6 @@
     "other"
    ]
   },
-  "Become Ignited when you deal a Critical Hit, taking #% of your maximum Life and Energy Shield as Fire Damage per second": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "downside"
-   ]
-  },
   "Benefits from consuming Frenzy Charges for your Skills have #% chance to be doubled": {
    "who": [
     "you"
@@ -7769,13 +8121,13 @@
     "other"
    ]
   },
-  "Bleeding you inflict deals Damage #% faster": {
+  "Bleeding you inflict deals damage #% faster": {
    "who": [
     "you"
    ],
    "effect": [
-    "ailments",
-    "physical"
+    "physical",
+    "ailments"
    ]
   },
   "Bleeding you inflict is Aggravated": {
@@ -7787,25 +8139,7 @@
     "physical"
    ]
   },
-  "Bleeding you inflict on Cursed targets is Aggravated": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "ailments",
-    "physical"
-   ]
-  },
-  "Bleeding you inflict on Pinned Enemies is Aggravated": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "ailments",
-    "physical"
-   ]
-  },
-  "Blind Enemies # metres in front of you every # seconds while your Shield is raised": {
+  "Blind enemies # metres in front of you every # seconds while Blocking": {
    "who": [
     "you"
    ],
@@ -7813,12 +8147,12 @@
     "defence"
    ]
   },
-  "Blind Enemies when they Stun you": {
+  "Blind you inflict with Hits against Enemies is also applied to You": {
    "who": [
     "you"
    ],
    "effect": [
-    "defence"
+    "downside"
    ]
   },
   "Body Armour grants #% increased Glory generation": {
@@ -7926,6 +8260,53 @@
     "crossbow"
    ]
   },
+  "Bone Spells remove # Defiler if able to gain #% increased Critical Hit Chance": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "spell",
+    "physical",
+    "crit"
+   ]
+  },
+  "Boosted Skills deal #% increased Damage": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "ranged"
+   ]
+  },
+  "Boosted Skills have #% increased Area of Effect": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "ranged"
+   ]
+  },
+  "Boosted Skills have a #% chance to Intimidate on hit": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "ranged",
+    "damage",
+    "defence"
+   ]
+  },
+  "Bow Attacks have +#% Surpassing chance to fire an additional Projectile": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "bow"
+   ]
+  },
   "Bow Attacks have Culling Strike": {
    "who": [
     "you"
@@ -7943,22 +8324,6 @@
     "physical"
    ]
   },
-  "Break #% of Armour on Heavy Stunning an Enemy": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "physical"
-   ]
-  },
-  "Break #% of Armour on Pinning an Enemy": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "physical"
-   ]
-  },
   "Break Armour equal to #% of Hit Damage dealt": {
    "who": [
     "you"
@@ -7967,22 +8332,21 @@
     "physical"
    ]
   },
-  "Break Armour on Critical Hit with Spells equal to #% of Physical Damage dealt": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit",
-    "physical",
-    "spell"
-   ]
-  },
   "Break enemy Concentration on Hit equal to #% of Damage Dealt": {
    "who": [
     "you"
    ],
    "effect": [
     "control"
+   ]
+  },
+  "Brinerot Arc Chains an additional time": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "melee"
    ]
   },
   "Buffs on you expire #% slower": {
@@ -8065,14 +8429,6 @@
     "other"
    ]
   },
-  "Cannot Dodge Roll or Sprint": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "downside"
-   ]
-  },
   "Cannot Recover Life other than from Leech": {
    "who": [
     "you"
@@ -8130,6 +8486,14 @@
    ]
   },
   "Cannot gain Spirit from Equipment": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "downside"
+   ]
+  },
+  "Cannot inflict non-Necrotic Poison on targets already inflicted with non-Necrotic Poison": {
    "who": [
     "you"
    ],
@@ -8221,6 +8585,36 @@
     "spell"
    ]
   },
+  "Chaos Damage from Hits also Contributes to Flammability and Ignite Magnitudes": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "chaos",
+    "elemental",
+    "ailments"
+   ]
+  },
+  "Chaos Damage from Hits also Contributes to Freeze Buildup": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "chaos",
+    "elemental",
+    "ailments"
+   ]
+  },
+  "Chaos Damage from Hits also Contributes to Shock Chance": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "chaos",
+    "elemental",
+    "ailments"
+   ]
+  },
   "Chaos Resistance is doubled": {
    "who": [
     "you"
@@ -8253,6 +8647,31 @@
     "defence"
    ]
   },
+  "Choose a culture from which to learn and unlock passive benefits": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "Cold Damage from Hits also Contributes to Flammability and Ignite Magnitudes": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "ailments"
+   ]
+  },
+  "Collect all Remnants in your Presence when Stealth breaks": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
   "Companions deal #% increased Damage": {
    "who": [
     "companion"
@@ -8277,20 +8696,22 @@
     "damage"
    ]
   },
-  "Companions gain #% Damage as extra Chaos Damage": {
+  "Companions gain #% Damage as Extra Chaos Damage": {
    "who": [
     "companion"
    ],
    "effect": [
-    "chaos"
+    "chaos",
+    "damage"
    ]
   },
-  "Companions gain #% Damage as extra Cold Damage": {
+  "Companions gain #% Damage as Extra Cold Damage": {
    "who": [
     "companion"
    ],
    "effect": [
-    "elemental"
+    "elemental",
+    "damage"
    ]
   },
   "Companions gain added Attack damage equal to #% of your main hand Weapon's damage": {
@@ -8385,12 +8806,31 @@
     "speed"
    ]
   },
+  "Conduit of the Stormy Seas also Triggers Brinerot Arc when you use a Strike within its radius": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "melee"
+   ]
+  },
+  "Conduit of the Stormy Seas creates two Conduits": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "melee"
+   ]
+  },
   "Consume all Rage when Shapeshifting to Human form to recover #% of maximum life per Rage Consumed": {
    "who": [
     "you"
    ],
    "effect": [
-    "life"
+    "life",
+    "rage"
    ]
   },
   "Consuming Glory grants you #% increased Attack damage per Glory consumed for # seconds, up to #%": {
@@ -8400,6 +8840,16 @@
    "effect": [
     "melee",
     "ranged"
+   ]
+  },
+  "Consuming Redblade-Forged causes a Forged Mirage to Echo the Strike": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "melee",
+    "damage"
    ]
   },
   "Convert #% of maximum Energy Shield to maximum Mana": {
@@ -8417,6 +8867,15 @@
    ],
    "effect": [
     "defence"
+   ]
+  },
+  "Create # Tempests with #% less Durability": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "melee"
    ]
   },
   "Create Cold Infusion Remnants instead of Lightning": {
@@ -8443,6 +8902,15 @@
     "elemental"
    ]
   },
+  "Critical Hits Break #% increased Armour": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "physical",
+    "crit"
+   ]
+  },
   "Critical Hits ignore non-negative Enemy Monster Elemental Resistances": {
    "who": [
     "you"
@@ -8450,17 +8918,6 @@
    "effect": [
     "crit",
     "elemental"
-   ]
-  },
-  "Critical Hits with Daggers have a #% chance to Poison the Enemy": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "ailments",
-    "chaos",
-    "crit",
-    "dagger"
    ]
   },
   "Culling Strike": {
@@ -8488,6 +8945,17 @@
     "melee"
    ]
   },
+  "Cursed Enemies Killed by you, or by Allies in your Presence, have a #% chance to Explode, dealing a quarter of their maximum Life as Physical Damage": {
+   "who": [
+    "you",
+    "minions",
+    "totems",
+    "allies"
+   ],
+   "effect": [
+    "physical"
+   ]
+  },
   "Cursed Enemies killed by you, or by Allies in your Presence, have a #% chance to explode, dealing a quarter of their maximum Life as Chaos damage": {
    "who": [
     "allies",
@@ -8499,6 +8967,15 @@
     "chaos"
    ]
   },
+  "Curses on Enemies Pinned by you do not expire": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage",
+    "defence"
+   ]
+  },
   "Curses you inflict have infinite Duration": {
    "who": [
     "you"
@@ -8506,6 +8983,15 @@
    "effect": [
     "damage",
     "defence"
+   ]
+  },
+  "Dagger Skills have #% chance to double number of Projectiles fired": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "dagger",
+    "ranged"
    ]
   },
   "Damage Penetrates #% Cold Resistance": {
@@ -8580,23 +9066,6 @@
     "defence"
    ]
   },
-  "Damage taken is Reserved from Darkness before being taken from Life or Energy Shield": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "defence",
-    "life"
-   ]
-  },
-  "Damage with Hits is Lucky against Enemies that are on Low Life": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "damage"
-   ]
-  },
   "Damage with Hits is Lucky against Heavy Stunned Enemies": {
    "who": [
     "you"
@@ -8621,12 +9090,29 @@
     "ailments"
    ]
   },
-  "Darkness Reservation lasts for # seconds": {
+  "Damaging Spells consume a Power Charge if able to trigger Abyssal Apparition": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "spell",
+    "damage"
+   ]
+  },
+  "Darkness Remnants you create also grant # Shadowcloak": {
    "who": [
     "you"
    ],
    "effect": [
     "defence"
+   ]
+  },
+  "Deal #% more Damage for # seconds when you are Hit by an Enemy when on Low Life": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
    ]
   },
   "Deal no Non-Fire Damage": {
@@ -8718,6 +9204,22 @@
     "defence"
    ]
   },
+  "Deflect Hits you take if you haven't Deflected Recently": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "Deflect all Hits while in Stealth": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
   "Deflected Hits cannot inflict Bleeding on you": {
    "who": [
     "you"
@@ -8732,6 +9234,22 @@
    ],
    "effect": [
     "defence"
+   ]
+  },
+  "Deflected Hits do not break Stealth": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "Deflecting grants a Frenzy Charge if you haven't Deflected Recently": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
    ]
   },
   "Demonflame has no maximum": {
@@ -8801,14 +9319,6 @@
     "chaos"
    ]
   },
-  "Each Totem applies #% increased Damage taken to Enemies in their Presence": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "damage"
-   ]
-  },
   "Echoed Spells have #% increased Area of Effect": {
    "who": [
     "you"
@@ -8817,12 +9327,13 @@
     "spell"
    ]
   },
-  "Elemental Archon does not expire while on High Infernal Flame": {
+  "Electrocute you inflict with Hazards can be Consumed an additional time": {
    "who": [
     "you"
    ],
    "effect": [
-    "elemental"
+    "elemental",
+    "ailments"
    ]
   },
   "Elemental Damage also Contributes to Bleeding Magnitude": {
@@ -8883,7 +9394,23 @@
     "damage"
    ]
   },
+  "Enables a set of passives associated with the selected Skill": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
   "Enemies Blinded by you have #% reduced Critical Hit Chance": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "Enemies Cannot Leech Life From you while you have a Totem": {
    "who": [
     "you"
    ],
@@ -8925,21 +9452,20 @@
     "elemental"
    ]
   },
-  "Enemies affected by your Hazards Recently have #% reduced Armour": {
+  "Enemies Pinned by you cannot deal Critical Hits": {
    "who": [
     "you"
    ],
    "effect": [
-    "physical"
+    "defence"
    ]
   },
-  "Enemies affected by your Hazards Recently have #% reduced Evasion Rating": {
+  "Enemies Pinned by you deal #% reduced Damage": {
    "who": [
     "you"
    ],
    "effect": [
-    "melee",
-    "ranged"
+    "defence"
    ]
   },
   "Enemies are Intimidated for # seconds when you Immobilise them": {
@@ -8993,14 +9519,6 @@
     "control"
    ]
   },
-  "Enemies in your Presence have #% reduced Cooldown Recovery Rate": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "control"
-   ]
-  },
   "Enemies in your Presence have #% reduced Life Regeneration rate": {
    "who": [
     "you"
@@ -9012,6 +9530,14 @@
   "Enemies in your Presence have Exposure": {
    "who": [
     "you"
+   ],
+   "effect": [
+    "elemental"
+   ]
+  },
+  "Enemies killed by your Melee Totems have a #% chance to Explode, dealing #% of their maximum Life as Fire Damage": {
+   "who": [
+    "totems"
    ],
    "effect": [
     "elemental"
@@ -9049,6 +9575,23 @@
    "effect": [
     "ailments",
     "elemental"
+   ]
+  },
+  "Enemies within # metres have #% reduced Stealth detection range": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "Enemies within # metres of your Shades are Haunted": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "ailments",
+    "damage"
    ]
   },
   "Enemies you Curse are Hindered, with #% reduced Movement Speed": {
@@ -9108,6 +9651,14 @@
     "defence"
    ]
   },
+  "Enemies you Kill inflict #% of their Decay on another enemy within # metres": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "chaos"
+   ]
+  },
   "Enemies you Mark cannot deal Critical Hits": {
    "who": [
     "you"
@@ -9132,20 +9683,11 @@
     "damage"
    ]
   },
-  "Enemies you apply Incision to take #% increased Physical Damage per Incision": {
+  "Enemies you kill on Blood Ground have a #% chance to explode, dealing a tenth of their maximum Life as Physical Damage": {
    "who": [
     "you"
    ],
    "effect": [
-    "physical"
-   ]
-  },
-  "Enemies you inflict Bleeding on cannot Regenerate Life": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "ailments",
     "physical"
    ]
   },
@@ -9157,6 +9699,15 @@
     "elemental",
     "melee",
     "ranged"
+   ]
+  },
+  "Enemies your Undead Minions Critically Hit have #% reduced Life Regeneration Rate for # seconds": {
+   "who": [
+    "reviving",
+    "temporary"
+   ],
+   "effect": [
+    "control"
    ]
   },
   "Enemy Critical Hit Chance against you is Unlucky": {
@@ -9204,7 +9755,8 @@
     "you"
    ],
    "effect": [
-    "physical"
+    "physical",
+    "rage"
    ]
   },
   "Every # Rage also grants #% more Spell damage": {
@@ -9212,7 +9764,17 @@
     "you"
    ],
    "effect": [
-    "spell"
+    "spell",
+    "rage"
+   ]
+  },
+  "Every # seconds, Consume a Corpse in your Presence to gain # Defiler": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "spell",
+    "physical"
    ]
   },
   "Every Rage also grants #% increased Armour": {
@@ -9220,7 +9782,8 @@
     "you"
    ],
    "effect": [
-    "defence"
+    "defence",
+    "rage"
    ]
   },
   "Every Rage also grants #% increased Evasion Rating": {
@@ -9228,7 +9791,8 @@
     "you"
    ],
    "effect": [
-    "defence"
+    "defence",
+    "rage"
    ]
   },
   "Every Rage also grants #% increased Fire Damage": {
@@ -9236,7 +9800,8 @@
     "you"
    ],
    "effect": [
-    "elemental"
+    "elemental",
+    "rage"
    ]
   },
   "Every Rage also grants #% increased Spell Damage": {
@@ -9244,7 +9809,8 @@
     "you"
    ],
    "effect": [
-    "spell"
+    "spell",
+    "rage"
    ]
   },
   "Every Rage also grants #% increased Stun Threshold": {
@@ -9252,7 +9818,26 @@
     "you"
    ],
    "effect": [
-    "defence"
+    "defence",
+    "rage"
+   ]
+  },
+  "Every Rage also grants #% increased Totem Damage": {
+   "who": [
+    "totems"
+   ],
+   "effect": [
+    "damage",
+    "rage"
+   ]
+  },
+  "Every Rage also grants #% increased Totem Stun Buildup": {
+   "who": [
+    "totems"
+   ],
+   "effect": [
+    "control",
+    "rage"
    ]
   },
   "Every Rage also grants you #% increased Minion Damage": {
@@ -9260,7 +9845,8 @@
     "minions"
    ],
    "effect": [
-    "damage"
+    "damage",
+    "rage"
    ]
   },
   "Every Third Slam skill that doesn't create Fissures which you use yourself causes # additional Aftershocks ahead and to each side of the initial area": {
@@ -9278,7 +9864,8 @@
    "effect": [
     "melee",
     "ranged",
-    "speed"
+    "speed",
+    "rage"
    ]
   },
   "Every second Slam Skill you use yourself is Ancestrally Boosted": {
@@ -9319,6 +9906,14 @@
     "damage"
    ]
   },
+  "Exposure you inflict does not expire on Enemies affected by an Elemental Ailment": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental"
+   ]
+  },
   "Exposure you inflict lowers Resistances by an additional #%": {
    "who": [
     "you"
@@ -9333,6 +9928,14 @@
    ],
    "effect": [
     "spell"
+   ]
+  },
+  "Final Strikes can be performed twice in succession": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee"
    ]
   },
   "Fire Spells Convert #% of Fire Damage to Chaos Damage": {
@@ -9353,12 +9956,21 @@
     "other"
    ]
   },
-  "Flasks do not recover Life": {
+  "Fissures Branch an additional time": {
    "who": [
     "you"
    ],
    "effect": [
-    "life"
+    "melee"
+   ]
+  },
+  "Fissures created by Empowered Attacks create Jagged Ground with a radius of # metres at the end of the Fissures": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "control"
    ]
   },
   "For each colour of Socketed Support Gem that is most numerous, gain:": {
@@ -9367,6 +9979,101 @@
    ],
    "effect": [
     "other"
+   ]
+  },
+  "Fragment Skills deal #% increased Damage": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "ranged",
+    "damage"
+   ]
+  },
+  "Fragment Skills fire # additional Projectiles": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "ranged"
+   ]
+  },
+  "Fragment Skills fire # additional Projectiles if no Fragments have been triggered Recently": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "ranged"
+   ]
+  },
+  "Fragment Skills have #% increased Area of Effect": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "ranged"
+   ]
+  },
+  "Fragment Skills have #% increased Area of Effect per second of Detonation Time": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "ranged"
+   ]
+  },
+  "Fragment Skills have #% increased Detonation Time": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "Fragment Skills have #% increased Freeze Buildup": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "ranged",
+    "elemental",
+    "ailments"
+   ]
+  },
+  "Fragment Skills have #% reduced Detonation Time": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "ranged",
+    "speed"
+   ]
+  },
+  "Fragments have a #% chance to Detonate a second time": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "ranged",
+    "damage"
+   ]
+  },
+  "Freeze you inflict can be Consumed +# times before being removed": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "ailments"
+   ]
+  },
+  "Freeze you inflict with Hazards can be Consumed an additional time": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "ailments"
    ]
   },
   "Fully Broken Armour you inflict also increases Cold and Lightning Damage Taken from Hits": {
@@ -9401,7 +10108,18 @@
     "defence"
    ]
   },
-  "Gain # Life Flask Charge per #% Life spent": {
+  "Gain # Killstreak per Power of slain enemies": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage",
+    "defence",
+    "life",
+    "speed"
+   ]
+  },
+  "Gain # Life on dealing an Opening Blow": {
    "who": [
     "you"
    ],
@@ -9422,7 +10140,8 @@
     "you"
    ],
    "effect": [
-    "axe"
+    "axe",
+    "rage"
    ]
   },
   "Gain # Rage on Melee Hit": {
@@ -9430,7 +10149,28 @@
     "you"
    ],
    "effect": [
-    "melee"
+    "melee",
+    "rage"
+   ]
+  },
+  "Gain # Rage on Melee Hit if you've spent a Frenzy Charge Recently": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "damage",
+    "rage"
+   ]
+  },
+  "Gain # Rage on Melee Hit while a Buried Blade is in your Presence": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "damage",
+    "rage"
    ]
   },
   "Gain # Rage when Hit by an Enemy": {
@@ -9440,7 +10180,30 @@
    "effect": [
     "melee",
     "ranged",
-    "damage"
+    "damage",
+    "rage"
+   ]
+  },
+  "Gain # Rage when you kill a Bleeding Enemy": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "ranged",
+    "damage",
+    "rage"
+   ]
+  },
+  "Gain # Rage when you summon a Totem": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "ranged",
+    "damage",
+    "rage"
    ]
   },
   "Gain # Rage when you use a Life Flask": {
@@ -9450,7 +10213,8 @@
    "effect": [
     "melee",
     "ranged",
-    "damage"
+    "damage",
+    "rage"
    ]
   },
   "Gain # Rage when your Hit Ignites a target": {
@@ -9459,34 +10223,42 @@
    ],
    "effect": [
     "ailments",
-    "elemental"
+    "elemental",
+    "rage"
    ]
   },
-  "Gain # Volatility on inflicting an Elemental Ailment": {
+  "Gain # Reaper's Touch per Power of slain Rare or Unique Enemies": {
    "who": [
     "you"
    ],
    "effect": [
-    "ailments",
-    "elemental"
-   ]
-  },
-  "Gain # Volatility when an Allied Persistent Reviving Minion is Killed": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "chaos",
-    "physical",
     "damage"
    ]
   },
-  "Gain # fewer Lightning Surge from Triggering Elemental Surge": {
+  "Gain # Satiated each second while standing on Blood Ground": {
    "who": [
     "you"
    ],
    "effect": [
-    "elemental"
+    "physical",
+    "damage",
+    "life"
+   ]
+  },
+  "Gain # Valour every # seconds while a Rare or Unique monster is in your Presence": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "Gain # Valour per # Glory consumed": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
    ]
   },
   "Gain #% Base Chance to Block from Equipped Shield instead of the Shield's value": {
@@ -9497,12 +10269,13 @@
     "defence"
    ]
   },
-  "Gain #% of Cold Damage as Extra Fire Damage against Frozen Enemies": {
+  "Gain #% of Cold Damage as Extra Fire Damage against Frozen targets": {
    "who": [
     "you"
    ],
    "effect": [
-    "elemental"
+    "elemental",
+    "damage"
    ]
   },
   "Gain #% of Cold damage as Extra Lightning damage": {
@@ -9545,6 +10318,15 @@
     "elemental"
    ]
   },
+  "Gain #% of Damage as Extra Cold Damage while you have a Totem": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "damage"
+   ]
+  },
   "Gain #% of Damage as Extra Damage of a random Element": {
    "who": [
     "you"
@@ -9577,12 +10359,13 @@
     "elemental"
    ]
   },
-  "Gain #% of Damage as Extra Fire Damage per Endurance Charge consumed Recently": {
+  "Gain #% of Damage as Extra Fire Damage if you've consumed an Endurance Charge in the past # seconds": {
    "who": [
     "you"
    ],
    "effect": [
-    "elemental"
+    "elemental",
+    "damage"
    ]
   },
   "Gain #% of Damage as Extra Fire Damage while Shapeshifted": {
@@ -9599,6 +10382,15 @@
    ],
    "effect": [
     "elemental"
+   ]
+  },
+  "Gain #% of Damage as Extra Fire Damage while you have a Totem": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "damage"
    ]
   },
   "Gain #% of Damage as Extra Lightning Damage": {
@@ -9625,12 +10417,30 @@
     "elemental"
    ]
   },
+  "Gain #% of Damage as Extra Lightning Damage while you have a Totem": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "damage"
+   ]
+  },
   "Gain #% of Damage as Extra Physical Damage": {
    "who": [
     "you"
    ],
    "effect": [
     "physical"
+   ]
+  },
+  "Gain #% of Damage as Extra Physical Damage against Pinned Enemies": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "physical",
+    "damage"
    ]
   },
   "Gain #% of Elemental Damage as Extra Cold Damage": {
@@ -9762,22 +10572,6 @@
     "physical"
    ]
   },
-  "Gain #% of damage as Physical damage for # seconds per Charge consumed this way": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "physical"
-   ]
-  },
-  "Gain #% of maximum Energy Shield as additional Freeze Threshold": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "defence"
-   ]
-  },
   "Gain Accuracy Rating equal to your Intelligence": {
    "who": [
     "you"
@@ -9822,6 +10616,25 @@
     "defence"
    ]
   },
+  "Gain Champion of Sarn for # seconds when you enter a Sand Stance": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "speed",
+    "defence"
+   ]
+  },
+  "Gain Champion of Theopolis for # seconds when you enter a Blood Stance": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "physical",
+    "ailments",
+    "defence"
+   ]
+  },
   "Gain Combo from all Attack Hits": {
    "who": [
     "you"
@@ -9855,14 +10668,6 @@
     "elemental"
    ]
   },
-  "Gain Elemental Archon when you cast a Spell while on High Infernal Flame": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "elemental"
-   ]
-  },
   "Gain Elemental Archon when your Energy Shield Recharge begins": {
    "who": [
     "you"
@@ -9887,12 +10692,28 @@
     "other"
    ]
   },
-  "Gain Infernal Flame instead of spending Mana for Skill costs": {
+  "Gain Guard for # seconds equal to #% of Damage Blocked": {
    "who": [
     "you"
    ],
    "effect": [
-    "mana"
+    "defence"
+   ]
+  },
+  "Gain Onslaught for # seconds on Killing Blow with Boosted Skills": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "speed"
+   ]
+  },
+  "Gain Onslaught when you use a Flask": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "speed"
    ]
   },
   "Gain Owl Feathers #% faster": {
@@ -9996,12 +10817,34 @@
     "defence"
    ]
   },
-  "Gain additional Ailment Threshold equal to #% of maximum Energy Shield": {
+  "Gain added Cold Attack damage equal to #% of thrown weapon's Cold damage": {
    "who": [
     "you"
    ],
    "effect": [
-    "defence"
+    "melee",
+    "ranged",
+    "elemental"
+   ]
+  },
+  "Gain added Fire Attack damage equal to #% of thrown weapon's Fire damage": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "ranged",
+    "elemental"
+   ]
+  },
+  "Gain added Lightning Attack damage equal to #% of thrown weapon's Lightning damage": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "ranged",
+    "elemental"
    ]
   },
   "Gain additional Critical Hit Chance equal to #% of excess chance to Hit with Attacks": {
@@ -10015,14 +10858,6 @@
    ]
   },
   "Gain additional Stun Threshold equal to #% of Item Armour on Equipped Armour Items": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "defence"
-   ]
-  },
-  "Gain additional Stun Threshold equal to #% of maximum Energy Shield": {
    "who": [
     "you"
    ],
@@ -10046,6 +10881,22 @@
     "other"
    ]
   },
+  "Gain an additional Weapon Set": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "Gain immunity to an Elemental Ailment if you have more socketed Support Gems of one colour than any other:": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
   "Gain the benefits of Bonded modifiers on Runes and Idols": {
    "who": [
     "you"
@@ -10055,6 +10906,14 @@
    ]
   },
   "Gem Quality grants Socketed Skills an additional effect": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "Generate # Glory when you kill an enemy": {
    "who": [
     "you"
    ],
@@ -10103,12 +10962,30 @@
     "other"
    ]
   },
+  "Grants Item: <underline>{Maligaro's Perfection}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "physical",
+    "chaos"
+   ]
+  },
   "Grants Sands of Time": {
    "who": [
     "you"
    ],
    "effect": [
     "speed"
+   ]
+  },
+  "Grants Skill: <underline>{Abyssal Apparition}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "spell",
+    "damage"
    ]
   },
   "Grants Skill: <underline>{Acidic Concoction}": {
@@ -10161,6 +11038,25 @@
     "damage"
    ]
   },
+  "Grants Skill: <underline>{Assassin's Mark}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "control",
+    "crit"
+   ]
+  },
+  "Grants Skill: <underline>{Blades of the Blackguard}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "elemental",
+    "damage"
+   ]
+  },
   "Grants Skill: <underline>{Bleeding Concoction}": {
    "who": [
     "you"
@@ -10180,11 +11076,119 @@
     "damage"
    ]
   },
+  "Grants Skill: <underline>{Blood Reservoir}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "physical",
+    "life",
+    "damage"
+   ]
+  },
+  "Grants Skill: <underline>{Blood of the Arena}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "physical",
+    "life"
+   ]
+  },
+  "Grants Skill: <underline>{Bloodstalker}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "ranged",
+    "life",
+    "damage"
+   ]
+  },
+  "Grants Skill: <underline>{Cadigan's Masterwork}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
   "Grants Skill: <underline>{Called Shots}": {
    "who": [
     "you"
    ],
    "effect": [
+    "damage"
+   ]
+  },
+  "Grants Skill: <underline>{Conductive Runes}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "ailments",
+    "damage"
+   ]
+  },
+  "Grants Skill: <underline>{Conduit of the Stormy Seas}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "ranged",
+    "elemental",
+    "damage"
+   ]
+  },
+  "Grants Skill: <underline>{Covenant of Beidat}": {
+   "who": [
+    "you",
+    "minions",
+    "totems",
+    "allies"
+   ],
+   "effect": [
+    "spell",
+    "mana"
+   ]
+  },
+  "Grants Skill: <underline>{Covenant of Ghorr}": {
+   "who": [
+    "you",
+    "minions",
+    "totems",
+    "allies"
+   ],
+   "effect": [
+    "damage",
+    "life",
+    "chaos"
+   ]
+  },
+  "Grants Skill: <underline>{Covenant of K'Tash}": {
+   "who": [
+    "you",
+    "minions",
+    "totems",
+    "allies"
+   ],
+   "effect": [
+    "damage",
+    "defence"
+   ]
+  },
+  "Grants Skill: <underline>{Dart Traps}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "ranged",
+    "physical",
+    "chaos",
+    "ailments",
     "damage"
    ]
   },
@@ -10195,6 +11199,32 @@
    "effect": [
     "spell",
     "speed",
+    "damage"
+   ]
+  },
+  "Grants Skill: <underline>{Demon Magus}": {
+   "who": [
+    "companion"
+   ],
+   "effect": [
+    "spell",
+    "damage"
+   ]
+  },
+  "Grants Skill: <underline>{Dominate}": {
+   "who": [
+    "temporary"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
+  "Grants Skill: <underline>{Dreamer's Path}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "chaos",
     "damage"
    ]
   },
@@ -10241,6 +11271,25 @@
     "damage"
    ]
   },
+  "Grants Skill: <underline>{Exsanguinate}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "spell",
+    "physical",
+    "damage"
+   ]
+  },
+  "Grants Skill: <underline>{Ezomyte Standard}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage",
+    "defence"
+   ]
+  },
   "Grants Skill: <underline>{Fire Spell on Hit}": {
    "who": [
     "you"
@@ -10248,6 +11297,26 @@
    "effect": [
     "elemental",
     "spell"
+   ]
+  },
+  "Grants Skill: <underline>{Forge of the Molten One}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "elemental",
+    "damage"
+   ]
+  },
+  "Grants Skill: <underline>{Fragments Of The Past}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "ranged",
+    "elemental",
+    "damage"
    ]
   },
   "Grants Skill: <underline>{Fulminating Concoction}": {
@@ -10258,6 +11327,17 @@
     "ranged",
     "elemental",
     "ailments",
+    "damage"
+   ]
+  },
+  "Grants Skill: <underline>{Herald of Chayula}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "ranged",
+    "chaos",
     "damage"
    ]
   },
@@ -10290,6 +11370,15 @@
     "damage"
    ]
   },
+  "Grants Skill: <underline>{Honourbound Blade}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "damage"
+   ]
+  },
   "Grants Skill: <underline>{Inevitable Agony}": {
    "who": [
     "you"
@@ -10297,6 +11386,14 @@
    "effect": [
     "spell",
     "damage"
+   ]
+  },
+  "Grants Skill: <underline>{Into The Shadows}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
    ]
   },
   "Grants Skill: <underline>{Into the Breach}": {
@@ -10310,6 +11407,49 @@
     "mana"
    ]
   },
+  "Grants Skill: <underline>{Izaro's Prototype}": {
+   "who": [
+    "totems"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
+  "Grants Skill: <underline>{Kalguuran Standard}": {
+   "who": [
+    "you",
+    "minions",
+    "totems",
+    "allies"
+   ],
+   "effect": [
+    "elemental",
+    "ailments",
+    "damage"
+   ]
+  },
+  "Grants Skill: <underline>{Karui Standard}": {
+   "who": [
+    "you",
+    "minions",
+    "totems",
+    "allies"
+   ],
+   "effect": [
+    "melee",
+    "defence",
+    "damage"
+   ]
+  },
+  "Grants Skill: <underline>{Keeper of the Flame}": {
+   "who": [
+    "companion"
+   ],
+   "effect": [
+    "quarterstaff",
+    "damage"
+   ]
+  },
   "Grants Skill: <underline>{Kelari's Deception}": {
    "who": [
     "minions"
@@ -10320,12 +11460,11 @@
     "damage"
    ]
   },
-  "Grants Skill: <underline>{Kelari's Judgment}": {
+  "Grants Skill: <underline>{Kelari's Judgement}": {
    "who": [
     "minions"
    ],
    "effect": [
-    "spell",
     "physical",
     "damage"
    ]
@@ -10348,6 +11487,25 @@
     "damage"
    ]
   },
+  "Grants Skill: <underline>{Leylines}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
+  "Grants Skill: <underline>{Liberator's Chariot}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "physical",
+    "control",
+    "damage"
+   ]
+  },
   "Grants Skill: <underline>{Life Remnants}": {
    "who": [
     "you"
@@ -10362,6 +11520,19 @@
    ],
    "effect": [
     "melee",
+    "damage"
+   ]
+  },
+  "Grants Skill: <underline>{Maraketh Standard}": {
+   "who": [
+    "you",
+    "minions",
+    "totems",
+    "allies"
+   ],
+   "effect": [
+    "control",
+    "defence",
     "damage"
    ]
   },
@@ -10445,6 +11616,35 @@
     "damage"
    ]
   },
+  "Grants Skill: <underline>{Pyromantic Pact}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "spell",
+    "elemental",
+    "damage"
+   ]
+  },
+  "Grants Skill: <underline>{Queen's Procession}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "physical",
+    "melee",
+    "ranged",
+    "damage"
+   ]
+  },
+  "Grants Skill: <underline>{Remnants of Kalguur}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
   "Grants Skill: <underline>{Ritual Sacrifice}": {
    "who": [
     "you"
@@ -10463,17 +11663,16 @@
     "damage"
    ]
   },
-  "Grants Skill: <underline>{Ruzhan's Reckoning}": {
+  "Grants Skill: <underline>{Ruzhan's Gambit}": {
    "who": [
     "minions"
    ],
    "effect": [
-    "spell",
     "elemental",
     "damage"
    ]
   },
-  "Grants Skill: <underline>{Ruzhan's Trap}": {
+  "Grants Skill: <underline>{Ruzhan's Reckoning}": {
    "who": [
     "minions"
    ],
@@ -10489,6 +11688,23 @@
    ],
    "effect": [
     "melee"
+   ]
+  },
+  "Grants Skill: <underline>{Sand of the Dunes}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "damage"
+   ]
+  },
+  "Grants Skill: <underline>{Scapegoat}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
    ]
   },
   "Grants Skill: <underline>{Shattering Concoction}": {
@@ -10520,6 +11736,15 @@
     "damage"
    ]
   },
+  "Grants Skill: <underline>{Summon Squire}": {
+   "who": [
+    "companion"
+   ],
+   "effect": [
+    "melee",
+    "damage"
+   ]
+  },
   "Grants Skill: <underline>{Supporting Fire}": {
    "who": [
     "you"
@@ -10534,6 +11759,17 @@
    ],
    "effect": [
     "melee",
+    "elemental",
+    "damage"
+   ]
+  },
+  "Grants Skill: <underline>{Tempest of the Snowy Peaks}": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "ranged",
     "elemental",
     "damage"
    ]
@@ -10572,6 +11808,19 @@
    "effect": [
     "elemental",
     "ailments",
+    "damage"
+   ]
+  },
+  "Grants Skill: <underline>{Vaal Standard}": {
+   "who": [
+    "you",
+    "minions",
+    "totems",
+    "allies"
+   ],
+   "effect": [
+    "physical",
+    "life",
     "damage"
    ]
   },
@@ -10647,6 +11896,14 @@
     "grenade"
    ]
   },
+  "Grenade Skills require consuming # Mana Flask charges": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "downside"
+   ]
+  },
   "Grenades have #% chance to activate a second time": {
    "who": [
     "you"
@@ -10655,12 +11912,20 @@
     "grenade"
    ]
   },
-  "Hazards have #% chance to rearm after they are triggered": {
+  "Hazards gain #% Critical Damage Bonus per second while armed, up to #%": {
    "who": [
     "you"
    ],
    "effect": [
-    "other"
+    "crit"
+   ]
+  },
+  "Hazards have #% Surpassing Chance to Rearm": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
    ]
   },
   "Herald Skills deal #% increased Damage": {
@@ -10697,12 +11962,37 @@
     "physical"
    ]
   },
+  "Hits against you have #% more Critical Damage Bonus": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "crit"
+   ]
+  },
   "Hits against you have #% reduced Critical Damage Bonus": {
    "who": [
     "you"
    ],
    "effect": [
     "defence"
+   ]
+  },
+  "Hits against you have #% reduced Critical Damage Bonus while you have a Totem": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "Hits from your Sand Disks inflict # Wind Blade": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "physical"
    ]
   },
   "Hits have #% chance to treat Enemy Monster Elemental Resistance values as inverted": {
@@ -10713,12 +12003,12 @@
     "elemental"
    ]
   },
-  "Hits have #% reduced Critical Hit Chance against you": {
+  "Hits ignore Physical Damage Reduction of Pinned Enemy Monsters": {
    "who": [
     "you"
    ],
    "effect": [
-    "defence"
+    "physical"
    ]
   },
   "Hits ignore non-negative Elemental Resistances of Frozen Enemies": {
@@ -10729,12 +12019,30 @@
     "elemental"
    ]
   },
+  "Hits taken while Sprinting only cause #% Heavy Stun buildup": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
   "Hits that Heavy Stun Enemies have Culling Strike": {
    "who": [
     "you"
    ],
    "effect": [
     "damage"
+   ]
+  },
+  "Hits with Empowered Attacks Impale": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "ranged",
+    "physical"
    ]
   },
   "If you would gain a Charge, Allies in your Presence gain that Charge instead": {
@@ -10745,6 +12053,14 @@
    ],
    "effect": [
     "other"
+   ]
+  },
+  "If you would lose Energy Shield or Life from taking Damage, Reserve that much Nightguard instead if able": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
    ]
   },
   "Ignite inflicted with Fire Spells deals Chaos Damage instead of Fire Damage": {
@@ -10775,15 +12091,16 @@
     "elemental"
    ]
   },
-  "Ignore Attribute Requirements to equip Gloves": {
+  "Ignites you inflict spread to other Enemies that": {
    "who": [
     "you"
    ],
    "effect": [
-    "other"
+    "elemental",
+    "ailments"
    ]
   },
-  "Ignore Warcry Cooldowns": {
+  "Ignore Attribute Requirements to equip Gloves": {
    "who": [
     "you"
    ],
@@ -10832,14 +12149,6 @@
     "resistances"
    ]
   },
-  "Immune to Chill if a majority of your Socketed Support Gems are Blue": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "defence"
-   ]
-  },
   "Immune to Corrupted Blood": {
    "who": [
     "you"
@@ -10865,14 +12174,6 @@
    ]
   },
   "Immune to Hinder": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "defence"
-   ]
-  },
-  "Immune to Ignite if a majority of your Socketed Support Gems are Red": {
    "who": [
     "you"
    ],
@@ -10912,7 +12213,7 @@
     "defence"
    ]
   },
-  "Immune to Shock if a majority of your Socketed Support Gems are Green": {
+  "Immune to Shock while affected by an Archon Buff": {
    "who": [
     "you"
    ],
@@ -10920,12 +12221,14 @@
     "defence"
    ]
   },
-  "Immune to Shock while affected by an Archon Buff": {
+  "Impales inflicted on targets Pinned by you have #% increased Magnitude": {
    "who": [
     "you"
    ],
    "effect": [
-    "defence"
+    "physical",
+    "melee",
+    "ranged"
    ]
   },
   "Increases and Reductions to Companion Damage also apply to you": {
@@ -10936,6 +12239,14 @@
     "damage"
    ]
   },
+  "Increases and Reductions to Mana Regeneration Rate also": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "mana"
+   ]
+  },
   "Increases and Reductions to Mana Regeneration Rate also apply to Rage Regeneration Rate": {
    "who": [
     "you"
@@ -10943,7 +12254,8 @@
    "effect": [
     "melee",
     "ranged",
-    "damage"
+    "damage",
+    "rage"
    ]
   },
   "Increases and Reductions to Projectile Speed also apply to Damage with Bows": {
@@ -10952,6 +12264,15 @@
    ],
    "effect": [
     "bow"
+   ]
+  },
+  "Increases and reductions to Magnitude of Bleeding also apply to Blood Ground damage over time": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "physical",
+    "ailments"
    ]
   },
   "Inevitable Critical Hits": {
@@ -10977,7 +12298,8 @@
    "effect": [
     "melee",
     "ranged",
-    "damage"
+    "damage",
+    "rage"
    ]
   },
   "Inherent bonuses gained from Attributes are doubled": {
@@ -10999,7 +12321,17 @@
    "effect": [
     "melee",
     "ranged",
-    "damage"
+    "damage",
+    "rage"
+   ]
+  },
+  "Intimidate enemies in your Presence on kill": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage",
+    "defence"
    ]
   },
   "Invocated Spells deal #% increased Damage": {
@@ -11015,15 +12347,6 @@
     "you"
    ],
    "effect": [
-    "spell"
-   ]
-  },
-  "Invocated Spells have #% increased Critical Hit Chance": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit",
     "spell"
    ]
   },
@@ -11100,6 +12423,14 @@
     "downside"
    ]
   },
+  "Leech Mana #% faster": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "mana"
+   ]
+  },
   "Leech recovers based on Chaos Damage as well as Physical Damage": {
    "who": [
     "you"
@@ -11143,7 +12474,16 @@
     "mana"
    ]
   },
-  "Life Flasks applied to you grant Guard for # seconds equal to #% of the Life Recovery per Second they apply": {
+  "Life Flasks applied to you grant Guard for # seconds equal to #% of the Life Recovery they apply": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence",
+    "life"
+   ]
+  },
+  "Life Flasks gain # charges per Second": {
    "who": [
     "you"
    ],
@@ -11151,7 +12491,7 @@
     "life"
    ]
   },
-  "Life Flasks gain # charges per Second": {
+  "Life Leech can Overflow maximum Life": {
    "who": [
     "you"
    ],
@@ -11168,6 +12508,14 @@
    ]
   },
   "Life Leech recovers based on your Elemental damage as well as Physical damage": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "life"
+   ]
+  },
+  "Life Leech recovers based on your Fire damage as well as Physical damage": {
    "who": [
     "you"
    ],
@@ -11193,6 +12541,42 @@
     "life"
    ]
   },
+  "Lightning Damage from Hits against enemies on Shocked Ground Contributes to Electrocution Buildup": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "ailments",
+    "control"
+   ]
+  },
+  "Lightning damage from Hits Contributes to Electrocution Buildup": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "ailments",
+    "control"
+   ]
+  },
+  "Lightning damage from Hits does not Contribute to Shock Chance": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "downside"
+   ]
+  },
+  "Lose # Defiler when you take Physical Damage from a Hit": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "downside"
+   ]
+  },
   "Lose #% of maximum Life and Energy Shield when you use a Chaos Skill": {
    "who": [
     "you"
@@ -11209,14 +12593,6 @@
     "downside"
    ]
   },
-  "Lose Elemental Archon on reaching maximum Infernal Flame": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "downside"
-   ]
-  },
   "Lose a Mountain's Teaching when you are Hit, or when you use or Sustain an Attack that benefits from Mountain's Teachings": {
    "who": [
     "you"
@@ -11225,23 +12601,15 @@
     "downside"
    ]
   },
-  "Lose all Infernal Flame on reaching maximum Infernal Flame": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "downside"
-   ]
-  },
-  "Lose all Tailwind when Hit": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "downside"
-   ]
-  },
   "Mana Costs are Doubled": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "mana"
+   ]
+  },
+  "Mana Flask Effects are not removed when Unreserved Mana is Filled if used while on Low Mana": {
    "who": [
     "you"
    ],
@@ -11259,6 +12627,14 @@
    ]
   },
   "Mana Flasks gain # charges per Second": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "mana"
+   ]
+  },
+  "Mana Flasks gain # charges per Second while they have less than # charges": {
    "who": [
     "you"
    ],
@@ -11285,6 +12661,14 @@
     "speed"
    ]
   },
+  "Martial Weapons have #% reduced Attribute Requirements": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
   "Maximum Block chance is #%": {
    "who": [
     "you"
@@ -11309,36 +12693,12 @@
     "life"
    ]
   },
-  "Maximum Mana is replaced by twice as much Maximum Infernal Flame": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "mana"
-   ]
-  },
   "Maximum Physical Damage Reduction is #%": {
    "who": [
     "you"
    ],
    "effect": [
     "defence"
-   ]
-  },
-  "Maximum Volatility is #": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "other"
-   ]
-  },
-  "Melee Attack Skills have +# to maximum number of Summoned Totems": {
-   "who": [
-    "totems"
-   ],
-   "effect": [
-    "other"
    ]
   },
   "Meta Skills gain #% increased Energy": {
@@ -11373,14 +12733,6 @@
     "other"
    ]
   },
-  "Minions Break Armour equal to #% of Physical damage dealt": {
-   "who": [
-    "minions"
-   ],
-   "effect": [
-    "physical"
-   ]
-  },
   "Minions Gain #% of Elemental Damage as Extra Chaos Damage": {
    "who": [
     "minions"
@@ -11388,6 +12740,15 @@
    "effect": [
     "chaos",
     "elemental"
+   ]
+  },
+  "Minions Gain #% of Physical Damage as Chaos Damage": {
+   "who": [
+    "minions"
+   ],
+   "effect": [
+    "chaos",
+    "damage"
    ]
   },
   "Minions Recoup #% of Damage taken as Life": {
@@ -11464,13 +12825,20 @@
     "damage"
    ]
   },
-  "Minions gain #% of Physical Damage as Chaos Damage": {
+  "Minions deal #% increased Physical Damage": {
    "who": [
     "minions"
    ],
    "effect": [
-    "chaos",
     "physical"
+   ]
+  },
+  "Minions gain #% increased Movement Speed if they have dealt a Critical Hit Recently": {
+   "who": [
+    "minions"
+   ],
+   "effect": [
+    "other"
    ]
   },
   "Minions gain #% of their maximum Life as Extra maximum Energy Shield": {
@@ -11495,7 +12863,8 @@
     "minions"
    ],
    "effect": [
-    "chaos"
+    "chaos",
+    "damage"
    ]
   },
   "Minions have #% increased Area of Effect": {
@@ -11550,14 +12919,6 @@
    "effect": [
     "crit",
     "damage"
-   ]
-  },
-  "Minions have #% increased Critical Hit Chance": {
-   "who": [
-    "minions"
-   ],
-   "effect": [
-    "crit"
    ]
   },
   "Minions have #% increased Evasion Rating": {
@@ -11696,12 +13057,46 @@
     "resistances"
    ]
   },
+  "Modifiers which add a percentage of maximum Energy Shield to your Stun or Ailment Threshold add a percentage of maximum Mana to your Stun or Ailment Threshold instead": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "Molten Eruptions grant Redblade-Forged on Hit": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "melee",
+    "damage"
+   ]
+  },
+  "Movement Speed bonus from Sprinting is halved": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "downside"
+   ]
+  },
   "Never deal Critical Hits": {
    "who": [
     "you"
    ],
    "effect": [
     "crit"
+   ]
+  },
+  "Nightguard Reservation lasts for # seconds": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
    ]
   },
   "No Charge requirement for placing Totems": {
@@ -11719,7 +13114,8 @@
    "effect": [
     "melee",
     "ranged",
-    "damage"
+    "damage",
+    "rage"
    ]
   },
   "No Rage effect": {
@@ -11738,7 +13134,15 @@
     "mana"
    ]
   },
-  "Non-Keystone Passive Skills in Medium Radius of allocated Keystone Passive Skills can be allocated without being connected to your tree": {
+  "Non-Instant Skills with Cooldowns have +# Cooldown use": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "Non-Keystone Passive Skills in Very Large Radius of allocated Keystone Passive Skills can be allocated without being connected to your tree": {
    "who": [
     "you"
    ],
@@ -11752,6 +13156,23 @@
    ],
    "effect": [
     "downside"
+   ]
+  },
+  "Non-Necrotic Poison you inflict has #% chance to be re-inflicted as Necrotic Poison after expiring, with an unscalable duration of # seconds": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "chaos",
+    "ailments"
+   ]
+  },
+  "Non-Persistent Area Fire Skills are Detonators": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental"
    ]
   },
   "Non-Unique Time-Lost Jewels have #% increased radius": {
@@ -11811,6 +13232,17 @@
     "other"
    ]
   },
+  "Offerings created by Culling Enemies have #% increased Effect per Power of Culled Enemy": {
+   "who": [
+    "you",
+    "minions"
+   ],
+   "effect": [
+    "damage",
+    "speed",
+    "defence"
+   ]
+  },
   "Offerings have #% increased Maximum Life": {
    "who": [
     "you"
@@ -11836,12 +13268,20 @@
     "elemental"
    ]
   },
-  "On Hitting an Enemy while a Life Flask is at full Charges, #% of its Charges are consumed": {
+  "Opening Blows deal #% increased Damage": {
    "who": [
     "you"
    ],
    "effect": [
-    "other"
+    "damage"
+   ]
+  },
+  "Opening Blows have #% increased Critical Damage Bonus": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "crit"
    ]
   },
   "Orb Skills have +# to Limit": {
@@ -11852,12 +13292,22 @@
     "other"
    ]
   },
-  "Overgrown Plant Skills Break #% increased Armour": {
+  "Overgrow allied Plants in your Presence when you use a Flask": {
    "who": [
     "you"
    ],
    "effect": [
-    "physical"
+    "other"
+   ]
+  },
+  "Parried Debuff lasts for an additional +# second": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "ranged",
+    "damage"
    ]
   },
   "Parry has #% increased Stun Buildup": {
@@ -11884,6 +13334,14 @@
     "defence"
    ]
   },
+  "Physical Damage with Hits is Lucky": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "physical"
+   ]
+  },
   "Physical Spell Critical Hits build Pin": {
    "who": [
     "you"
@@ -11892,14 +13350,6 @@
     "crit",
     "physical",
     "spell"
-   ]
-  },
-  "Pinned Enemies cannot deal Critical Hits": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "defence"
    ]
   },
   "Pinned enemies cannot perform actions": {
@@ -11917,6 +13367,24 @@
    ],
    "effect": [
     "other"
+   ]
+  },
+  "Poisons you inflict deal Damage #% faster": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "chaos",
+    "ailments"
+   ]
+  },
+  "Prevent #% of Life Loss from Hits per Rage, up to a maximum of #%, then lose": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence",
+    "rage"
    ]
   },
   "Prevent +#% of Damage from Deflected Critical Hits": {
@@ -11983,6 +13451,14 @@
     "ranged"
    ]
   },
+  "Projectiles deal #% increased Damage with Hits for each time they have Pierced": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "ranged"
+   ]
+  },
   "Projectiles deal #% more Hit damage to targets in the first # metres of their movement, scaling down with distance travelled to reach #% after # metres": {
    "who": [
     "you"
@@ -11992,6 +13468,14 @@
    ]
   },
   "Projectiles deal #% more Hit damage to targets in the first # metres of their movement, scaling up with distance travelled to reach #% after # metres": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "ranged"
+   ]
+  },
+  "Projectiles have #% additional chance to Chain": {
    "who": [
     "you"
    ],
@@ -12041,15 +13525,6 @@
     "ranged"
    ]
   },
-  "Projectiles have #% increased Critical Hit Chance against Enemies further than #m": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit",
-    "ranged"
-   ]
-  },
   "Quarterstaff Skills that consume Power Charges count as consuming an additional Power Charge": {
    "who": [
     "you"
@@ -12058,7 +13533,7 @@
     "quarterstaff"
    ]
   },
-  "Raise Shield inflicts Parried for # seconds on Hit": {
+  "Raise Shield inflicts Parried on Hit": {
    "who": [
     "you"
    ],
@@ -12066,15 +13541,6 @@
     "melee",
     "ranged",
     "damage"
-   ]
-  },
-  "Recoup #% of damage taken by your Totems as Life": {
-   "who": [
-    "totems"
-   ],
-   "effect": [
-    "defence",
-    "life"
    ]
   },
   "Recover # Life when you Block": {
@@ -12085,15 +13551,7 @@
     "life"
    ]
   },
-  "Recover #% of Maximum Life when you collect a Remnant": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "life"
-   ]
-  },
-  "Recover #% of Maximum Mana when you collect a Remnant": {
+  "Recover # Mana when you Kill an Enemy with a Critical Hit": {
    "who": [
     "you"
    ],
@@ -12126,7 +13584,7 @@
     "life"
    ]
   },
-  "Recover #% of maximum Life on Killing a Poisoned Enemy": {
+  "Recover #% of maximum Life on Kill if you have used a Life Flask in the past # seconds": {
    "who": [
     "you"
    ],
@@ -12134,7 +13592,15 @@
     "life"
    ]
   },
-  "Recover #% of maximum Life per Glory consumed": {
+  "Recover #% of maximum Life on Killing a Bleeding Enemy": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "life"
+   ]
+  },
+  "Recover #% of maximum Life on Killing a Poisoned Enemy": {
    "who": [
     "you"
    ],
@@ -12166,6 +13632,14 @@
     "life"
    ]
   },
+  "Recover #% of maximum Life when you place a Banner": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "life"
+   ]
+  },
   "Recover #% of maximum Life when you use a Mana Flask": {
    "who": [
     "you"
@@ -12175,6 +13649,14 @@
    ]
   },
   "Recover #% of maximum Mana on Kill": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "mana"
+   ]
+  },
+  "Recover #% of maximum Mana on kill against enemies affected by Necrotic Poison": {
    "who": [
     "you"
    ],
@@ -12198,7 +13680,15 @@
     "mana"
    ]
   },
-  "Regenerate # Rage per second per # Rage spent Recently": {
+  "Recover #% of maximum Mana when you place a Banner": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "mana"
+   ]
+  },
+  "Regenerate # Darkness per second": {
    "who": [
     "you"
    ],
@@ -12206,6 +13696,17 @@
     "melee",
     "ranged",
     "damage"
+   ]
+  },
+  "Regenerate # Rage per second per # Rage spent Recently": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "ranged",
+    "damage",
+    "rage"
    ]
   },
   "Regenerate #% of maximum Life over # second when Stunned": {
@@ -12233,6 +13734,14 @@
    ]
   },
   "Regenerate #% of maximum Life per second if you have been Hit Recently": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "life"
+   ]
+  },
+  "Regenerate #% of maximum Life per second if you have collected a Remnant Recently": {
    "who": [
     "you"
    ],
@@ -12280,6 +13789,14 @@
     "life"
    ]
   },
+  "Regenerate #% of maximum Mana per second if you have collected a Remnant Recently": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "mana"
+   ]
+  },
   "Regenerate #% of your maximum Rage per second": {
    "who": [
     "you"
@@ -12287,7 +13804,8 @@
    "effect": [
     "melee",
     "ranged",
-    "damage"
+    "damage",
+    "rage"
    ]
   },
   "Regenerate Mana equal to #% of maximum Life per second": {
@@ -12323,7 +13841,63 @@
     "other"
    ]
   },
+  "Remove Bleeding on you when you use a Life Flask": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "Remove Chill on you when you use a Mana Flask": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "Remove Corrupted Blood equal to #% of your maximum Life per second": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "Remove Corrupted Blood from you when you use a Life Flask": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "Remove Ignite on you when you use a Mana Flask": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
   "Remove Ignite when you Warcry": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "Remove Poison on you when you use a Life Flask": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "Remove Shock on you when you use a Mana Flask": {
    "who": [
     "you"
    ],
@@ -12339,7 +13913,7 @@
     "defence"
    ]
   },
-  "Remove a Curse when you use a Mana Flask": {
+  "Remove a Curse on you when you use a Mana Flask": {
    "who": [
     "you"
    ],
@@ -12347,7 +13921,24 @@
     "defence"
    ]
   },
-  "Repeatable Spells have #% chance to Repeat": {
+  "Remove all Damaging Ailments on you when you place a Banner": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "Repeatable Attacks have #% chance to Repeat an additional time": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "ranged"
+   ]
+  },
+  "Repeatable Spells have #% chance to Repeat an additional time": {
    "who": [
     "you"
    ],
@@ -12387,12 +13978,68 @@
     "defence"
    ]
   },
+  "Sand Disks have #% increased Area of Effect": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee"
+   ]
+  },
+  "Sand Disks have #% reduced Area of Effect": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "downside"
+   ]
+  },
   "Sealed Skills have #% increased Seal gain frequency": {
    "who": [
     "you"
    ],
    "effect": [
     "other"
+   ]
+  },
+  "Select # free Weapon Mastery for each Weapon Set": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "Select a Skill learned from your time with a Warband": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "Select a Warband to reveal new Passive Skills": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "Select a clever trick learned in your youth": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "Shades have #% increased maximum Life": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
    ]
   },
   "Shapeshift Skills have #% increased Skill Effect Duration": {
@@ -12420,6 +14067,20 @@
     "other"
    ]
   },
+  "Skeletal Minions you would create instead grant you Umbral Souls for each Minion you would have created": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence",
+    "ranged",
+    "mana",
+    "elemental",
+    "damage",
+    "physical",
+    "control"
+   ]
+  },
   "Skill Mana Costs Converted to Life Costs": {
    "who": [
     "you"
@@ -12435,6 +14096,24 @@
    ],
    "effect": [
     "melee",
+    "damage"
+   ]
+  },
+  "Skills can store up to double their maximum Glory": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "Skills consuming Heat Gain #% of Damage as Extra Fire damage": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "crossbow",
     "damage"
    ]
   },
@@ -12454,6 +14133,14 @@
     "damage"
    ]
   },
+  "Skills detonated by Detonators deal #% more Damage": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
   "Skills fire an additional Projectile": {
    "who": [
     "you"
@@ -12463,6 +14150,14 @@
    ]
   },
   "Skills gain # Glory every # seconds for each Rare or Unique monster in your Presence": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "Skills gain # Glory when you use a Boosted Skill": {
    "who": [
     "you"
    ],
@@ -12536,6 +14231,51 @@
     "damage"
    ]
   },
+  "Skills that consume Darkness count as consuming #% increased amount of Darkness": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "ranged",
+    "damage"
+   ]
+  },
+  "Skills that have consumed a Frenzy Charge Gain #% of Damage as Extra Cold Damage": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "damage"
+   ]
+  },
+  "Skills that have consumed a Frenzy Charge Gain #% of Damage as Extra Fire Damage": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "damage"
+   ]
+  },
+  "Skills that have consumed a Frenzy Charge Gain #% of Damage as Extra Lightning Damage": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "damage"
+   ]
+  },
+  "Skills used by Overgrown Totems have:": {
+   "who": [
+    "totems"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
   "Skills used by Totems have #% more Skill Speed": {
    "who": [
     "totems"
@@ -12544,7 +14284,77 @@
     "speed"
    ]
   },
-  "Skills which create Fissures have a #% chance to create an additional Fissure": {
+  "Skills used while Readied Gain #% of Damage as Extra Physical Damage": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "sword",
+    "physical",
+    "damage"
+   ]
+  },
+  "Skills used while Readied have #% increased Area of Effect": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "sword"
+   ]
+  },
+  "Skills used while Readied have #% increased Bleeding Magnitude": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "sword",
+    "physical",
+    "ailments"
+   ]
+  },
+  "Skills used while Readied have #% increased Critical Damage Bonus": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "sword",
+    "crit"
+   ]
+  },
+  "Skills used while Readied have #% increased amount Leeched": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "sword",
+    "life"
+   ]
+  },
+  "Skills which Throw Traps have +# Cooldown use": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "Skills which create Fissures deal #% increased Damage": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee"
+   ]
+  },
+  "Skills which create Fissures have #% increased Duration": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee"
+   ]
+  },
+  "Skills which require Glory generate # Glory every # seconds": {
    "who": [
     "you"
    ],
@@ -12601,15 +14411,6 @@
     "spell"
    ]
   },
-  "Spells Cast by Totems have #% increased Cast Speed per Summoned Totem": {
-   "who": [
-    "totems"
-   ],
-   "effect": [
-    "speed",
-    "spell"
-   ]
-  },
   "Spells Gain #% of Damage as extra Chaos Damage": {
    "who": [
     "you"
@@ -12619,7 +14420,7 @@
     "spell"
    ]
   },
-  "Spells consume a Power Charge if able to deal #% more Damage": {
+  "Spells for which this Sacrifice was fully made deal #% more Damage": {
    "who": [
     "you"
    ],
@@ -12627,7 +14428,7 @@
     "spell"
    ]
   },
-  "Spells for which this Sacrifice was fully made deal #% more Damage": {
+  "Spells which do not already consume Power Charges consume a Power Charge if able to deal #% more Damage": {
    "who": [
     "you"
    ],
@@ -12660,14 +14461,6 @@
     "spell"
    ]
   },
-  "Strike Skills you use yourself with Maces have #% chance to deal Splash Damage": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "mace"
-   ]
-  },
   "Strikes deal Splash Damage": {
    "who": [
     "you"
@@ -12684,7 +14477,7 @@
     "defence"
    ]
   },
-  "Successfully Parrying a Melee Hit grants #% increased Damage to your next Ranged Attack": {
+  "Successfully Parrying a Melee Hit grants #% increased damage to your next Projectile Attack": {
    "who": [
     "you"
    ],
@@ -12698,6 +14491,30 @@
    ],
    "effect": [
     "melee"
+   ]
+  },
+  "Summon # additional Infernal Hounds": {
+   "who": [
+    "reviving"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "Sword Skills have #% increased Area of Effect per Enemy killed Recently, up to a maximum of #%": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "sword"
+   ]
+  },
+  "Sword Skills used from Ready Stance have #% chance to be Echoed": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "sword"
    ]
   },
   "Take #% less Damage": {
@@ -12732,15 +14549,7 @@
     "downside"
    ]
   },
-  "Take maximum Life and Energy Shield as Fire Damage when Infernal Flame reaches maximum": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "downside"
-   ]
-  },
-  "Take no Damage from Volatility": {
+  "Take -# Physical Damage from Hits while you have Defiler": {
    "who": [
     "you"
    ],
@@ -12799,6 +14608,33 @@
     "elemental"
    ]
   },
+  "Targets you Electrocute are Shocked": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "ailments"
+   ]
+  },
+  "Tempests destroyed by Projectiles Trigger Icy Slam under enemies within their radius": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "melee",
+    "ranged"
+   ]
+  },
+  "Tempests no longer copy Projectiles": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "downside"
+   ]
+  },
   "Temporary Minion Skills have +# to Limit of Minions summoned": {
    "who": [
     "temporary"
@@ -12823,18 +14659,6 @@
    "effect": [
     "elemental",
     "spell"
-   ]
-  },
-  "There is no Limit on the number of Banners you can place": {
-   "who": [
-    "you",
-    "minions",
-    "totems",
-    "allies"
-   ],
-   "effect": [
-    "damage",
-    "defence"
    ]
   },
   "Thorns Damage has #% chance to ignore Enemy Armour": {
@@ -12913,6 +14737,38 @@
     "crit"
    ]
   },
+  "Totems' Action Speed cannot be modified to below base value": {
+   "who": [
+    "totems"
+   ],
+   "effect": [
+    "speed"
+   ]
+  },
+  "Traps Triggered by breaking Stealth gain bonuses based on order Triggered:": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "Traps Triggered by breaking Stealth grant bonuses to the skills they Trigger based on order Triggered:": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "Traps have #% Surpassing Chance to Rearm": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
   "Trigger Ancestral Spirits when you Summon a Totem": {
    "who": [
     "totems"
@@ -12957,15 +14813,7 @@
     "downside"
    ]
   },
-  "Unaffected by Chill during Dodge Roll": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "defence"
-   ]
-  },
-  "Unaffected by Chill while Leeching Mana": {
+  "Unaffected by Bleeding": {
    "who": [
     "you"
    ],
@@ -12979,6 +14827,14 @@
    ],
    "effect": [
     "quarterstaff"
+   ]
+  },
+  "Unique Bosses drop Prospero's Coins when slain": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
    ]
   },
   "Unique Tamed Beasts are Possessed by random Azmeri Spirits, changing every # seconds": {
@@ -12997,12 +14853,29 @@
     "other"
    ]
   },
+  "Unlocks: Soul Contracts": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
   "Unwithered enemies are Withered for # seconds when they enter your Presence": {
    "who": [
     "you"
    ],
    "effect": [
-    "chaos"
+    "chaos",
+    "damage"
+   ]
+  },
+  "Using a Mana Flask grants Guard equal to #% of Flask's recovery amount for # seconds": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
    ]
   },
   "Vivid Stags leap towards enemies": {
@@ -13015,14 +14888,6 @@
     "elemental",
     "ailments",
     "damage"
-   ]
-  },
-  "Volatile Power also grants #% increased Critical Hit chance per Volatility exploded": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit"
    ]
   },
   "Walk the Paths Not Taken": {
@@ -13058,6 +14923,14 @@
     "physical"
    ]
   },
+  "Warcries do not expend their Cooldown when used": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "speed"
+   ]
+  },
   "Warcries have #% chance to Empower # additional Attacks": {
    "who": [
     "you"
@@ -13073,14 +14946,6 @@
    ],
    "effect": [
     "other"
-   ]
-  },
-  "Warcries inflict # Critical Weakness on Enemies": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "crit"
    ]
   },
   "Warcry Skills have #% increased Area of Effect": {
@@ -13107,28 +14972,34 @@
     "elemental"
    ]
   },
-  "When you Consume a Charge, Trigger Elemental Surge to gain # Cold Surges": {
+  "When you Consume a Charge, Trigger Elemental Surge to gain # Cold Surge": {
    "who": [
     "you"
    ],
    "effect": [
-    "elemental"
+    "ranged",
+    "elemental",
+    "damage"
    ]
   },
-  "When you Consume a Charge, Trigger Elemental Surge to gain # Fire Surges": {
+  "When you Consume a Charge, Trigger Elemental Surge to gain # Fire Surge": {
    "who": [
     "you"
    ],
    "effect": [
-    "elemental"
+    "ranged",
+    "elemental",
+    "damage"
    ]
   },
-  "When you Consume a Charge, Trigger Elemental Surge to gain # Lightning Surges": {
+  "When you Consume a Charge, Trigger Elemental Surge to gain # Lightning Surge": {
    "who": [
     "you"
    ],
    "effect": [
-    "elemental"
+    "ranged",
+    "elemental",
+    "damage"
    ]
   },
   "When you Shapeshift to Human form, gain #% increased Spell Damage per second you were Shapeshifted, up to a maximum of #%, for # seconds": {
@@ -13139,6 +15010,23 @@
     "spell"
    ]
   },
+  "When you become Honourbound, gain a random non-damaging Shrine buff for # seconds": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "When you create a Shade consume all your Power Charges to create an additional Shade per Power Charge consumed": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "defence"
+   ]
+  },
   "When you gain Combo, gain an additional Combo": {
    "who": [
     "you"
@@ -13146,6 +15034,17 @@
    "effect": [
     "melee",
     "damage"
+   ]
+  },
+  "When you have both Champion of Sarn and Champion of Theopolis become a Master of the Arena for # seconds instead": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "physical",
+    "ailments",
+    "speed",
+    "defence"
    ]
   },
   "While you are not on Low Mana, you and Allies in your Presence have Unholy Might": {
@@ -13168,12 +15067,58 @@
     "chaos"
    ]
   },
+  "Withered you inflict also increases Chaos Hit Damage Taken": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "chaos",
+    "damage"
+   ]
+  },
+  "You Recoup #% of damage taken by your Shades as Life": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "life"
+   ]
+  },
+  "You and your Keeper of the Flame Melee Hits grant the other Flame Training": {
+   "who": [
+    "you",
+    "companion"
+   ],
+   "effect": [
+    "chaos",
+    "damage",
+    "melee"
+   ]
+  },
+  "You are Unaffected by Chill while Dodge Rolling": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
   "You can Break Enemy Armour to below #": {
    "who": [
     "you"
    ],
    "effect": [
     "physical"
+   ]
+  },
+  "You can apply +# Maximum Impales on targets": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "physical",
+    "melee",
+    "ranged"
    ]
   },
   "You can apply an additional Curse": {
@@ -13193,7 +15138,23 @@
     "other"
    ]
   },
+  "You can equip a Wand while wielding a Bow": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
   "You can equip a non-Unique Sceptre while wielding a Talisman": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "You can equip up to # Prospero's Coins": {
    "who": [
     "you"
    ],
@@ -13207,6 +15168,14 @@
    ],
    "effect": [
     "other"
+   ]
+  },
+  "You can use Grenade Skills with any Main Hand Martial Weapon": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "grenade"
    ]
   },
   "You can wield Two-Handed Axes, Maces and Swords in one hand": {
@@ -13251,6 +15220,22 @@
     "defence"
    ]
   },
+  "You deal no Damage over Time": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "downside"
+   ]
+  },
+  "You discovered Maligaro's Workshop and stole the Black Venom, granting:": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
   "You have Arcane Surge": {
    "who": [
     "you"
@@ -13259,6 +15244,25 @@
     "spell",
     "speed",
     "mana"
+   ]
+  },
+  "You have Onslaught while at maximum Satiated": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "speed"
+   ]
+  },
+  "You have Stolen Sight while a Blinded enemy is in your Presence": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "ranged",
+    "defence",
+    "crit"
    ]
   },
   "You have no Mana": {
@@ -13277,6 +15281,22 @@
     "downside"
    ]
   },
+  "You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging:": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
+  "You secretly entered the Lord's Labyrinth, taking its defences for your own:": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "other"
+   ]
+  },
   "You take #% of damage from Blocked Hits": {
    "who": [
     "you"
@@ -13293,6 +15313,14 @@
     "downside"
    ]
   },
+  "Your Blood Ground applies Blood Fever on enemies, causing them to gain #% of their maximum Life as Corrupted Blood per second": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "physical"
+   ]
+  },
   "Your Chills can Slow targets by up to a maximum of #%": {
    "who": [
     "you"
@@ -13302,7 +15330,15 @@
     "elemental"
    ]
   },
-  "Your Curses have #% increased Magnitudes if #% of Curse Duration expired": {
+  "Your Companions use your Life Flasks when reaching Low Life": {
+   "who": [
+    "companion"
+   ],
+   "effect": [
+    "life"
+   ]
+  },
+  "Your Curses have #% increased Effect if #% of Curse Duration expired": {
    "who": [
     "you"
    ],
@@ -13344,21 +15380,20 @@
     "ranged"
    ]
   },
-  "Your Hits cannot be Evaded by Pinned Enemies": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "melee",
-    "ranged"
-   ]
-  },
   "Your Life cannot change while you have Energy Shield": {
    "who": [
     "you"
    ],
    "effect": [
     "downside"
+   ]
+  },
+  "Your Melee Totems can be Overgrown": {
+   "who": [
+    "totems"
+   ],
+   "effect": [
+    "other"
    ]
   },
   "Your Minions are Gigantic": {
@@ -13370,6 +15405,55 @@
     "other"
    ]
   },
+  "Your Molten Fissures Aftershock every # seconds": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "elemental"
+   ]
+  },
+  "Your Offerings affect you instead of your Minions": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage",
+    "speed",
+    "defence"
+   ]
+  },
+  "Your Offerings can target Enemies in Culling range": {
+   "who": [
+    "you",
+    "minions"
+   ],
+   "effect": [
+    "damage",
+    "speed",
+    "defence"
+   ]
+  },
+  "Your Shades are Spectral": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "chaos",
+    "melee"
+   ]
+  },
+  "Your Strikes are Vampirically Boosted once every # seconds": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "physical",
+    "life"
+   ]
+  },
   "Your Totem Limit is doubled": {
    "who": [
     "totems"
@@ -13378,20 +15462,58 @@
     "other"
    ]
   },
+  "Your Totems apply Ravenous on Hit for # seconds": {
+   "who": [
+    "totems"
+   ],
+   "effect": [
+    "life"
+   ]
+  },
+  "Your Totems cannot die if they have been Summoned Recently": {
+   "who": [
+    "totems"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "Your Totems grant Onslaught to allies in their Presence if they have been Summoned for # seconds": {
+   "who": [
+    "you",
+    "minions",
+    "totems",
+    "allies"
+   ],
+   "effect": [
+    "speed"
+   ]
+  },
+  "Your Warcries cause your Molten Fissures to Aftershock": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "elemental"
+   ]
+  },
+  "Your next Strike Skill is Vampirically Boosted after using a Life Flask": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "melee",
+    "physical",
+    "life"
+   ]
+  },
   "Your speed is unaffected by Slows": {
    "who": [
     "you"
    ],
    "effect": [
     "defence"
-   ]
-  },
-  "a One-Handed Martial Weapon equipped in your Main Hand": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "other"
    ]
   },
   "additional Elemental Infusion of the same type": {
@@ -13410,30 +15532,20 @@
     "other"
    ]
   },
+  "apply to amount of Mana Recovered by Flasks": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "mana"
+   ]
+  },
   "being Shapeshifted for at least # seconds": {
    "who": [
     "you"
    ],
    "effect": [
     "other"
-   ]
-  },
-  "by no Elemental Ailments": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "ailments",
-    "elemental"
-   ]
-  },
-  "contributes to Flammability and Ignite Magnitudes": {
-   "who": [
-    "you"
-   ],
-   "effect": [
-    "ailments",
-    "elemental"
    ]
   },
   "determining your Physical Damage Reduction from Armour": {
@@ -13476,12 +15588,29 @@
     "physical"
    ]
   },
+  "stay within # metres for # seconds": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "elemental",
+    "ailments"
+   ]
+  },
   "tenth of their maximum Life as Fire Damage": {
    "who": [
     "you"
    ],
    "effect": [
     "elemental"
+   ]
+  },
+  "that much Life over # seconds": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
    ]
   },
   "their Explicit Modifiers are transformed into more powerful related Modifiers": {
@@ -13507,6 +15636,14 @@
    ],
    "effect": [
     "damage"
+   ]
+  },
+  "used a Mana Flask in the past # seconds": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "mana"
    ]
   },
   "your maximum number of Power Charges": {
@@ -13559,6 +15696,22 @@
     "speed"
    ]
   },
+  "• +# to maximum Runic Ward per # Armour and Evasion on Equipped Body Armour": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "• +# to maximum Runic Ward per # Energy Shield on Equipped Body Armour": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
   "• +#% to Critical Hit Chance per # Item Energy Shield on Equipped Armour Items": {
    "who": [
     "you"
@@ -13574,6 +15727,68 @@
    "effect": [
     "melee",
     "physical"
+   ]
+  },
+  "• Blue: Chill": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "• Chaos area damage dealt when Extracting Impales inflicts Neurotoxin": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "chaos",
+    "control"
+   ]
+  },
+  "• Chosen Skill has #% increased Runic Ward Cost Efficiency and no base Reservation": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "• Green: Shock": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "• Impales inflicted are Spectral": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "chaos",
+    "physical"
+   ]
+  },
+  "• Red: Ignite": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "defence"
+   ]
+  },
+  "• Trigger Dart Traps when one of your Hazards detonate": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "ranged",
+    "physical",
+    "chaos",
+    "ailments",
+    "damage"
    ]
   },
   "• cost #% less": {
@@ -13608,6 +15823,38 @@
     "mana"
    ]
   },
+  "•First Trap: #% chance for Damage with Hits to be Lucky": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
+  "•First Trap: #% increased Damage": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
+  "•First Trap: +#% Surpassing chance to Rearm": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
+  "•Fissures Branch an additional time": {
+   "who": [
+    "totems"
+   ],
+   "effect": [
+    "melee"
+   ]
+  },
   "•Green: #% less Movement Speed Penalty from using Skills while Moving": {
    "who": [
     "you"
@@ -13622,6 +15869,70 @@
    ],
    "effect": [
     "defence"
+   ]
+  },
+  "•Second Trap: #% chance for Damage with Hits to be Lucky": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
+  "•Second Trap: #% increased Immobilisation Buildup": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "control"
+   ]
+  },
+  "•Second Trap: +#% Surpassing chance to Rearm": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
+  "•Slams have #% chance to cause an additional Aftershock": {
+   "who": [
+    "totems"
+   ],
+   "effect": [
+    "melee"
+   ]
+  },
+  "•Strikes deal Splash Damage": {
+   "who": [
+    "totems"
+   ],
+   "effect": [
+    "melee"
+   ]
+  },
+  "•Third Trap: #% chance for Damage with Hits to be Lucky": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
+   ]
+  },
+  "•Third Trap: #% increased Magnitude of Non-Damaging Ailments": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "ailments"
+   ]
+  },
+  "•Third Trap: +#% Surpassing chance to Rearm": {
+   "who": [
+    "you"
+   ],
+   "effect": [
+    "damage"
    ]
   }
  }

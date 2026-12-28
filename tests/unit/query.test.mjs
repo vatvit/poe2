@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { PRESETS, cleanStat, nodeType, resolveQuery, runQuery } from '../../tools/tree/query.mjs';
+import { PRESETS, cleanStat, nodeStats, nodeType, resolveQuery, runQuery } from '../../tools/tree/query.mjs';
 
 const tree = JSON.parse(readFileSync(new URL('../fixtures/tree-mini.json', import.meta.url)));
 const ids = (tier) => tier.nodes.map((n) => n.id).sort();
@@ -66,4 +66,12 @@ test('tier nodes are ordered keystone, notable, then the rest', () => {
 
 test('resolveQuery rejects an empty query', () => {
   assert.throws(() => resolveQuery('   '));
+});
+
+test('nodeStats: a node with a choice has its own lines plus every option\'s, each once', () => {
+  const tree = { skillOverrides: { 7: { stats: ['Own', 'Option A'] }, 8: { stats: ['Own', 'Option B'] } } };
+  const n = { stats: ['Own'], variantEffects: [{ effect: 7, stats: ['Option A'] }, { effect: 8 }, { effect: 9, stats: ['Not in overrides'] }] };
+  assert.deepEqual(nodeStats(n, tree), ['Own', 'Option A', 'Option B', 'Not in overrides']);
+  assert.deepEqual(nodeStats({ stats: ['Own'] }, tree), ['Own']);
+  assert.deepEqual(nodeStats({}, tree), []);
 });

@@ -1,6 +1,6 @@
 // The filter page over the whole tree (docs/tools/tree-facets.md), against the fake tree and knowledge base.
 import { test, expect } from '@playwright/test';
-import { colourOf, pixelsNear, routeOfficial } from './official.mjs';
+import { FIXTURE, colourOf, pixelsNear, routeOfficial } from './official.mjs';
 
 const LIFE = colourOf('effect', 'life'), DAMAGE = colourOf('effect', 'damage');
 const COMPANION = colourOf('who', 'companion'), MINIONS = colourOf('who', 'minions');
@@ -194,4 +194,16 @@ test('data that cannot be loaded shows an error naming the URL', async ({ page }
   await routeOfficial(page, { kb: null });
   await page.goto('/tree/index.html');
   await expect(page.locator('#error')).toContainText('kb/lines.json');
+});
+
+test('a node with a choice lists its options in the details', async ({ page }) => {
+  const tree = JSON.parse(FIXTURE);
+  Object.assign(tree.nodes['12'], { variantEffects: [{ effect: 900 }, { effect: 901 }] });
+  tree.skillOverrides = { 900: { name: 'Path of Ash', stats: ['+5 to [Strength]'] }, 901: { name: 'Path of Ice', stats: ['+7 to [Strength]'] } };
+  await routeOfficial(page, { tree: JSON.stringify(tree) });
+  await page.goto('/tree/?f.who=companion');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await page.locator('#results [data-node="12"]').first().click();
+  await expect(page.locator('#details')).toContainText('Choice: Path of Ash');
+  await expect(page.locator('#details')).toContainText('+7 to Strength');
 });

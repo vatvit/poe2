@@ -5,7 +5,8 @@ description: How Companions work and an analysed map of which passives really he
 
 # Companions
 
-Applies to export 0.5.5 (`bd87e65`) and game 0.5.5h. Analysed 2026-11-28.
+Applies to export 1.0.1 (`1a72b08`). Analysed 2026-11-28 on 0.5.5; every passive named here
+re-checked 2026-12-28 on 1.0.1, with the [1.0.0 patch notes](https://pathofexile2.com/community/post/683).
 
 ## Rules that decide what applies
 
@@ -24,6 +25,10 @@ Applies to export 0.5.5 (`bd87e65`) and game 0.5.5h. Analysed 2026-11-28.
 - **Minions are Allies** (confirmed: [poe2db Allies](https://poe2db.tw/us/Allies)). So
   "Allies in your Presence …" stats apply to your Companion **while it's in your Presence**.
   All the target terms and how they nest: [stat targets](stat-targets.md).
+- **Companions revive slower than other minions (1.0.0):** 15 s, against 7.5 s. Revive speed is
+  worth more to them.
+- **The summoned Infernal Hound is no longer a Companion** (1.0.0).
+- **Undead-only lines don't reach a Companion** ([Archon of Undeath](archon-buffs.md), Necrotic Touch).
 - **Command skills:** some Companions have a Command action (e.g. Azmerian Wolf "Eternal
   Hunt on Command", Mist Raven "dive… when Commanded"). "Command Skill" stats only help a
   Companion that has one.
@@ -44,12 +49,12 @@ Node names are from the export. The ×N after a small node means N identical cop
   - Nourishing Ally: +20% life.
   - Sturdy Ally: gains your Strength.
   - Sic 'Em: +60% damage vs Immobilised.
-  - Thirsting Ally: leeches when you leech.
+  - Brother in Arms: leeches when you leech (was Thirsting Ally).
   - Nurturing Guardian: your flask life also applies to it.
   - The Bond family (Ape, Cat, Mamba, Owl, Viper, Wolf): each gives you a small effect
     and gives the Companion AoE, speed, extra chaos/cold, poison or Onslaught.
 - **Spirit Walker ascendancy:**
-  - The Catha's Balance: +60% of your weapon damage as added attack damage. The
+  - The Mórrigan's Balance (was The Catha's Balance): +60% of your weapon damage as added attack damage. The
     strongest single damage node.
   - Idolatry: +10% damage per Idol.
   - Companion Life and Area.
@@ -63,8 +68,8 @@ Node names are from the export. The ×N after a small node means N identical cop
 
 ### 2. Generic Minion buffs, which apply to your Companion
 - **Damage:** Comradery (30%), Bringer of Order (20%), Emboldening Lead (30% if you hit
-  recently), Deadly Swarm, Necrotic Touch / Grip of Evil (crit), Entropic Incarnation
-  (chaos), Splintering Force (armour break), Commanding Rage (with Rage), plus about 30
+  recently), Deadly Swarm (also movement speed after a crit), Grip of Evil (crit), Entropic
+  Incarnation (chaos), Armed Force (30% physical), Commanding Rage (with Rage), plus about 30
   small "Minion Damage" nodes.
 - **Defence:** Dead can Dance, Holy Protector, Necrotised Flesh (+40% life), Vile Mending
   (regen), Living Death / Crystalline Flesh / Silent Guardian (resists), Left Hand of
@@ -72,7 +77,7 @@ Node names are from the export. The ×N after a small node means N identical cop
 - **Speed and utility:** Relentless Fallen, Among the Hordes (movement), Growing Swarm /
   Right Hand of Darkness (AoE).
 - **Reviving:**
-  - Restless Dead, Gravedigger, Minion Revive Speed.
+  - Restless Dead, Gravedigger, Minion Revive Speed (10% each, was 5%).
   - **Lifelong Friend: 35% faster revive, only if every minion you have is a Companion.**
     A pure Companion build's revive node.
   - Lord of the Squall: Elemental Archon on revive.
@@ -81,7 +86,7 @@ Node names are from the export. The ×N after a small node means N identical cop
 - **Command-only** (needs a Companion with a Command skill): Command Skill Damage/Cooldown,
   Mentorship (+100% command damage but −15% minion speed), At your Command / Friend to Many
   (scale with *different persistent minion types*, so 2 Companions via Trusted Kinship count),
-  Archon of Undeath (25% more minion damage on Command use), Puppet Master ×7 (minion speed and
+  Puppet Master ×7 (minion speed and
   Command damage, [poe2db](https://poe2db.tw/us/Puppet_Master)).
 
 ### 3. Ally-in-Presence buffs, which apply to your Companion while it's in your Presence
@@ -89,7 +94,6 @@ Node names are from the export. The ×N after a small node means N identical cop
   - Warlord Leader: allies deal +40% damage, plus +40% Presence AoE.
   - Watch How I Do It: allies get 25% of your weapon damage as added attack damage.
   - Ally Damage / Ally Attack Damage (small nodes).
-  - Bonded Precision (crit).
   - Presence Present (accuracy).
 - **Speed:** Mass Hysteria, Ally Attack and Cast Speed.
 - **Aura magnitude** (Aura Effect ×7, Aura Magnitude ×2, Bolstering Presence): your auras
@@ -98,13 +102,17 @@ Node names are from the export. The ×N after a small node means N identical cop
   Necromantic Conduit (Unholy Might, costs mana).
 - **Niche:**
   - Conduit: charges go to allies *instead of* you.
-  - Bringer of Flame / Rupture the Soul: their hits and kills count.
+  - Rupture the Soul: their kills count.
 
 ### 4. Enablers: more Companions, cheaper Companions, more uptime
 - **Trusted Kinship** (keystone): two Companions of different types, 30% more Companion
-  reservation efficiency. It's the build-defining node.
-- **Reservation:** Easy Going (25%), Companion Reservation ×2, Lord of Horrors and The
-  Soul Meridian (minion skills), Idolatry (per Idol).
+  reservation efficiency, 20% less for everything else. It's the build-defining node.
+- **Emergency Aid** (keystone, new in 1.0.0): your Companions use your Life Flasks at Low Life.
+- **New ascendancy Companions (1.0.0):** Keeper of the Flame (Acolyte of Chayula, uses your
+  Quarterstaff skills), Demon Magus (Infernalist, casts socketed Spells), Squire (Knight, uses
+  socketed Attacks and Warcries).
+- **Reservation:** Easy Going (25%), Companion Reservation ×2, Lord of Horrors
+  (minion skills), Idolatry (per Idol).
 - **Spirit:** Spirit nodes, Tribute to Utula, Sacred Flow, Lead me through Grace,
   Beidat's Will, Profane Commander.
 - **The Natural Order** (Spirit Walker): a Unique Tamed Beast as a Companion.
@@ -120,12 +128,11 @@ Node names are from the export. The ×N after a small node means N identical cop
 - **Inspiring Ally: increases to *Companion* damage also apply to you.** All of category
   1's damage counts twice, which makes it the key link for a hybrid "you + pet" build.
 - Hunting Companion (culling vs Beasts), Pack Encouragement (+5% attack damage per minion),
-  Licking Wounds (regen per minion), "Attack Damage with Ally" (needs any ally present),
-  Unstable Bond (Volatility when your Companion is killed).
+  Licking Wounds (regen per minion), "Attack Damage with Ally" (needs any ally present).
 
 ### 6. Traps: anti-synergy for a Companion build
 - **Lone Warrior:** your auras stop affecting allies, so your Companion loses them.
-- **Embrace the Darkness:** you have *no Spirit*, so you can't keep a Companion.
+- **Embrace the Night** (replaced Embrace the Darkness): you have *no Spirit*, so you can't keep a Companion.
 - **Lord of the Wilds:** 50% less Spirit.
 - **Ritualist "Reduced Spirit":** −25% Spirit.
 - **Gigantic Following:** −25% minion reservation efficiency.
@@ -138,8 +145,9 @@ Node names are from the export. The ×N after a small node means N identical cop
 ### 7. Look related but don't affect Companions
 - Minion Duration and Temporary Minion limits (Expendable Army, Known by All). Companions
   are Persistent and Reviving (rules above).
-- Dominion: Archon buffs on you; it halves Archon of Undeath, a mild anti-synergy.
-- Totem nodes (Ancestral Bond, Spirit Bond, Answered Call).
+- Archon of Undeath: Undead minions only since 1.0.0. Dominion: Archon buffs on you.
+- The Soul Meridian: its reservation line is now for *non-Minion* skills.
+- Totem nodes (Ancestral Bond, Answered Call).
 - "Spirit of the Bear/Wolf/Wyvern" and "…Beast" shapeshift nodes.
 - Hunter / "Ailments on Beasts". These are about *enemy* Beasts.
 - Herald, Meta and Banner reservation or effects.
@@ -155,6 +163,6 @@ Each stat line's target is in the knowledge base `tools/tree/kb/lines.json` (rul
 narrow it. This doc holds the Companion rules and key nodes; the knowledge base holds the
 full membership.
 
-For comparison, a plain keyword search finds 85 Companion, 154 Minion and 24 Allies
+For comparison, a plain keyword search finds 88 Companion, 156 Minion and 22 Allies
 matches. It mixes the categories above and misses Wild Protector, Sacred Unity and the
 category 4 enablers.

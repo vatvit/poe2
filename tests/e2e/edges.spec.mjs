@@ -9,11 +9,10 @@ function arcTree(edge) {
   const tree = JSON.parse(FIXTURE);
   tree.nodes = {
     root: { out: [] },
-    1: { name: 'Left', x: -500, y: 0, group: 7, orbit: 2, stats: [] },
-    2: { name: 'Right', x: 500, y: 0, group: 7, orbit: 2, stats: [] },
+    1: { name: 'Left', x: -500, y: 0, group: 7, orbit: 2, stats: [], out: ['2'], connections: [{ to: '2', ...edge }] },
+    2: { name: 'Right', x: 500, y: 0, group: 7, orbit: 2, stats: [], out: [] },
   };
   tree.groups = { 7: { x: 0, y: 500 } };
-  tree.edges = [{ from: 1, to: 2, ...edge }];
   Object.assign(tree, { min_x: -1000, max_x: 1000, min_y: -800, max_y: 800 });
   return JSON.stringify(tree);
 }

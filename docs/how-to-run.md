@@ -29,3 +29,14 @@ as the host user.
   you need there.
 - **Script params are data:** each script validates its params against a fixed pattern and
   passes them quoted. A param is never executed.
+
+## Update after a patch
+
+The page is pinned to the export in `ref` of `tools/tree/kb/lines.json`. When the game's tree changes:
+
+1. Set `ref` to the new export commit and run `scripts/tree-query.sh --check`: it lists the stat
+   lines not classified yet. Compare the export's shape too; 1.0.0 changed how links are stored.
+2. Classify them by mechanic ([stat effects](game/stat-effects.md)), and re-check the
+   [named mechanics](game/named-mechanics.md): a patch can change what an old line does.
+3. Drop templates that are no longer on the tree, update `classified`, and run the gate.
+4. Re-check the docs in `docs/game/`: each names the version it was checked on.

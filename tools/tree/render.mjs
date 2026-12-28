@@ -2,7 +2,7 @@
 import { nodeType, realNodes } from './query.mjs';
 import { spriteOf, drawSize } from './sprites.mjs';
 import { GLYPH, isPlaceholderNode } from './backgrounds.mjs';
-import { edgeArc } from './edges.mjs';
+import { edgeArc, treeEdges } from './edges.mjs';
 
 // tree units; about the size of the node's art (px / meta.scale), which a circle stands in for.
 // Masteries and class starts have no art: they keep small markers (the ring's sockets show class starts).
@@ -27,7 +27,7 @@ export class TreeView {
     const placeholder = isPlaceholderNode(tree); // parked sub-trees the game doesn't offer
     this.nodes = realNodes(tree).filter(([, n]) => !placeholder(n)).map(([id, n]) => ({ id, x: n.x, y: n.y, type: nodeType(n), raw: n }));
     this.byId = new Map(this.nodes.map((n) => [n.id, n]));
-    this.edges = (tree.edges || [])
+    this.edges = treeEdges(tree)
       .map((e) => [this.byId.get(String(e.from)), this.byId.get(String(e.to)), e])
       .filter(([a, b]) => a && b && !a.raw.hideConnection && !b.raw.hideConnection)
       .map(([a, b, e]) => [a, b, edgeArc(e, a.raw, b.raw, tree.groups)]); // arc, or null = straight

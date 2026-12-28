@@ -12,17 +12,18 @@ description: Where the PoE2 passive tree data comes from, how tools load it, and
   Its access details are in [sources](../sources.md#verified-sources).
 - **Decision: no local copy. Tools fetch the export live** (user, 2026-11-28, see task
   POE2-002). The file sends `access-control-allow-origin: *`, so a browser page can load
-  it directly. Nothing in the project has to be refreshed after a patch.
-  - `main` means the latest version. A commit-SHA URL pins one (`bd87e65` = "0.5.5").
+  it directly. After a patch the knowledge base has to be brought to the new export:
+  [update after a patch](../how-to-run.md#update-after-a-patch).
+  - `main` means the latest version. A commit-SHA URL pins one (`1a72b08` = "1.0.1").
   - The version label is the first line of the commit message, read from the GitHub commits
     API (`GET /repos/grindinggear/poe2-skilltree-export/commits/<ref>`). `data.json`
     carries no version field.
   - Tests never use the live file. They use a fake fixture, so they're stable across
     patches.
 
-## Shape (as of export 0.5.5)
+## Shape (as of export 1.0.1)
 
-- Top-level keys: `tree`, `classes`, `groups`, `nodes`, `edges`, `skillOverrides`,
+- Top-level keys: `tree`, `classes`, `groups`, `nodes`, `skillOverrides`,
   `jewelSlots`, `min_x`/`min_y`/`max_x`/`max_y`.
 - `nodes`: an object keyed by skill id (a string), plus a synthetic `root` node whose `out`
   lists the class start nodes. Every other node has:
@@ -32,20 +33,28 @@ description: Where the PoE2 passive tree data comes from, how tools load it, and
   - `icon`: an art path, e.g. `Art/2DArt/SkillIcons/passives/damage.png`, empty for some
     ascendancy nodes. See [node art](#node-art-sprite-sheets);
   - `group`, `orbit`, `orbitIndex`: the node's place on its group's orbits.
-- `edges`: `[{from, to}]`, some with arc data. How each one is drawn: see
+- **Links (changed in 1.0.0).** There is no top-level `edges` list any more: a link is an id in a
+  node's `out`, and its arc data is in the node's `connections: [{to, orbit, orbitX, orbitY}]`.
+  `treeEdges()` in `tools/tree/edges.mjs` reads both shapes. How each one is drawn: see
   [connections](#connections-arcs-and-lines).
-- `classes[]`: `name`, `base_str/dex/int`, `ascendancies[]`. Four classes (Marauder,
-  Duelist, Shadow, Templar) have no ascendancies (inferred: not playable in PoE2 yet).
+- `variantEffects: [{effect}]` (new in 1.0.0, 21 nodes): the node is a choice. Each `effect` is a key
+  in `skillOverrides`, which holds the option's name and stats; the node's own `stats` are often
+  empty. `nodeOptions()` / `nodeStats()` in `tools/tree/query.mjs` read them.
+- **Class-specific start nodes:** `classes[].overridePairs` maps a node id to the `skillOverrides`
+  entry that replaces it for that class (8 classes in 1.0.1, 18–35 nodes each). The viewer shows the
+  shared version; the swap comes with the class picker (POE2-013).
+- `classes[]`: `name`, `base_str/dex/int`, `ascendancies[]`. Marauder and Templar
+  have no ascendancies (inferred: not playable yet). Duelist (Master at Arms, Knight) and Shadow
+  (Assassin, Infiltrator) arrived in 1.0.0.
 
 ## Connections: arcs and lines
 
-Checked 2026-11-29 on export `main` (0.5.5), POE2-004. 6076 edges (from `root` excluded):
-- **1735 carry `orbit`, `orbitX`, `orbitY`: an arc** centred at (`orbitX`, `orbitY`). Both
+Checked 2026-12-28 on export 1.0.1. 6632 links (from `root` excluded):
+- **1999 carry `orbit`, `orbitX`, `orbitY`: an arc** centred at (`orbitX`, `orbitY`). Both
   nodes are exactly the same distance from it, and that radius is fixed per `orbit` index:
   82, 164, 334, 488, 657, 839, 250, 1076, 1320 for 0–8 (the same radii as the `line` sheet's
-  orbit arcs). Only 40 of these centres are a group centre: most are the long curves *between*
-  clusters. The arc goes the short way round (all but 3 span under 170°; the widest is 180°).
-- **143 carry only `orbit: 0`, and about 4200 carry nothing.** Among them, edges between two
+  orbit arcs). Most are the long curves *between* clusters. The arc goes the short way round.
+- **232 carry only `orbit`, and about 4400 carry nothing.** Among them, edges between two
   nodes of the **same group on the same orbit (not 0)** are drawn in the game as an arc around
   the group centre (the cluster rings), as Path of Building does. Every other edge is a straight line.
 - So the orbit radii above are the `orbitRadii` constants the export doesn't list; PoB's 0.5
@@ -53,7 +62,7 @@ Checked 2026-11-29 on export `main` (0.5.5), POE2-004. 6076 edges (from `root` e
 
 ## Node art (sprite sheets)
 
-Checked 2026-11-29 on export `main` (0.5.5). Used by the tree viewer since POE2-005.
+Checked 2026-12-28 on export 1.0.1: every node icon is in the sheets. Used by the tree viewer since POE2-005.
 
 - The export repo's `assets/` folder holds sprite sheets: `<name>.webp` plus an atlas
   `<name>.json` = `{frames: {"<key>": {frame: {x, y, w, h}}}, meta: {image, scale, size}}`.
@@ -63,13 +72,13 @@ Checked 2026-11-29 on export `main` (0.5.5). Used by the tree viewer since POE2-
   `<size><State>:<icon>`. `<size>` is `keystone` / `notable` / `normal` (everything else,
   jewel sockets and class starts included), and `<State>` is `Active` in `skills` and
   `Inactive` in `skills-disabled`. Icon sizes: normal 34, notable 49, keystone 68 px.
-- **Masteries give nothing** (export 0.5.5; the user confirmed it in game, 2026-11-29). All 368
-  `isMastery` nodes have empty `stats` and no `out` links. Their `in` links come from the
+- **Masteries give nothing** (the user confirmed it in game, 2026-11-29; still true in 1.0.1). All 437
+  `isMastery` nodes have empty `stats`. Their `in` links come from the
   cluster's notables, and `activeEffectImage` is the cluster's background pattern: they are
   the cluster's art, lit when you take its notables. Never classify one as a bonus.
-- **No icon** (drawn as a plain circle): all 368 masteries (their `icon` isn't in any
+- **No icon** (drawn as a plain circle): all 437 masteries (their `icon` isn't in any
   sheet; `activeEffectImage` points to the large `mastery-effect-*` background art), and the
-  241 nodes with an empty `icon` (ascendancy smalls and starts, 1 jewel socket).
+  226 nodes with an empty `icon` (mostly ascendancy smalls and starts).
 - **Frames:** `frame`, key `frame:<name>`. Unallocated / allocated:
   `PSSkillFrame` / `PSSkillFrameActive` (small, 51 px), `NotableFrame{Unallocated,Allocated}`
   (76), `KeystoneFrame…` (109×111), `JewelFrame…` (76), `AscendancyFrameNormal…` (80),
@@ -83,7 +92,7 @@ Checked 2026-11-29 on export `main` (0.5.5). Used by the tree viewer since POE2-
 
 ## Background art and ascendancy sub-trees
 
-Researched 2026-11-29 on export `main` (0.5.5). The viewer draws the overview layout
+Researched 2026-11-29 on 0.5.5, re-checked 2026-12-28 on 1.0.1 (same sheets, sizes and rules). The viewer draws the overview layout
 (tile, centre ring, ascendancy discs) since POE2-009.
 
 **Size rule: tree units = atlas px / `meta.scale`.** Every sheet has `scale: "0.5"`, so a
@@ -102,7 +111,7 @@ frame is drawn at **twice** its pixel size. Three separate fits confirm this:
 | Piece | Sheet : key | Size (units) | Where |
 |---|---|---|---|
 | Canvas fill | `background` : `background:Background2` | 256 tile | Tiled over the whole canvas. A 106-byte file: one flat colour (`#0b0b14`), no texture. The game screen looks lighter (`#11141b`); the viewer uses that. |
-| Centre ring | `group-background` : `startNode:MainCircle` (inactive), `startNode:MainCircleActive` (the chosen start highlighted in gold) | 4000 | Centred at (0, 0). Its 6 sockets are the 6 class-start nodes (groups 746, 747, 818, 825, 911, 912). |
+| Centre ring | `group-background` : `startNode:MainCircle` (inactive), `startNode:MainCircleActive` (the chosen start highlighted in gold) | 4000 | Centred at (0, 0). Its 6 sockets are the 6 class-start nodes (`classStartIndex`). |
 | Class art | `background-<class>` : `class<Class>:Class0` | 3000 disc | Inside the centre ring, centred at (0, 0), before an ascendancy is chosen. |
 | Ascendancy art | `background-<class>` : `class<Class>:Class<N>` | 3000 disc | Behind the ascendancy sub-tree, at its anchor (below). |
 | Mastery glyph | `mastery-effect-active` : `masteryEffectActive:<activeEffectImage>`, `mastery-effect-disabled` : `masteryEffectInactive:<…>` | 488 | Centred on the mastery node, behind its cluster. See [mastery glyphs](#mastery-glyphs-the-art-under-the-whole-tree). |
@@ -120,11 +129,11 @@ Checked 2026-11-29 (POE2-015). The canvas tile is flat, so the art the game show
 whole tree is the mastery glyphs: soft emblems (a paw, a web, crossed blades, a sun …) behind
 the node clusters.
 
-- 56 designs, 244 px (488 units) each, in two sheets: `mastery-effect-disabled` (grey,
+- 63 designs in 1.0.1, 244 px (488 units) each, in two sheets: `mastery-effect-disabled` (grey,
   key prefix `masteryEffectInactive:`) and `mastery-effect-active` (coloured,
   `masteryEffectActive:`). The rest of the key is the node's `activeEffectImage`.
-- One per mastery node (368, in 367 groups); every `activeEffectImage` is in both sheets.
-  269 masteries sit at their group's centre (orbit 0), the rest on an orbit up to 839 out.
+- One per mastery node (437); every `activeEffectImage` is in the sheets.
+  351 masteries sit at their group's centre (orbit 0), the rest on an orbit up to 839 out.
   The glyph is centred on the mastery node. No mastery belongs to an ascendancy.
 - With no points spent, the game shows them **coloured** (user's screenshot, 2026-11-29), so
   the viewer draws the `active` sheet, faded. (Inferred: the grey sheet may be the look of a
@@ -138,7 +147,7 @@ parked in clusters in a ring further out (≈ 15k–23k). In the game, an ascend
 
 - **Anchor = the ascendancy start node + `ascendancies[].offsetX/offsetY`.** That offset is
   the same for every ascendancy of a class, has length 1332, and points from the start node
-  into the sub-tree. Checked for all 21 released ascendancies:
+  into the sub-tree. Checked for all 26 released ascendancies:
   - the start node is exactly 1332 from the anchor;
   - every node is within 1424 of it, which fits inside the 1500 disc.
 - **Overview layout** (every sub-tree visible at once): draw the Class`N` disc centred at
@@ -147,14 +156,14 @@ parked in clusters in a ring further out (≈ 15k–23k). In the game, an ascend
   node then lands on the centre ring facing its class start (Witch → top,
   Ranger → lower right), and the Class`N` disc replaces Class0 in the centre.
 - **Skip these placeholder sub-trees.** They have nodes but no art and no anchor:
-  - `Marauder1-3`, `Duelist1-3`, `Shadow1-3`, `Templar1-3`: no class entry.
-  - `Ranger2`, `Druid3`: a class entry whose `name` is `null`, and no notables.
+  - `Marauder1-3`, `Templar1-3`: no class entry.
+  - `Ranger2`, `Druid3`, `Duelist3`, `Shadow3`: a class entry whose `name` is `null`, and no notables.
 - **Abyssal Lich** has no nodes of its own. It is `Witch3` plus the `overridePairs` node swaps
   from its entry in `classes`.
 
 ## Keyword tags in stats
 
 Stat text carries markup: `[Tag]` or `[Tag|Display text]`, e.g.
-`[Companion|Companions] deal 15% increased Damage`. There are about 255 tag kinds. Matching
+`[Companion|Companions] deal 15% increased Damage`. There are about 290 tag kinds. Matching
 on a tag is more precise than matching free text. For display, the markup is cleaned:
 `[A|B]` becomes `B` and `[A]` becomes `A`.

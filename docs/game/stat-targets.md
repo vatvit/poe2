@@ -1,13 +1,13 @@
 ---
 title: Who a passive affects (stat targets)
-description: The terms the passive tree uses for whom a stat affects (Minion, Companion, Reviving, Temporary, Allies, Offering, Totem), how they nest, and the tag counts in export 0.5.5.
+description: The terms the passive tree uses for whom a stat affects (Minion, Companion, Reviving, Temporary, Allies, Offering, Totem), how they nest, and the tag counts in export 1.0.1.
 ---
 
 # Who a passive affects (stat targets)
 
 The tree marks the **target** of a stat with a keyword tag (`[Tag|Display]` in the
 [export](passive-tree-data.md)). The same target appears under several words, so a search
-for one word misses the others. Counts are stat lines in export 0.5.5 (`bd87e65`).
+for one word misses the others. Counts are stat lines in export 1.0.1 (`1a72b08`).
 
 ## How the targets nest
 
@@ -18,7 +18,7 @@ minions › Companions / other reviving / Temporary, with totems and allies besi
 `minions`, and the filter applies it to every kind.
 
 Companions *do* revive and cost Spirit like other reviving minions. But for passives they
-are the special kind (79 passives of their own in export 0.5.5), while other reviving and
+are the special kind (77 passives name them in export 1.0.1), while other reviving and
 Temporary minions are mostly plain minions: only 24 passives (revive, Spirit) and 6
 (Temporary limit, duration) tell them apart. That's why the map shows them as siblings,
 and the viewer's "Which minions" table (the `who` entries in the same file, with their stat
@@ -41,6 +41,8 @@ These rules decide a stat line's `who` in the knowledge base (`tools/tree/kb/lin
   Spirit" ([poe2db](https://poe2db.tw/us/Skeletal_Warrior)). Temporary ones have a cost and
   a Duration instead, e.g. Raise Zombie (Mana), Wardbound Minions (Ward)
   ([poe2db](https://poe2db.tw/us/Raise_Zombie), [poe2db](https://poe2db.tw/us/Wardbound_Minions)).
+- **Undead minions only** (a minion type since 1.0.0: Skeletons, Zombies, Spectres, Raging
+  Spirits, Unearth …): `reviving` + `temporary`, never `companion`.
 - **Only Temporary minions:** "Temporary Minion" limits and Minion Duration.
 - **A passive with no stats reaches no one.** That covers every "… Mastery" node
   ([passive tree data](passive-tree-data.md#node-art-sprite-sheets)); the filter page leaves
@@ -48,18 +50,18 @@ These rules decide a stat line's `who` in the knowledge base (`tools/tree/kb/lin
 - The knowledge-base check (`scripts/tree-query.sh --check`) enforces the generic rule: a
   generic "Minions …" line must have who `minions` (`GENERIC_MINION` in `tools/tree/facets.mjs`).
 
-## Tags and counts (export 0.5.5)
+## Tags and counts (export 1.0.1)
 
 | Target | Tag in the export | Stat lines |
 |---|---|---|
-| Allies | `Allies` | 30 |
-| Minions | `Minion` | 192 |
-| Reviving minions | `Reviving` + `Persistent` | 8 + 4 |
-| Companions | `Companion` | 103 |
+| Allies | `Allies` | 27 |
+| Minions | `Minion` | 191 |
+| Reviving minions | `Reviving` + `Persistent` | 11 + 4 |
+| Companions | `Companion` | 105 |
 | Temporary minions | `TemporaryMinion` (Minion Duration has no tag) | 2 |
 | Command (minion actions you trigger) | `Command` | 24 |
 | Offerings (spikes made from a Skeleton, they buff minions) | `Offering` | 16 |
-| Totems | `Totem` | 93 |
+| Totems | `Totem` | 129 |
 
 ## Sources
 
